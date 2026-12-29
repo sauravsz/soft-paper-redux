@@ -1,9 +1,9 @@
-# Soft Paper Rex
+# Soft Paper Redux
 
 Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **40 curated, calm color palettes** inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes, [rex-themes](https://github.com/AlbertoBarrago/rex-themes), and [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin), switched inside simplified **Style Settings** sections.
 
-- **Separate theme name & Style Settings ID**: Installed as `Soft Paper Rex` (`id: soft-paper-rex-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
-- **Zero-change default + Contrast slider**: Both **Active dark group** and **Active light group** default to `Soft Paper (Default)`, preserving upstream Soft Paper visuals pixel-for-pixel. A pure-CSS **Contrast** slider (`color-mix()`, no `filter:`) adjusts surface and text contrast on Soft Paper (Default) only.
+- **Separate theme name & Style Settings ID**: Installed as `Soft Paper Redux` (`id: soft-paper-redux-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
+- **Zero-change default + global Contrast slider**: Both **Active dark group** and **Active light group** default to `Soft Paper (Default)`, preserving upstream Soft Paper visuals pixel-for-pixel. A pure-CSS **Contrast** slider (`color-mix()`, no `filter:`) adjusts surface and text contrast across **all** themes (Soft Paper Default + all 40 palettes).
 - **Simple Style Settings (5 sections)**: Organized into **Themes** (`Dark Themes` & `Light Themes` with group selectors so dropdowns never conflict, plus the **Contrast** slider), **Sidebar & Folders**, **Spacing & Density**, **Properties**, and **Appearance**.
 - **Fast & compliant**: Pure single-file `theme.css` (no build step), zero `!important`, zero `:has()`, and no added animations, filters, or wildcard selectors.
 - **WCAG-verified palettes**: Every curated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and folder chips readable (`>= 4.5:1` for text, links, accent ink, and folder chips; `>= 4.0:1` for faint text and headings).
@@ -13,9 +13,9 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 
 ## Install
 
-1. Download `theme.css` and `manifest.json` into `<your-vault>/.obsidian/themes/Soft Paper Rex/`.
-2. In Obsidian, open **Settings > Appearance > Themes** and select **Soft Paper Rex**.
-3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Rex > Themes** and pick an active group and palette.
+1. Download `theme.css` and `manifest.json` into `<your-vault>/.obsidian/themes/Soft Paper Redux/`.
+2. In Obsidian, open **Settings > Appearance > Themes** and select **Soft Paper Redux**.
+3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Redux > Themes** and pick an active group and palette.
 
 ## Included Palettes (40 Total)
 
