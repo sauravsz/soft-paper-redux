@@ -4,8 +4,8 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 
 - **Separate theme name & Style Settings ID**: Installed as `Soft Paper Redux` (`id: soft-paper-redux-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
 - **Default theme (`Soft Paper Redux`)**: Matches the AnuPpuccin `ctp-mocha-old` (dark, teal accent) and `ctp-rosepine-light` (light, blue accent) setup with custom overrides, `New York` + `Fraunces` fonts, H1–H4 colored dividers, H1–H6 weights/sizes (`anp-h3-green`), `tag-radius: 2px`, floating status bar, accent colorful frame, and AnuPpuccin Full Rainbow 11-color folders.
-- **OKLCH Tone & Color sliders**: Under **Themes > Tone & Color**, pure-CSS `oklch(from ...)` sliders (zero `filter:`) control **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** for the theme separately from **Sidebar contrast** and **Sidebar saturation** across **all** themes (`Soft Paper Redux` + all 20 palettes).
-- **Simple Style Settings (5 sections)**: Organized into **Themes** (one **Dark theme** selector, one **Light theme** selector, and **Tone & Color**), **Sidebar & Folders**, **Spacing & Density**, **Properties**, and **Appearance**.
+- **OKLCH Tone & Color sliders**: Under **Appearance > Tone & Color**, pure-CSS `oklch(from ...)` sliders (zero `filter:`) control **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** for the theme separately from **Sidebar contrast** and **Sidebar saturation** across **all** themes (`Soft Paper Redux` + all 20 palettes).
+- **Simple Style Settings (4 sections, A–Z)**: Organized into **Appearance** (including **Dark theme**, **Light theme**, and collapsed **Tone & Color**), **Properties**, **Sidebar & Folders**, and **Spacing & Density**.
 - **Fast & compliant**: Pure single-file `theme.css` (no build step), zero `!important`, zero `:has()`, and no added animations, filters, or wildcard selectors.
 - **WCAG-verified palettes**: Every curated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and folder chips readable (`>= 4.5:1` for text, links, accent ink, and folder chips; `>= 4.0:1` for faint text and headings).
 - **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors.
@@ -16,7 +16,7 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 
 1. Download `theme.css` and `manifest.json` into `<your-vault>/.obsidian/themes/Soft Paper Redux/`.
 2. In Obsidian, open **Settings > Appearance > Themes** and select **Soft Paper Redux**.
-3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Redux > Themes** and pick a **Dark theme** or **Light theme**.
+3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Redux > Appearance** and pick a **Dark theme** or **Light theme**.
 
 ## Included Palettes (20 Total + Soft Paper Redux Default)
 

@@ -20,8 +20,8 @@ name: Soft Paper Redux
 id: soft-paper-redux-settings
 settings:
   -
-    id: sp-themes
-    title: Themes
+    id: sp-appearance
+    title: Appearance
     type: heading
     level: 2
     collapsed: false
@@ -36,23 +36,23 @@ settings:
         label: Soft Paper Redux
         value: sp-dark-default
       -
-        label: Mocha
-        value: sp-dark-catppuccin-mocha
-      -
-        label: Macchiato
-        value: sp-dark-catppuccin-macchiato
+        label: Everforest Dark
+        value: sp-dark-everforest-dark
       -
         label: Frappe
         value: sp-dark-catppuccin-frappe
       -
-        label: Rosé Pine
-        value: sp-dark-rose-pine
+        label: Macchiato
+        value: sp-dark-catppuccin-macchiato
       -
-        label: Everforest Dark
-        value: sp-dark-everforest-dark
+        label: Mocha
+        value: sp-dark-catppuccin-mocha
       -
         label: Notion Dark
         value: sp-dark-notion-dark
+      -
+        label: Rosé Pine
+        value: sp-dark-rose-pine
   -
     id: sp-light-theme
     title: Light theme
@@ -64,35 +64,26 @@ settings:
         label: Soft Paper Redux
         value: sp-light-default
       -
-        label: Latte
-        value: sp-light-catppuccin-latte
-      -
-        label: Rosé Pine Dawn
-        value: sp-light-rose-pine-dawn
-      -
-        label: Solarized Light
-        value: sp-light-solarized-light
-      -
-        label: Everforest Light
-        value: sp-light-everforest-light
-      -
-        label: Luminescence
-        value: sp-light-luminescence
-      -
-        label: Sandy Beaches
-        value: sp-light-sandy-beaches
-      -
         label: Buttercream Diner
         value: sp-light-buttercream-diner
       -
         label: Coastal Linen
         value: sp-light-coastal-linen
       -
+        label: Everforest Light
+        value: sp-light-everforest-light
+      -
         label: Glacier Mint
         value: sp-light-glacier-mint
       -
+        label: Latte
+        value: sp-light-catppuccin-latte
+      -
         label: Lavender Postcard
         value: sp-light-lavender-postcard
+      -
+        label: Luminescence
+        value: sp-light-luminescence
       -
         label: Orchard Breeze
         value: sp-light-orchard-breeze
@@ -100,200 +91,28 @@ settings:
         label: Peach Veranda
         value: sp-light-peach-veranda
       -
+        label: Rosé Pine Dawn
+        value: sp-light-rose-pine-dawn
+      -
+        label: Sandy Beaches
+        value: sp-light-sandy-beaches
+      -
+        label: Solarized Light
+        value: sp-light-solarized-light
+      -
         label: Sunlit Parchment
         value: sp-light-sunlit-parchment
       -
         label: Terracotta Noon
         value: sp-light-terracotta-noon
   -
-    id: sp-tone-color
-    title: Tone & Color
-    type: heading
-    level: 3
-    collapsed: true
-  -
-    id: sp-brightness
-    title: Brightness
-    description: Shift theme midtones and overall lightness.
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-contrast
-    title: Contrast
-    description: Bend theme contrast around mid-gray.
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-shadows
-    title: Shadows
-    description: Lift or deepen dark tones (backgrounds in dark mode, ink in light mode).
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-highlights
-    title: Highlights
-    description: Dim or brighten light tones (ink in dark mode, paper in light mode).
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-saturation
-    title: Saturation
-    description: Adjust theme color saturation (text, accents, links, headings, surfaces).
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-sidebar-contrast
-    title: Sidebar contrast
-    description: Adjust sidebar frame, folder, and file row contrast separately.
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-sidebar-saturation
-    title: Sidebar saturation
-    description: Adjust sidebar frame, folder, and file row saturation separately.
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-sidebar-folders
-    title: Sidebar & Folders
-    type: heading
-    level: 2
-    collapsed: true
-  -
-    id: sp-rex-calm-sidebar
-    title: Use calm sidebar
-    description: Switch from the accent frame to calm dark/muted sidebar surfaces.
+    id: sp-status-bar-blue
+    title: Accent status bar
     type: class-toggle
     default: false
-  -
-    id: sp-no-folder-colors
-    title: Plain folders (no colors)
-    description: Remove all folder tints (useful with folder icon or color plugins).
-    type: class-toggle
-    default: false
-  -
-    id: sp-rainbow-folders
-    title: Soft rainbow folders
-    description: Use translucent tinted folder rows instead of solid Full Rainbow bars.
-    type: class-toggle
-    default: false
-  -
-    id: sp-spacing-density
-    title: Spacing & Density
-    type: heading
-    level: 2
-    collapsed: true
-  -
-    id: sp-compact-all
-    title: Condense everything
-    description: Turn on all compact spacing toggles at once.
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-explorer
-    title: Condense file explorer
-    description: Tighter vertical spacing in the file explorer.
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-explorer-extra
-    title: Extra compact file explorer
-    description: Even tighter 18px rows matching sidebar panes.
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-panes
-    title: Condense sidebar panes
-    description: Tighter rows in Tags, Backlinks, Outline, Bookmarks, and Search.
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-bases
-    title: Condense Bases tables
-    description: Tighter vertical spacing in Bases plugin tables.
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-body
-    title: Condense body text
-    description: Tighter line spacing and paragraph gaps without changing font size.
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-settings
-    title: Condense Settings window
-    description: Tighter spacing in the Settings modal.
-    type: class-toggle
-    default: false
-  -
-    id: sp-properties
-    title: Properties
-    type: heading
-    level: 2
-    collapsed: true
-  -
-    id: sp-compact-properties
-    title: Minimal in-note properties
-    description: Smaller text, no dividers, inline lists, and a collapse chevron.
-    type: class-toggle
-    default: false
-  -
-    id: sp-prop-size
-    title: Text size
-    description: Text size for minimal properties.
-    type: variable-number-slider
-    default: 14
-    min: 9
-    max: 16
-    step: 0.5
-    format: px
-  -
-    id: sp-prop-gap
-    title: Spacing
-    description: Extra gap between rows (0 keeps them tight).
-    type: variable-number-slider
-    default: 6
-    min: 0
-    max: 12
-    step: 1
-    format: px
-  -
-    id: sp-hide-add-property
-    title: 'Hide "Add property" button'
-    description: Hide the button below in-note properties.
-    type: class-toggle
-    default: false
-  -
-    id: sp-appearance
-    title: Appearance
-    type: heading
-    level: 2
-    collapsed: true
   -
     id: sp-heading-font
     title: Heading font
-    description: Font for headings and note titles. Defaults to New York (or Georgia).
     type: variable-text
     default: '"New York", Georgia, serif'
   -
@@ -304,7 +123,6 @@ settings:
   -
     id: sp-view-header
     title: Note title bar
-    description: Show, auto-hide on hover, or hide the note navigation/title bar.
     type: class-select
     allowEmpty: false
     default: sp-view-header-show
@@ -319,15 +137,166 @@ settings:
         label: Hidden
         value: sp-view-header-hide
   -
-    id: sp-status-bar-blue
-    title: Accent status bar
-    description: Color the lower-right status bar with the active accent.
+    id: sp-settings-transparent-80
+    title: See-through Settings window
     type: class-toggle
     default: false
   -
-    id: sp-settings-transparent-80
-    title: See-through Settings window
-    description: Lower Settings modal opacity to 80%.
+    id: sp-tone-color
+    title: Tone & Color
+    type: heading
+    level: 3
+    collapsed: true
+  -
+    id: sp-brightness
+    title: Brightness
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-contrast
+    title: Contrast
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-highlights
+    title: Highlights
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-saturation
+    title: Saturation
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-shadows
+    title: Shadows
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-sidebar-contrast
+    title: Sidebar contrast
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-sidebar-saturation
+    title: Sidebar saturation
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-properties
+    title: Properties
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: sp-hide-add-property
+    title: 'Hide "Add property" button'
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-properties
+    title: Minimal in-note properties
+    type: class-toggle
+    default: false
+  -
+    id: sp-prop-gap
+    title: Spacing
+    type: variable-number-slider
+    default: 6
+    min: 0
+    max: 12
+    step: 1
+    format: px
+  -
+    id: sp-prop-size
+    title: Text size
+    type: variable-number-slider
+    default: 14
+    min: 9
+    max: 16
+    step: 0.5
+    format: px
+  -
+    id: sp-sidebar-folders
+    title: Sidebar & Folders
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: sp-no-folder-colors
+    title: Plain folders (no colors)
+    type: class-toggle
+    default: false
+  -
+    id: sp-rainbow-folders
+    title: Soft rainbow folders
+    type: class-toggle
+    default: false
+  -
+    id: sp-rex-calm-sidebar
+    title: Use calm sidebar
+    type: class-toggle
+    default: false
+  -
+    id: sp-spacing-density
+    title: Spacing & Density
+    type: heading
+    level: 2
+    collapsed: true
+  -
+    id: sp-compact-bases
+    title: Condense Bases tables
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-body
+    title: Condense body text
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-all
+    title: Condense everything
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-explorer
+    title: Condense file explorer
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-settings
+    title: Condense Settings window
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-panes
+    title: Condense sidebar panes
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-explorer-extra
+    title: Extra compact file explorer
     type: class-toggle
     default: false
 */
