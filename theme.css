@@ -26,6 +26,15 @@ settings:
     level: 2
     collapsed: false
   -
+    id: sp-default-contrast
+    title: Contrast
+    description: Adjust contrast for Soft Paper (Default).
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
     id: sp-dark-themes
     title: Dark Themes
     type: heading
@@ -249,15 +258,6 @@ settings:
       -
         label: Terracotta Noon
         value: sp-light-terracotta-noon
-  -
-    id: sp-default-contrast
-    title: Contrast
-    description: Adjust contrast for Soft Paper (Default).
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
   -
     id: sp-sidebar-folders
     title: Sidebar & Folders
