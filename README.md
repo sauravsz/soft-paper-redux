@@ -3,7 +3,8 @@
 Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **40 curated, calm color palettes** inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes, [rex-themes](https://github.com/AlbertoBarrago/rex-themes), and [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin), switched inside simplified **Style Settings** sections.
 
 - **Separate theme name & Style Settings ID**: Installed as `Soft Paper Redux` (`id: soft-paper-redux-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
-- **Zero-change default + OKLCH Tone & Color sliders**: Both **Active dark group** and **Active light group** default to `Soft Paper (Default)`, preserving upstream Soft Paper visuals pixel-for-pixel. Under **Themes > Tone & Color**, pure-CSS `oklch(from ...)` sliders (zero `filter:`) control **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** for the theme separately from **Sidebar contrast** and **Sidebar saturation** across **all** themes (Soft Paper Default + all 40 palettes).
+- **Default theme (`Soft Paper Redux`)**: Matches the AnuPpuccin `ctp-mocha-old` (dark, teal accent) and `ctp-rosepine-light` (light, blue accent) setup with custom overrides, `New York` + `Fraunces` fonts, H1–H4 colored dividers, H1–H6 weights/sizes (`anp-h3-green`), `tag-radius: 2px`, floating status bar, accent colorful frame, and AnuPpuccin Full Rainbow 11-color folders.
+- **OKLCH Tone & Color sliders**: Under **Themes > Tone & Color**, pure-CSS `oklch(from ...)` sliders (zero `filter:`) control **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** for the theme separately from **Sidebar contrast** and **Sidebar saturation** across **all** themes (`Soft Paper Redux` + all 40 palettes).
 - **Simple Style Settings (5 sections)**: Organized into **Themes** (`Dark Themes`, `Light Themes`, and `Tone & Color`), **Sidebar & Folders**, **Spacing & Density**, **Properties**, and **Appearance**.
 - **Fast & compliant**: Pure single-file `theme.css` (no build step), zero `!important`, zero `:has()`, and no added animations, filters, or wildcard selectors.
 - **WCAG-verified palettes**: Every curated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and folder chips readable (`>= 4.5:1` for text, links, accent ink, and folder chips; `>= 4.0:1` for faint text and headings).
@@ -19,7 +20,7 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 
 ## Included Palettes (40 Total)
 
-### Dark Palettes (26 + Soft Paper Default)
+### Dark Palettes (26 + Soft Paper Redux)
 
 | Group | Palettes |
 | --- | --- |
@@ -28,7 +29,7 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 | Cool & Forest (6) | Abyssal Trench, Basalt Shore, Cobalt Foundry, Juniper Smoke, Misty Forest *(default)*, Moss Cathedral |
 | Warm & Neutral (5) | Charcoal Atelier, Roasted Umber *(default)*, Silver Point Dark, Sonoran Dusk, Velvet Dusk |
 
-### Light Palettes (14 + Soft Paper Default)
+### Light Palettes (14 + Soft Paper Redux)
 
 | Group | Palettes |
 | --- | --- |
