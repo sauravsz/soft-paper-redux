@@ -1,3 +1,46 @@
+# Soft Paper Rex
+
+Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **52 selectable color palettes** inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes and [rex-themes](https://github.com/AlbertoBarrago/rex-themes), switched directly inside the Obsidian **Style Settings** plugin.
+
+- **Separate theme name & Style Settings ID**: Installed as `Soft Paper Rex` (`id: soft-paper-rex-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
+- **Zero-change default**: Both **Dark mode palette** and **Light mode palette** default to `Soft Paper (Default)`, preserving upstream Soft Paper visuals pixel-for-pixel.
+- **Fast & compliant**: Pure single-file `theme.css` (no build step), zero `!important`, zero `:has()`, and no added animations, filters, or wildcard selectors.
+- **WCAG-verified palettes**: Every generated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and all 5 ACE folder chips readable (`>= 4.5:1` for text, links, accent ink, and ACE folder chips; `>= 4.0:1` for faint text and headings).
+- **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors. `Silver Point Dark` and `Silver Point Light` stay strictly monochrome.
+
+## Install
+
+1. Download `theme.css` and `manifest.json` into `<your-vault>/.obsidian/themes/Soft Paper Rex/`.
+2. In Obsidian, open **Settings > Appearance > Themes** and select **Soft Paper Rex**.
+3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Rex > Rex Color Palettes** to pick a Dark and/or Light palette.
+
+## Included Palettes (52 Total)
+
+### Dark Palettes (36 + Soft Paper Default)
+
+| Source | Palettes |
+| --- | --- |
+| Rex built-in via [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (27) | Abyssal Trench, Basalt Shore, Cathode Amber, Charcoal Atelier, Cinder Peak, Cobalt Foundry, Ember Hollow, Heliotrope Haze, Ink Meridian, Juniper Smoke, Merino Dark, Midnight Tundra, Misty Forest, Moss Cathedral, Neon Arcade, Nocturne Rose, Oxblood Library, Petrol Lagoon, Phosphor Archive, Polar Aurora, Roasted Umber, Saffron Nightfall, Silver Point Dark, Sonoran Dusk, Static Noir, Velvet Dusk, Whitby Bay |
+| Classic terminal via [rex-themes](https://github.com/AlbertoBarrago/rex-themes) (9) | Albz, Catppuccin Mocha, Dracula, Gruvbox Dark, Night Owl, Nord, One Dark, Rosé Pine, Tokyo Night |
+
+### Light Palettes (16 + Soft Paper Default)
+
+| Source | Palettes |
+| --- | --- |
+| Rex built-in via [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (14) | Alpine Milk, Buttercream Diner, Coastal Linen, Glacier Mint, Ivory Gallery, Lavender Postcard, Merino Light, Newsprint Fog, Orchard Breeze, Peach Veranda, Porcelain Morning, Silver Point Light, Sunlit Parchment, Terracotta Noon |
+| Classic terminal via [rex-themes](https://github.com/AlbertoBarrago/rex-themes) (2) | Catppuccin Latte, Solarized Light |
+
+## Attribution
+
+- Upstream theme: [Soft Paper](https://github.com/nickmilo/soft-paper) by Nick Milo (GPL-3.0), based on [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin) by Anubis.
+- Rex built-in palettes: [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (MIT, extracting palettes from [Rex](https://www.superlogical.com/rex)).
+- Classic terminal palettes: [rex-themes](https://github.com/AlbertoBarrago/rex-themes) by Alberto Barrago (MIT) and [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) by Mark Badolato (MIT).
+- Companion discovery: [awesome-rex](https://github.com/beejmaxx/awesome-rex) (CC0-1.0).
+
+---
+
+## Upstream Soft Paper README
+
 # Soft Paper
 A custom Obsidian theme to feel more reflective. 
 
