@@ -377,9 +377,9 @@ settings:
   -
     id: sp-heading-font
     title: Heading font
-    description: Font for headings and note titles. Defaults to Source Serif (or Georgia).
+    description: Font for headings and note titles. Defaults to New York (or Georgia).
     type: variable-text
-    default: '"Source Serif Pro", "Source Serif 4", Georgia, serif'
+    default: '"New York", Georgia, serif'
   -
     id: sp-hide-scrollbars
     title: Hide scrollbars
@@ -901,9 +901,11 @@ body {
  *===============================================================*/
 
 body {
-  /* Heading font: Source Serif if installed, else Georgia (on every Mac and Windows),
-     else the system serif. Style Settings → "Heading font" overrides it. */
-  --sp-heading-font: "Source Serif Pro", "Source Serif 4", Georgia, serif;
+  /* Default fonts matching AnuPpuccin setup: New York for text/headings, Fraunces + New York for UI.
+     Style Settings → "Heading font" overrides --sp-heading-font. */
+  --font-text-theme: "New York", Georgia, serif;
+  --font-interface-theme: "Fraunces", "New York", system-ui, sans-serif;
+  --sp-heading-font: "New York", Georgia, serif;
   --h1-font: var(--sp-heading-font);
   --h2-font: var(--sp-heading-font);
   --h3-font: var(--sp-heading-font);
@@ -1327,9 +1329,10 @@ body {
   color: var(--italic-color);
 }
 
-/* Editor LP Font: Space Grotesk */
-.markdown-source-view.is-live-preview {
-  --font-text: "Space Grotesk", var(--font-text-override), var(--font-text-theme), var(--font-interface);
+/* Editor LP & Reading Font: New York (matching AnuPpuccin) */
+.markdown-source-view.is-live-preview,
+.markdown-preview-view {
+  --font-text: var(--font-text-override), var(--font-text-theme), var(--font-interface);
   font-weight: 400;
 }
 
