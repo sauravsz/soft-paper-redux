@@ -35,6 +35,15 @@ settings:
     max: 100
     step: 5
   -
+    id: sp-sidebar-contrast
+    title: Sidebar contrast
+    description: Adjust sidebar frame, folder, and file row contrast separately.
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
     id: sp-dark-themes
     title: Dark Themes
     type: heading
@@ -428,6 +437,7 @@ settings:
   --sp-frame-tab-hover: rgba(0, 0, 0, 0.16);
   --sp-frame-tab-active: rgba(0, 0, 0, 0.24);
   --sp-contrast: 0;
+  --sp-sidebar-contrast: 0;
   --sp-tree-icon-light: #525252;
   --sp-tree-text-dark: #C6CEEF;
   --sp-rainbow-text-light: rgb(40, 40, 40);
@@ -6861,7 +6871,7 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .workspace-drawer-vault,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .sidebar-toggle-button {
-  background-color: rgb(var(--ctp-accent));
+  background-color: var(--sp-sb-accent-bg);
 }
 
 /* AnuPpuccin card shadows & inner sidebar card foreground */
@@ -6873,6 +6883,19 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content[data-type=file-explorer] {
   background-color: var(--card-foreground-color);
   box-shadow: 0 3px 4px 0px rgba(0, 0, 0, 0.05);
+}
+
+body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content,
+body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content,
+body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions,
+body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content,
+body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content,
+body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions {
+  background-color: var(--sp-sb-card-bg);
 }
 
 /* Contrast-safe inactive hover & active tab pills on colorful frame */
@@ -6947,10 +6970,10 @@ body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default).sp-rex-calm-sid
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar .mod-left-split,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar .mod-right-split,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left {
-  --card-background-color: var(--background-secondary-alt);
-  --tab-container-background: var(--background-secondary-alt);
-  --card-foreground-color: var(--background-secondary);
-  background-color: var(--background-secondary-alt);
+  --card-background-color: var(--sp-sb-chrome-bg);
+  --tab-container-background: var(--sp-sb-chrome-bg);
+  --card-foreground-color: var(--sp-sb-calm-card-bg);
+  background-color: var(--sp-sb-chrome-bg);
 }
 
 body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default).sp-rex-calm-sidebar .mod-left-split .workspace-tabs,
@@ -6971,7 +6994,7 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left:before {
-  background-color: var(--background-secondary-alt);
+  background-color: var(--sp-sb-chrome-bg);
 }
 
 /* Inner sidebar pane cards & left ribbon action pill */
@@ -6989,7 +7012,7 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar .mod-left-split .view-header,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar .mod-right-split .view-header,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default).sp-rex-calm-sidebar:not(.is-mobile) .side-dock-actions {
-  background-color: var(--background-secondary);
+  background-color: var(--sp-sb-calm-card-bg);
 }
 
 /* Inactive sidebar tab header & pinned icons (high contrast on --ctp-crust) */
@@ -7217,7 +7240,7 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rain
 body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
   --anp-rainbow-folder-bg-opacity: 0.9;
-  background-color: rgba(var(--rainbow-folder-color), var(--anp-rainbow-folder-bg-opacity));
+  background-color: color-mix(in srgb, color-mix(in srgb, rgba(var(--rainbow-folder-color), var(--anp-rainbow-folder-bg-opacity)), var(--sp-sc-bar-hi) var(--sp-sc-bar-pos)), var(--sp-sc-bar-lo) var(--sp-sc-bar-neg));
   border-radius: 5px;
   margin-bottom: 2px;
 }
@@ -7251,10 +7274,10 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rain
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner {
-  color: var(--sp-folder-ink);
-  --icon-color: var(--sp-folder-ink);
-  --nav-collapse-icon-color: var(--sp-folder-ink);
-  --nav-collapse-icon-color-collapsed: var(--sp-folder-ink);
+  color: var(--sp-sb-folder-ink);
+  --icon-color: var(--sp-sb-folder-ink);
+  --nav-collapse-icon-color: var(--sp-sb-folder-ink);
+  --nav-collapse-icon-color-collapsed: var(--sp-sb-folder-ink);
 }
 
 /* Hover & active file states matching AnuPpuccin Full Rainbow */
@@ -7263,7 +7286,7 @@ body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rainbow
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
   background-color: rgba(var(--ctp-base), 0.1);
-  color: var(--sp-folder-ink);
+  color: var(--sp-sb-folder-ink);
   filter: none;
 }
 
@@ -7271,7 +7294,7 @@ body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rainbow
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
   border-color: rgba(var(--ctp-base), 0.2);
   background-color: rgba(var(--ctp-base), 0.2);
-  color: var(--sp-folder-ink);
+  color: var(--sp-sb-folder-ink);
 }
 
 /* Dark mode root files stay dark when unfocused; focused root file matches AnuPpuccin */
@@ -7307,6 +7330,20 @@ body.theme-dark {
   --text-muted: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-subtext1)), #ffffff var(--sp-dc-fg-pos)), #808080 var(--sp-dc-fg-neg));
   --text-faint: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-overlay2)), #e0e0e0 var(--sp-dc-fg-pos)), #787878 var(--sp-dc-fg-neg));
   --nav-item-color: var(--text-normal);
+  /* Independent sidebar contrast slider (--sp-sidebar-contrast: -100..+100) */
+  --sp-sc-bar-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.40%);
+  --sp-sc-bar-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.65%);
+  --sp-sc-bg-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.68%);
+  --sp-sc-bg-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.38%);
+  --sp-sc-ink-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.70%);
+  --sp-sc-ink-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.20%);
+  --sp-sc-bar-hi: #ffffff;
+  --sp-sc-bar-lo: #7e8294;
+  --sp-sb-accent-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-accent)), #ffffff var(--sp-sc-bar-pos)), #7e8294 var(--sp-sc-bar-neg));
+  --sp-sb-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #000000 var(--sp-sc-bg-pos)), #777777 var(--sp-sc-bg-neg));
+  --sp-sb-calm-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #000000 var(--sp-sc-bg-pos)), #777777 var(--sp-sc-bg-neg));
+  --sp-sb-chrome-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #000000 var(--sp-sc-bg-pos)), #777777 var(--sp-sc-bg-neg));
+  --sp-sb-folder-ink: color-mix(in srgb, color-mix(in srgb, var(--sp-folder-ink), #000000 var(--sp-sc-ink-pos)), #383838 var(--sp-sc-ink-neg));
 }
 
 body.theme-dark .inline-title,
@@ -7320,8 +7357,8 @@ body.theme-dark:not(.sp-status-bar-blue) .status-bar {
 }
 
 body.theme-dark .nav-files-container > div > .nav-file > .nav-file-title {
-  background-color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface2)), #000000 var(--sp-dc-bg-pos)), #7c7c7c var(--sp-dc-bg-neg));
-  color: var(--text-normal);
+  background-color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface2)), #000000 var(--sp-sc-bg-pos)), #7c7c7c var(--sp-sc-bg-neg));
+  color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #ffffff var(--sp-sc-ink-pos)), #8a8a8a var(--sp-sc-bg-neg));
 }
 
 body.theme-light {
@@ -7344,6 +7381,20 @@ body.theme-light {
   --text-muted: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-overlay2)), #000000 var(--sp-dc-fg-pos)), #969696 var(--sp-dc-fg-neg));
   --text-faint: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-subtext0)), #000000 var(--sp-dc-fg-pos)), #999999 var(--sp-dc-fg-neg));
   --nav-item-color: var(--text-normal);
+  /* Independent sidebar contrast slider (--sp-sidebar-contrast: -100..+100) */
+  --sp-sc-bar-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.40%);
+  --sp-sc-bar-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.55%);
+  --sp-sc-bg-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.95%);
+  --sp-sc-bg-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.35%);
+  --sp-sc-ink-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.70%);
+  --sp-sc-ink-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.20%);
+  --sp-sc-bar-hi: #000000;
+  --sp-sc-bar-lo: #888890;
+  --sp-sb-accent-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-accent)), #000000 var(--sp-sc-bar-pos)), #888890 var(--sp-sc-bar-neg));
+  --sp-sb-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #ffffff var(--sp-sc-bg-pos)), #b8b8b8 var(--sp-sc-bg-neg));
+  --sp-sb-calm-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #ffffff var(--sp-sc-bg-pos)), #b8b8b8 var(--sp-sc-bg-neg));
+  --sp-sb-chrome-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #ffffff var(--sp-sc-bg-pos)), #b8b8b8 var(--sp-sc-bg-neg));
+  --sp-sb-folder-ink: color-mix(in srgb, color-mix(in srgb, var(--sp-folder-ink), #ffffff var(--sp-sc-ink-pos)), #d8d8d8 var(--sp-sc-ink-neg));
 }
 
 body.theme-light .inline-title {
@@ -7356,6 +7407,6 @@ body.theme-light:not(.sp-status-bar-blue) .status-bar {
 }
 
 body.theme-light .nav-files-container > div > .nav-file > .nav-file-title {
-  background-color: color-mix(in srgb, color-mix(in srgb, var(--sp-root-file-bg-light), #ffffff var(--sp-dc-bg-pos)), #a8a8a8 var(--sp-dc-bg-neg));
-  color: var(--text-normal);
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--sp-root-file-bg-light), #ffffff var(--sp-sc-bg-pos)), #a8a8a8 var(--sp-sc-bg-neg));
+  color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #000000 var(--sp-sc-ink-pos)), #8f8f8f var(--sp-sc-bg-neg));
 }
