@@ -26,24 +26,6 @@ settings:
     level: 2
     collapsed: false
   -
-    id: sp-contrast
-    title: Contrast
-    description: Adjust contrast across all themes.
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
-    id: sp-sidebar-contrast
-    title: Sidebar contrast
-    description: Adjust sidebar frame, folder, and file row contrast separately.
-    type: variable-number-slider
-    default: 0
-    min: -100
-    max: 100
-    step: 5
-  -
     id: sp-dark-themes
     title: Dark Themes
     type: heading
@@ -268,6 +250,75 @@ settings:
         label: Terracotta Noon
         value: sp-light-terracotta-noon
   -
+    id: sp-tone-color
+    title: Tone & Color
+    type: heading
+    level: 3
+    collapsed: true
+  -
+    id: sp-brightness
+    title: Brightness
+    description: Shift theme midtones and overall lightness.
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-contrast
+    title: Contrast
+    description: Bend theme contrast around mid-gray.
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-shadows
+    title: Shadows
+    description: Lift or deepen dark tones (backgrounds in dark mode, ink in light mode).
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-highlights
+    title: Highlights
+    description: Dim or brighten light tones (ink in dark mode, paper in light mode).
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-saturation
+    title: Saturation
+    description: Adjust theme color saturation (text, accents, links, headings, surfaces).
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-sidebar-contrast
+    title: Sidebar contrast
+    description: Adjust sidebar frame, folder, and file row contrast separately.
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
+    id: sp-sidebar-saturation
+    title: Sidebar saturation
+    description: Adjust sidebar frame, folder, and file row saturation separately.
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
+  -
     id: sp-sidebar-folders
     title: Sidebar & Folders
     type: heading
@@ -436,8 +487,13 @@ settings:
   --sp-folder-ink: var(--background-primary);
   --sp-frame-tab-hover: rgba(0, 0, 0, 0.16);
   --sp-frame-tab-active: rgba(0, 0, 0, 0.24);
+  --sp-brightness: 0;
   --sp-contrast: 0;
+  --sp-shadows: 0;
+  --sp-highlights: 0;
+  --sp-saturation: 0;
   --sp-sidebar-contrast: 0;
+  --sp-sidebar-saturation: 0;
   --sp-tree-icon-light: #525252;
   --sp-tree-text-dark: #C6CEEF;
   --sp-rainbow-text-light: rgb(40, 40, 40);
@@ -7240,7 +7296,7 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rain
 body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
 body.theme-light[class*="sp-light-src-"]:not(.sp-light-src-default):not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
   --anp-rainbow-folder-bg-opacity: 0.9;
-  background-color: color-mix(in srgb, color-mix(in srgb, rgba(var(--rainbow-folder-color), var(--anp-rainbow-folder-bg-opacity)), var(--sp-sc-bar-hi) var(--sp-sc-bar-pos)), var(--sp-sc-bar-lo) var(--sp-sc-bar-neg));
+  background-color: oklch(from rgba(var(--rainbow-folder-color), var(--anp-rainbow-folder-bg-opacity)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h / alpha);
   border-radius: 5px;
   margin-bottom: 2px;
 }
@@ -7305,50 +7361,88 @@ body.theme-dark[class*="sp-dark-src-"]:not(.sp-dark-src-default):not(.sp-rainbow
 }
 
 /*===============================================================
- * GLOBAL CONTRAST SLIDER (Soft Paper Default + all 40 palettes)
- * Adjusts surfaces & text via color-mix() without CSS filter().
- * At 0, every variable resolves to the active theme's native colors.
+ * OKLCH TONE CURVE & INDEPENDENT SATURATION SLIDERS
+ * Brightness, Contrast, Shadows, Highlights, Saturation (theme)
+ * + Sidebar contrast, Sidebar saturation (sidebar frame, folders, files).
+ * Pure CSS oklch(from ...); zero filter(). Exact identity when all sliders = 0.
  *===============================================================*/
 
 body.theme-dark {
-  --sp-dc-bg-pos: calc(max(0, var(--sp-contrast, 0)) * 0.68%);
-  --sp-dc-bg-neg: calc(max(0, calc(var(--sp-contrast, 0) * -1)) * 0.38%);
-  --sp-dc-fg-pos: calc(max(0, var(--sp-contrast, 0)) * 0.75%);
-  --sp-dc-fg-neg: calc(max(0, calc(var(--sp-contrast, 0) * -1)) * 0.38%);
-  --background-primary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #000000 var(--sp-dc-bg-pos)), #777777 var(--sp-dc-bg-neg));
-  --background-primary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #000000 var(--sp-dc-bg-pos)), #777777 var(--sp-dc-bg-neg));
-  --background-secondary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #000000 var(--sp-dc-bg-pos)), #777777 var(--sp-dc-bg-neg));
-  --background-secondary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #000000 var(--sp-dc-bg-pos)), #777777 var(--sp-dc-bg-neg));
+  --sp-tone-b: calc(var(--sp-brightness, 0) * 0.0018);
+  --sp-tone-slope: calc(1 + max(0, var(--sp-contrast, 0)) * 0.0065 - max(0, calc(var(--sp-contrast, 0) * -1)) * 0.0045);
+  --sp-tone-s: calc(var(--sp-shadows, 0) * 0.0022);
+  --sp-tone-h: calc(var(--sp-highlights, 0) * 0.0022);
+  --sp-sat-mult: calc(1 + max(0, var(--sp-saturation, 0)) * 0.0075 - max(0, calc(var(--sp-saturation, 0) * -1)) * 0.01);
+  --sp-sc-slope: calc(1 + max(0, var(--sp-sidebar-contrast, 0)) * 0.0060 - max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.0045);
+  --sp-sb-sat-mult: calc(1 + max(0, var(--sp-sidebar-saturation, 0)) * 0.0075 - max(0, calc(var(--sp-sidebar-saturation, 0) * -1)) * 0.01);
+  --background-primary: oklch(from rgb(var(--ctp-base)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-primary-alt: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-secondary: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-secondary-alt: oklch(from rgb(var(--ctp-crust)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
   --card-foreground-color: var(--background-primary);
   --code-background: var(--background-secondary-alt);
   --color-base-00: var(--background-secondary-alt);
   --color-base-10: var(--background-secondary);
   --color-base-20: var(--background-primary);
-  --color-base-25: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface0)), #000000 var(--sp-dc-bg-pos)), #777777 var(--sp-dc-bg-neg));
-  --background-modifier-border: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface0)), #000000 var(--sp-dc-bg-pos)), #808080 var(--sp-dc-bg-neg));
-  --text-normal: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #ffffff var(--sp-dc-fg-pos)), #8a8a8a var(--sp-dc-fg-neg));
-  --text-muted: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-subtext1)), #ffffff var(--sp-dc-fg-pos)), #808080 var(--sp-dc-fg-neg));
-  --text-faint: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-overlay2)), #e0e0e0 var(--sp-dc-fg-pos)), #787878 var(--sp-dc-fg-neg));
+  --color-base-25: oklch(from rgb(var(--ctp-surface0)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-modifier-border: oklch(from rgb(var(--ctp-surface0)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-normal: oklch(from rgb(var(--ctp-text)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-muted: oklch(from rgb(var(--ctp-subtext1)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-faint: oklch(from rgb(var(--ctp-overlay2)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
   --nav-item-color: var(--text-normal);
-  /* Independent sidebar contrast slider (--sp-sidebar-contrast: -100..+100) */
-  --sp-sc-bar-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.40%);
-  --sp-sc-bar-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.65%);
-  --sp-sc-bg-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.68%);
-  --sp-sc-bg-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.38%);
-  --sp-sc-ink-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.70%);
-  --sp-sc-ink-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.20%);
-  --sp-sc-bar-hi: #ffffff;
-  --sp-sc-bar-lo: #7e8294;
-  --sp-sb-accent-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-accent)), #ffffff var(--sp-sc-bar-pos)), #7e8294 var(--sp-sc-bar-neg));
-  --sp-sb-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #000000 var(--sp-sc-bg-pos)), #777777 var(--sp-sc-bg-neg));
-  --sp-sb-calm-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #000000 var(--sp-sc-bg-pos)), #777777 var(--sp-sc-bg-neg));
-  --sp-sb-chrome-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #000000 var(--sp-sc-bg-pos)), #777777 var(--sp-sc-bg-neg));
-  --sp-sb-folder-ink: color-mix(in srgb, color-mix(in srgb, var(--sp-folder-ink), #000000 var(--sp-sc-ink-pos)), #383838 var(--sp-sc-ink-neg));
+  --color-accent: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --interactive-accent: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-accent: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --blockquote-border-color: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --heading-formatting: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --sp-sb-accent-bg: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-card-bg: oklch(from rgb(var(--ctp-base)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-calm-card-bg: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-chrome-bg: oklch(from rgb(var(--ctp-crust)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-folder-ink: oklch(from var(--sp-folder-ink) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
 
 body.theme-dark .inline-title,
 body.theme-dark .tree-item-inner-text {
   color: var(--text-normal);
+}
+
+body.theme-dark .markdown-rendered .internal-link,
+body.theme-dark .cm-hmd-internal-link,
+body.theme-dark .markdown-rendered .external-link,
+body.theme-dark .cm-link,
+body.theme-dark .cm-url {
+  color: oklch(from var(--sp-teal-link) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-dark .markdown-rendered h1,
+body.theme-dark .HyperMD-header-1 {
+  color: oklch(from var(--h1-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-dark .markdown-rendered h2,
+body.theme-dark .HyperMD-header-2 {
+  color: oklch(from var(--h2-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-dark .markdown-rendered h3,
+body.theme-dark .HyperMD-header-3 {
+  color: oklch(from var(--h3-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-dark .markdown-rendered h4,
+body.theme-dark .HyperMD-header-4 {
+  color: oklch(from var(--h4-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-dark .markdown-rendered h5,
+body.theme-dark .HyperMD-header-5 {
+  color: oklch(from var(--h5-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-dark .markdown-rendered h6,
+body.theme-dark .HyperMD-header-6 {
+  color: oklch(from var(--h6-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
 }
 
 body.theme-dark:not(.sp-status-bar-blue) .status-bar {
@@ -7357,48 +7451,85 @@ body.theme-dark:not(.sp-status-bar-blue) .status-bar {
 }
 
 body.theme-dark .nav-files-container > div > .nav-file > .nav-file-title {
-  background-color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface2)), #000000 var(--sp-sc-bg-pos)), #7c7c7c var(--sp-sc-bg-neg));
-  color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #ffffff var(--sp-sc-ink-pos)), #8a8a8a var(--sp-sc-bg-neg));
+  background-color: oklch(from rgb(var(--ctp-surface2)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  color: oklch(from rgb(var(--ctp-text)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
 
 body.theme-light {
-  --sp-dc-bg-pos: calc(max(0, var(--sp-contrast, 0)) * 0.95%);
-  --sp-dc-bg-neg: calc(max(0, calc(var(--sp-contrast, 0) * -1)) * 0.35%);
-  --sp-dc-fg-pos: calc(max(0, var(--sp-contrast, 0)) * 0.80%);
-  --sp-dc-fg-neg: calc(max(0, calc(var(--sp-contrast, 0) * -1)) * 0.32%);
-  --background-primary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #ffffff var(--sp-dc-bg-pos)), #b8b8b8 var(--sp-dc-bg-neg));
-  --background-primary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #ffffff var(--sp-dc-bg-pos)), #b8b8b8 var(--sp-dc-bg-neg));
-  --background-secondary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #ffffff var(--sp-dc-bg-pos)), #b8b8b8 var(--sp-dc-bg-neg));
-  --background-secondary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #ffffff var(--sp-dc-bg-pos)), #b8b8b8 var(--sp-dc-bg-neg));
+  --sp-tone-b: calc(var(--sp-brightness, 0) * 0.0018);
+  --sp-tone-slope: calc(1 + max(0, var(--sp-contrast, 0)) * 0.0065 - max(0, calc(var(--sp-contrast, 0) * -1)) * 0.0045);
+  --sp-tone-s: calc(var(--sp-shadows, 0) * 0.0022);
+  --sp-tone-h: calc(var(--sp-highlights, 0) * 0.0022);
+  --sp-sat-mult: calc(1 + max(0, var(--sp-saturation, 0)) * 0.0075 - max(0, calc(var(--sp-saturation, 0) * -1)) * 0.01);
+  --sp-sc-slope: calc(1 + max(0, var(--sp-sidebar-contrast, 0)) * 0.0060 - max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.0045);
+  --sp-sb-sat-mult: calc(1 + max(0, var(--sp-sidebar-saturation, 0)) * 0.0075 - max(0, calc(var(--sp-sidebar-saturation, 0) * -1)) * 0.01);
+  --background-primary: oklch(from rgb(var(--ctp-base)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-primary-alt: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-secondary: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-secondary-alt: oklch(from rgb(var(--ctp-crust)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
   --card-foreground-color: var(--background-primary);
   --code-background: var(--background-secondary-alt);
   --color-base-00: var(--background-primary);
   --color-base-10: var(--background-secondary);
   --color-base-20: var(--background-secondary-alt);
-  --color-base-25: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface0)), #ffffff var(--sp-dc-bg-pos)), #b0b0b0 var(--sp-dc-bg-neg));
-  --background-modifier-border: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface1)), #ffffff var(--sp-dc-bg-pos)), #a4a4a4 var(--sp-dc-bg-neg));
-  --text-normal: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #000000 var(--sp-dc-fg-pos)), #8f8f8f var(--sp-dc-fg-neg));
-  --text-muted: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-overlay2)), #000000 var(--sp-dc-fg-pos)), #969696 var(--sp-dc-fg-neg));
-  --text-faint: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-subtext0)), #000000 var(--sp-dc-fg-pos)), #999999 var(--sp-dc-fg-neg));
+  --color-base-25: oklch(from rgb(var(--ctp-surface0)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --background-modifier-border: oklch(from rgb(var(--ctp-surface1)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-normal: oklch(from rgb(var(--ctp-text)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-muted: oklch(from rgb(var(--ctp-overlay2)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-faint: oklch(from rgb(var(--ctp-subtext0)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
   --nav-item-color: var(--text-normal);
-  /* Independent sidebar contrast slider (--sp-sidebar-contrast: -100..+100) */
-  --sp-sc-bar-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.40%);
-  --sp-sc-bar-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.55%);
-  --sp-sc-bg-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.95%);
-  --sp-sc-bg-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.35%);
-  --sp-sc-ink-pos: calc(max(0, var(--sp-sidebar-contrast, 0)) * 0.70%);
-  --sp-sc-ink-neg: calc(max(0, calc(var(--sp-sidebar-contrast, 0) * -1)) * 0.20%);
-  --sp-sc-bar-hi: #000000;
-  --sp-sc-bar-lo: #888890;
-  --sp-sb-accent-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-accent)), #000000 var(--sp-sc-bar-pos)), #888890 var(--sp-sc-bar-neg));
-  --sp-sb-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #ffffff var(--sp-sc-bg-pos)), #b8b8b8 var(--sp-sc-bg-neg));
-  --sp-sb-calm-card-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #ffffff var(--sp-sc-bg-pos)), #b8b8b8 var(--sp-sc-bg-neg));
-  --sp-sb-chrome-bg: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #ffffff var(--sp-sc-bg-pos)), #b8b8b8 var(--sp-sc-bg-neg));
-  --sp-sb-folder-ink: color-mix(in srgb, color-mix(in srgb, var(--sp-folder-ink), #ffffff var(--sp-sc-ink-pos)), #d8d8d8 var(--sp-sc-ink-neg));
+  --color-accent: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --interactive-accent: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --text-accent: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --blockquote-border-color: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --heading-formatting: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+  --sp-sb-accent-bg: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-card-bg: oklch(from rgb(var(--ctp-base)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-calm-card-bg: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-chrome-bg: oklch(from rgb(var(--ctp-crust)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-folder-ink: oklch(from var(--sp-folder-ink) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
 
 body.theme-light .inline-title {
   color: var(--text-normal);
+}
+
+body.theme-light .markdown-rendered .internal-link,
+body.theme-light .cm-hmd-internal-link,
+body.theme-light .markdown-rendered .external-link,
+body.theme-light .cm-link,
+body.theme-light .cm-url {
+  color: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-light .markdown-rendered h1,
+body.theme-light .HyperMD-header-1 {
+  color: oklch(from var(--h1-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-light .markdown-rendered h2,
+body.theme-light .HyperMD-header-2 {
+  color: oklch(from var(--h2-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-light .markdown-rendered h3,
+body.theme-light .HyperMD-header-3 {
+  color: oklch(from var(--h3-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-light .markdown-rendered h4,
+body.theme-light .HyperMD-header-4 {
+  color: oklch(from var(--h4-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-light .markdown-rendered h5,
+body.theme-light .HyperMD-header-5 {
+  color: oklch(from var(--h5-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
+}
+
+body.theme-light .markdown-rendered h6,
+body.theme-light .HyperMD-header-6 {
+  color: oklch(from var(--h6-color) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
 }
 
 body.theme-light:not(.sp-status-bar-blue) .status-bar {
@@ -7407,6 +7538,6 @@ body.theme-light:not(.sp-status-bar-blue) .status-bar {
 }
 
 body.theme-light .nav-files-container > div > .nav-file > .nav-file-title {
-  background-color: color-mix(in srgb, color-mix(in srgb, var(--sp-root-file-bg-light), #ffffff var(--sp-sc-bg-pos)), #a8a8a8 var(--sp-sc-bg-neg));
-  color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #000000 var(--sp-sc-ink-pos)), #8f8f8f var(--sp-sc-bg-neg));
+  background-color: oklch(from var(--sp-root-file-bg-light) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  color: oklch(from rgb(var(--ctp-text)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
