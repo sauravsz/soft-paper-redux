@@ -1,16 +1,24 @@
 # Soft Paper Redux
 
-Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **20 curated, calm color palettes** inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes, [rex-themes](https://github.com/AlbertoBarrago/rex-themes), and [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin), switched inside simplified **Style Settings** sections.
+Calm, single-file Obsidian theme forked from [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12, GPL-3.0) with **20 curated palettes**, pure-CSS **OKLCH tone & saturation sliders**, **independent sidebar controls**, a **calm matching sidebar**, a **Note title bar** toggle, and simplified **4-section A–Z Style Settings**.
 
-- **Separate theme name & Style Settings ID**: Installed as `Soft Paper Redux` (`id: soft-paper-redux-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
-- **Default theme (`Soft Paper Redux`)**: Matches the AnuPpuccin `ctp-mocha-old` (dark, teal accent) and `ctp-rosepine-light` (light, blue accent) setup with custom overrides, `New York` + `Fraunces` fonts, H1–H4 colored dividers, H1–H6 weights/sizes (`anp-h3-green`), `tag-radius: 2px`, floating status bar, accent colorful frame, and AnuPpuccin Full Rainbow 11-color folders.
-- **OKLCH Tone & Color sliders**: Under **Appearance > Tone & Color**, pure-CSS `oklch(from ...)` sliders (zero `filter:`) control **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** for the theme separately from **Sidebar contrast** and **Sidebar saturation** across **all** themes (`Soft Paper Redux` + all 20 palettes).
-- **Simple Style Settings (4 sections, A–Z)**: Organized into **Appearance** (including **Dark theme**, **Light theme**, and collapsed **Tone & Color**), **Properties**, **Sidebar & Folders**, and **Spacing & Density**.
-- **Fast & compliant**: Pure single-file `theme.css` (no build step), zero `!important`, zero `:has()`, and no added animations, filters, or wildcard selectors.
-- **WCAG-verified palettes**: Every curated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and folder chips readable (`>= 4.5:1` for text, links, accent ink, and folder chips; `>= 4.0:1` for faint text and headings).
-- **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors.
-- **Accent colorful frame & AnuPpuccin-style cards**: Active by default for all Rex palettes (outer frame, sidebar headers, left ribbon, vault bar, and toggle buttons consistently use `rgb(var(--ctp-accent))` with contrast-safe icons and vault chevron; inner cards use `8px` radius, `1px` padding, and subtle card shadows). Toggle **Use calm sidebar** under **Sidebar & Folders** to switch to calm `--ctp-crust`/`--ctp-mantle` sidebar chrome.
-- **AnuPpuccin Full Rainbow 11-color folders**: Replaces upstream Soft Paper's 7 repeated mauve slots with an 11-color smooth spectrum (`red -> maroon -> peach -> yellow -> green -> teal -> sky -> sapphire -> blue -> lavender -> mauve`, `0.9` opacity, `5px` radius, `2px` gap, `--ctp-base` ink) across all 20 palettes without needing **Soft rainbow folders** enabled. `Catppuccin Mocha`, `Macchiato`, and `Frappe` use canonical Catppuccin hues; dark root files stay dark when unfocused (highlighted on focus). Subfolders and nested bookmarks inherit their parent color.
+<p align="center">
+  <img src="screenshot.png" width="49%" alt="Soft Paper Redux dark mode" />
+  <img src="screenshot-light.png" width="49%" alt="Soft Paper Redux light mode" />
+</p>
+
+## What Sets Soft Paper Redux Apart
+
+- **Separate identity**: Installed as `Soft Paper Redux` (`id: soft-paper-redux-settings`), so it coexists side-by-side with upstream `Soft Paper`.
+- **Default `Soft Paper Redux` palette**: Teal accent dark mode and warm blue-accent light mode with `New York` (body/headings) + `Fraunces` (UI) defaults, falling back cleanly to `Georgia, serif` and `system-ui, sans-serif` on Windows/Linux. Includes H1–H4 colored bottom dividers, floating status bar, `tag-radius: 2px`, and Full Rainbow 11-color folders.
+- **20 curated palettes + Default**: Switched via one flat **Dark theme** dropdown (`7` options) and one flat **Light theme** dropdown (`15` options) under **Appearance** — no nested group pickers.
+- **Pure-CSS OKLCH Tone & Color sliders**: Under **Appearance > Tone & Color**, `oklch(from ...)` sliders (zero `filter:`) tune **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** across **all** themes (`Soft Paper Redux` + all 20 palettes).
+- **Independent sidebar controls**: **Sidebar contrast** and **Sidebar saturation** adjust the frame, Full Rainbow folders, calm sidebar surfaces, and unfocused root files separately from note colors.
+- **Calm sidebar & rounded cards**: Accent frame by default (`12px` card radius, `8px` concentric tabs, `overflow: hidden` card clipping, macOS traffic-light clearance before left-sidebar icons). Toggle **Use calm sidebar** under **Sidebar & Folders** to match the sidebar header, inner cards, left ribbon, and vault bar directly to `--background-primary` behind a flush edge-to-edge top tab bar.
+- **Note title bar control**: Switch between **Shown** *(default)*, **Auto-hide on hover**, and **Hidden** under **Appearance > Note title bar** (desktop editor panes only).
+- **Simple Style Settings (4 sections, A–Z)**: **Appearance** (including **Dark theme**, **Light theme**, and collapsed **Tone & Color**), **Properties**, **Sidebar & Folders**, and **Spacing & Density**.
+- **Full Rainbow 11-color folders**: Replaces upstream Soft Paper's 7 repeated mauve slots with an 11-color smooth spectrum (`red -> maroon -> peach -> yellow -> green -> teal -> sky -> sapphire -> blue -> lavender -> mauve`, `0.9` opacity, `5px` radius, `2px` gap, `--ctp-base` ink) across all 20 palettes. `Mocha`, `Macchiato`, and `Frappe` use canonical hues; dark root files stay dark when unfocused; subfolders and nested bookmarks inherit their parent color.
+- **WCAG-verified & lightweight**: Single-file `theme.css` (no build step), zero `!important`, zero `:has()`, zero `filter:`, `>= 4.5:1` for text/links/accent ink/folder chips and `>= 4.0:1` for faint text and headings across all 20 curated palettes.
 
 ## Install
 

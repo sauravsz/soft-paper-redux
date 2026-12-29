@@ -1,4 +1,4 @@
-# Contributing to Soft Paper
+# Contributing to Soft Paper Redux
 
 Thanks for helping out.
 
@@ -20,7 +20,7 @@ Open an issue first to talk it through. Pull requests are welcome after that.
 - Edit `theme.css` only. There is no build step.
 - No `!important` and no `:has()`. Raise selector specificity or use Obsidian's CSS variables instead.
 - Check both light and dark mode.
-- Keep it light: no heavy animations, filters or broad wildcard selectors. Soft Paper exists to stay fast.
+- Keep it light: no heavy animations, filters or broad wildcard selectors. Soft Paper Redux exists to stay fast.
 
 ## License
 
