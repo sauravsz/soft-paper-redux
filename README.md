@@ -8,6 +8,7 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 - **WCAG-verified palettes**: Every generated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and all 5 ACE folder chips readable (`>= 4.5:1` for text, links, accent ink, and ACE folder chips; `>= 4.0:1` for faint text and headings).
 - **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors. `Silver Point Dark` and `Silver Point Light` stay strictly monochrome.
 - **Calm Rex sidebar**: Active automatically for all Rex palettes (outer sidebar chrome, tab headers, left ribbon, and vault bar use `--ctp-crust`; inner sidebar panes and dock actions use `--ctp-mantle`; accent stays reserved for active tabs and toggle buttons). Toggle **Keep Soft Paper accent sidebar** in Style Settings to restore Soft Paper's bright accent sidebar chrome.
+- **11 distinct default folder colors**: Replaces upstream Soft Paper's 7 repeated mauve slots with 11 distinct contrast-verified solid hues across all 52 Rex palettes without needing **Rainbow-Colored Folders** enabled. Subfolders inherit their parent color.
 
 ## Install
 
