@@ -2,9 +2,17 @@
 
 A calm, colorful theme for Obsidian with 7 dark and 15 light color styles, easy sliders to tweak brightness and contrast, and simple settings.
 
+### Dark mode (default)
 ![Soft Paper Redux dark mode](screenshot.png)
 
-[See light mode](screenshot-light.png)
+### Light mode (default)
+![Soft Paper Redux light mode](screenshot-light.png)
+
+### More palettes
+
+![Dark palettes: Everforest Dark, Rosé Pine, Notion Dark, Frappe](screenshots/palettes-dark.png)
+
+![Light palettes: Everforest Light, Latte, Glacier Mint, Lavender Postcard](screenshots/palettes-light.png)
 
 ## How to install
 
