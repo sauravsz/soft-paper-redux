@@ -1,36 +1,38 @@
 # Soft Paper Rex
 
-Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **52 selectable color palettes** inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes and [rex-themes](https://github.com/AlbertoBarrago/rex-themes), switched directly inside the Obsidian **Style Settings** plugin.
+Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **26 curated, calm color palettes** (pruned from 52 by dropping high-contrast/neon themes) inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes and [rex-themes](https://github.com/AlbertoBarrago/rex-themes), switched inside simplified **Style Settings** sections.
 
 - **Separate theme name & Style Settings ID**: Installed as `Soft Paper Rex` (`id: soft-paper-rex-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
-- **Zero-change default**: Both **Dark mode palette** and **Light mode palette** default to `Soft Paper (Default)`, preserving upstream Soft Paper visuals pixel-for-pixel.
+- **Zero-change default**: Both **Active dark group** and **Active light group** default to `Soft Paper (Default)`, preserving upstream Soft Paper visuals pixel-for-pixel.
+- **Simple Style Settings (5 sections)**: Organized into **Themes** (`Dark Themes` & `Light Themes` with group selectors so dropdowns never conflict), **Sidebar & Folders**, **Spacing & Density**, **Properties**, and **Appearance**.
 - **Fast & compliant**: Pure single-file `theme.css` (no build step), zero `!important`, zero `:has()`, and no added animations, filters, or wildcard selectors.
-- **WCAG-verified palettes**: Every generated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and all 5 ACE folder chips readable (`>= 4.5:1` for text, links, accent ink, and ACE folder chips; `>= 4.0:1` for faint text and headings).
-- **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors. `Silver Point Dark` and `Silver Point Light` stay strictly monochrome.
-- **Accent colorful frame & AnuPpuccin-style cards**: Active by default for all Rex palettes (outer frame, sidebar headers, left ribbon, vault bar, and toggle buttons consistently use `rgb(var(--ctp-accent))` with contrast-safe icons and vault chevron; inner cards use `8px` radius, `1px` padding, and subtle card shadows). Toggle **Use calm Rex sidebar** in Style Settings to switch to calm `--ctp-crust`/`--ctp-mantle` sidebar chrome.
-- **AnuPpuccin Full Rainbow 11-color folders**: Replaces upstream Soft Paper's 7 repeated mauve slots with an 11-color smooth spectrum (`red -> maroon -> peach -> yellow -> green -> teal -> sky -> sapphire -> blue -> lavender -> mauve`, `0.9` opacity, `5px` radius, `2px` gap, `--ctp-base` ink) across all 52 Rex palettes without needing **Rainbow-Colored Folders** enabled. `Catppuccin Mocha` uses canonical `ctp-mocha-old` hues; dark root files stay dark when unfocused (highlighted on focus). Subfolders and nested bookmarks inherit their parent color.
+- **WCAG-verified palettes**: Every curated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and folder chips readable (`>= 4.5:1` for text, links, accent ink, and folder chips; `>= 4.0:1` for faint text and headings).
+- **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors. `Silver Point Dark` stays strictly monochrome.
+- **Accent colorful frame & AnuPpuccin-style cards**: Active by default for all Rex palettes (outer frame, sidebar headers, left ribbon, vault bar, and toggle buttons consistently use `rgb(var(--ctp-accent))` with contrast-safe icons and vault chevron; inner cards use `8px` radius, `1px` padding, and subtle card shadows). Toggle **Use calm sidebar** under **Sidebar & Folders** to switch to calm `--ctp-crust`/`--ctp-mantle` sidebar chrome.
+- **AnuPpuccin Full Rainbow 11-color folders**: Replaces upstream Soft Paper's 7 repeated mauve slots with an 11-color smooth spectrum (`red -> maroon -> peach -> yellow -> green -> teal -> sky -> sapphire -> blue -> lavender -> mauve`, `0.9` opacity, `5px` radius, `2px` gap, `--ctp-base` ink) across all 26 palettes without needing **Soft rainbow folders** enabled. `Catppuccin Mocha` uses canonical `ctp-mocha-old` hues; dark root files stay dark when unfocused (highlighted on focus). Subfolders and nested bookmarks inherit their parent color.
 
 ## Install
 
 1. Download `theme.css` and `manifest.json` into `<your-vault>/.obsidian/themes/Soft Paper Rex/`.
 2. In Obsidian, open **Settings > Appearance > Themes** and select **Soft Paper Rex**.
-3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Rex > Rex Color Palettes** to pick a Dark and/or Light palette.
+3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Rex > Themes** and pick an active group and palette.
 
-## Included Palettes (52 Total)
+## Included Palettes (26 Total)
 
-### Dark Palettes (36 + Soft Paper Default)
+### Dark Palettes (16 + Soft Paper Default)
 
-| Source | Palettes |
+| Group | Palettes |
 | --- | --- |
-| Rex built-in via [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (27) | Abyssal Trench, Basalt Shore, Cathode Amber, Charcoal Atelier, Cinder Peak, Cobalt Foundry, Ember Hollow, Heliotrope Haze, Ink Meridian, Juniper Smoke, Merino Dark, Midnight Tundra, Misty Forest, Moss Cathedral, Neon Arcade, Nocturne Rose, Oxblood Library, Petrol Lagoon, Phosphor Archive, Polar Aurora, Roasted Umber, Saffron Nightfall, Silver Point Dark, Sonoran Dusk, Static Noir, Velvet Dusk, Whitby Bay |
-| Classic terminal via [rex-themes](https://github.com/AlbertoBarrago/rex-themes) (9) | Albz, Catppuccin Mocha, Dracula, Gruvbox Dark, Night Owl, Nord, One Dark, Rosé Pine, Tokyo Night |
+| Classic (5) | Catppuccin Mocha *(default)*, Nord, One Dark, Rosé Pine, Tokyo Night |
+| Cool & Forest (6) | Abyssal Trench, Basalt Shore, Cobalt Foundry, Juniper Smoke, Misty Forest *(default)*, Moss Cathedral |
+| Warm & Neutral (5) | Charcoal Atelier, Roasted Umber *(default)*, Silver Point Dark, Sonoran Dusk, Velvet Dusk |
 
-### Light Palettes (16 + Soft Paper Default)
+### Light Palettes (10 + Soft Paper Default)
 
-| Source | Palettes |
+| Group | Palettes |
 | --- | --- |
-| Rex built-in via [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (14) | Alpine Milk, Buttercream Diner, Coastal Linen, Glacier Mint, Ivory Gallery, Lavender Postcard, Merino Light, Newsprint Fog, Orchard Breeze, Peach Veranda, Porcelain Morning, Silver Point Light, Sunlit Parchment, Terracotta Noon |
-| Classic terminal via [rex-themes](https://github.com/AlbertoBarrago/rex-themes) (2) | Catppuccin Latte, Solarized Light |
+| Classic (2) | Catppuccin Latte *(default)*, Solarized Light |
+| Soft Paper (8) | Buttercream Diner, Coastal Linen *(default)*, Glacier Mint, Lavender Postcard, Orchard Breeze, Peach Veranda, Sunlit Parchment, Terracotta Noon |
 
 ## Attribution
 
