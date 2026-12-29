@@ -446,6 +446,23 @@ settings:
     type: class-toggle
     default: true
   -
+    id: sp-view-header
+    title: Note title bar
+    description: Show, auto-hide on hover (matching AnuPpuccin), or hide the note navigation/title bar.
+    type: class-select
+    allowEmpty: false
+    default: sp-view-header-show
+    options:
+      -
+        label: Shown
+        value: sp-view-header-show
+      -
+        label: Auto-hide on hover
+        value: sp-view-header-autohide
+      -
+        label: Hidden
+        value: sp-view-header-hide
+  -
     id: sp-status-bar-blue
     title: Accent status bar
     description: Color the lower-right status bar with the active accent.
@@ -7736,4 +7753,51 @@ body.theme-light:not(.sp-status-bar-blue) .status-bar {
 body.theme-light .nav-files-container > div > .nav-file > .nav-file-title {
   background-color: oklch(from var(--sp-root-file-bg-light) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   color: oklch(from rgb(var(--ctp-text)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+}
+
+/*===============================================================
+ * NOTE TITLE BAR (.mod-root .view-header) — Show / Auto-hide / Hidden
+ * Scoped to main editor splits so sidebar pane headers stay intact.
+ *===============================================================*/
+
+body.sp-view-header-hide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header {
+  display: none;
+}
+
+body.sp-view-header-autohide:not(.is-mobile) {
+  --sp-vh-delay: 150ms;
+  --sp-vh-duration: 240ms;
+  --sp-vh-peek: 18px;
+  --sp-vh-height: var(--header-height, 40px);
+}
+
+body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header {
+  margin-top: calc(var(--sp-vh-height) * -1);
+  position: relative;
+  transition: transform var(--sp-vh-duration) var(--sp-vh-delay);
+  z-index: 2;
+}
+
+body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header::before {
+  bottom: calc(var(--sp-vh-peek) * -1);
+  content: "";
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 0;
+  transition: transform var(--sp-vh-duration) var(--sp-vh-delay);
+}
+
+body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header:is(:hover, :focus-within)::before {
+  transform: translateY(var(--sp-vh-peek));
+}
+
+body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header:is(:hover, :focus-within),
+body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header:is(:hover, :focus-within) + .view-content {
+  transform: translateY(var(--sp-vh-height));
+}
+
+body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-content {
+  transition: transform var(--sp-vh-duration) var(--sp-vh-delay);
 }
