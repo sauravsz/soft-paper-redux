@@ -43,8 +43,11 @@ settings:
         label: Soft Paper (Default)
         value: sp-dark-src-default
       -
-        label: Classic (5)
+        label: Classic (7)
         value: sp-dark-src-classic
+      -
+        label: AnuPpuccin (8)
+        value: sp-dark-src-anp
       -
         label: Cool & Forest (6)
         value: sp-dark-src-cool
@@ -62,6 +65,12 @@ settings:
         label: Catppuccin Mocha
         value: sp-dark-catppuccin-mocha
       -
+        label: Catppuccin Macchiato
+        value: sp-dark-catppuccin-macchiato
+      -
+        label: Catppuccin Frappe
+        value: sp-dark-catppuccin-frappe
+      -
         label: Nord
         value: sp-dark-nord
       -
@@ -73,6 +82,37 @@ settings:
       -
         label: Tokyo Night
         value: sp-dark-tokyo-night
+  -
+    id: sp-dark-anp
+    title: AnuPpuccin
+    type: class-select
+    allowEmpty: false
+    default: sp-dark-everforest-dark
+    options:
+      -
+        label: Biscuit Dark
+        value: sp-dark-biscuit-dark
+      -
+        label: Coffee Dark
+        value: sp-dark-coffee-dark
+      -
+        label: Everforest Dark
+        value: sp-dark-everforest-dark
+      -
+        label: Flexoki Dark
+        value: sp-dark-flexoki-dark
+      -
+        label: Kanagawa Dark
+        value: sp-dark-kanagawa-dark
+      -
+        label: Material Gruvbox
+        value: sp-dark-material-gruvbox
+      -
+        label: Notion Dark
+        value: sp-dark-notion-dark
+      -
+        label: Rosebox
+        value: sp-dark-rosebox
   -
     id: sp-dark-cool
     title: Cool & Forest
@@ -138,8 +178,11 @@ settings:
         label: Soft Paper (Default)
         value: sp-light-src-default
       -
-        label: Classic (2)
+        label: Classic (3)
         value: sp-light-src-classic
+      -
+        label: AnuPpuccin (3)
+        value: sp-light-src-anp
       -
         label: Soft Paper (8)
         value: sp-light-src-soft
@@ -154,8 +197,27 @@ settings:
         label: Catppuccin Latte
         value: sp-light-catppuccin-latte
       -
+        label: Rosé Pine Dawn
+        value: sp-light-rose-pine-dawn
+      -
         label: Solarized Light
         value: sp-light-solarized-light
+  -
+    id: sp-light-anp
+    title: AnuPpuccin
+    type: class-select
+    allowEmpty: false
+    default: sp-light-sandy-beaches
+    options:
+      -
+        label: Everforest Light
+        value: sp-light-everforest-light
+      -
+        label: Luminescence
+        value: sp-light-luminescence
+      -
+        label: Sandy Beaches
+        value: sp-light-sandy-beaches
   -
     id: sp-light-soft
     title: Soft Paper
@@ -187,6 +249,15 @@ settings:
       -
         label: Terracotta Noon
         value: sp-light-terracotta-noon
+  -
+    id: sp-default-contrast
+    title: Contrast
+    description: Adjust contrast for Soft Paper (Default).
+    type: variable-number-slider
+    default: 0
+    min: -100
+    max: 100
+    step: 5
   -
     id: sp-sidebar-folders
     title: Sidebar & Folders
@@ -356,6 +427,7 @@ settings:
   --sp-folder-ink: var(--background-primary);
   --sp-frame-tab-hover: rgba(0, 0, 0, 0.16);
   --sp-frame-tab-active: rgba(0, 0, 0, 0.24);
+  --sp-default-contrast: 0;
   --sp-tree-icon-light: #525252;
   --sp-tree-text-dark: #C6CEEF;
   --sp-rainbow-text-light: rgb(40, 40, 40);
@@ -3083,14 +3155,14 @@ body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item
 }
 
 /*===============================================================
- * CURATED REX & CLASSIC COLOR PALETTES (26 TOTAL)
- * - 16 calm dark palettes (Classic 5, Cool & Forest 6, Warm & Neutral 5)
- * - 10 calm light palettes (Classic 2, Soft Paper 8)
+ * CURATED REX, ANUPPUCCIN & CLASSIC COLOR PALETTES (40 TOTAL)
+ * - 26 calm dark palettes (Classic 7, AnuPpuccin 8, Cool & Forest 6, Warm & Neutral 5)
+ * - 14 calm light palettes (Classic 3, AnuPpuccin 3, Soft Paper 8)
  * Select in Style Settings -> Themes.
  * Group-scoped selectors prevent stale dropdown selections from conflicting.
  *===============================================================*/
 
-/* --- DARK: Classic (5) --- */
+/* --- DARK: Classic (7) --- */
 /* Catppuccin Mocha (rex-themes) */
 body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-mocha {
   --ctp-rosewater: 231, 163, 192;
@@ -3180,6 +3252,186 @@ body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-mocha {
   --sp-folder-c10: 135, 176, 249;
   --sp-folder-c11: 180, 190, 254;
   --sp-folder-c1: 203, 166, 247;
+}
+/* Catppuccin Macchiato (AnuPpuccin) */
+body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-macchiato {
+  --ctp-rosewater: 244, 219, 214;
+  --ctp-flamingo: 240, 198, 198;
+  --ctp-pink: 245, 189, 230;
+  --ctp-mauve: 198, 160, 246;
+  --ctp-red: 237, 135, 150;
+  --ctp-maroon: 238, 153, 160;
+  --ctp-peach: 245, 169, 127;
+  --ctp-yellow: 238, 212, 159;
+  --ctp-green: 166, 218, 149;
+  --ctp-teal: 139, 213, 202;
+  --ctp-sky: 145, 215, 227;
+  --ctp-sapphire: 125, 196, 228;
+  --ctp-blue: 138, 173, 244;
+  --ctp-lavender: 183, 189, 248;
+  --ctp-text: 197, 207, 245;
+  --ctp-subtext1: 179, 188, 224;
+  --ctp-subtext0: 161, 170, 203;
+  --ctp-overlay2: 143, 151, 183;
+  --ctp-overlay1: 125, 132, 162;
+  --ctp-overlay0: 108, 114, 141;
+  --ctp-surface2: 84, 88, 113;
+  --ctp-surface1: 72, 76, 100;
+  --ctp-surface0: 54, 58, 79;
+  --ctp-base: 36, 39, 58;
+  --ctp-mantle: 30, 32, 48;
+  --ctp-crust: 24, 25, 38;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #7dc4e4;
+  --sp-teal-active: #8fc7e8;
+  --sp-teal-dark: #7dc4e4;
+  --sp-surface-gray: #191b29;
+  --sp-popover-titlebar-dark: #7dc4e4;
+  --sp-tab-active-text-dark: #7dc4e4;
+  --sp-sidebar-tab-active-hover-dark: #8ac6e7;
+  --sp-tree-text-dark: #c5cff5;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #24273a;
+  --sp-frame-tab-hover: #6ba5c2;
+  --sp-frame-tab-active: #6194af;
+  --sp-rainbow-text-dark: #c5cff5;
+  --sp-search-toggle-off: rgb(179, 188, 224);
+  --sp-scrollbar-thumb: rgba(197, 207, 245, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(197, 207, 245, 0.36);
+  --inline-title-color: #c5cff5;
+  --h1-color: #ed8796;
+  --h2-color: #f5a97f;
+  --h3-color: #8bd5ca;
+  --h4-color: #a6da95;
+  --h5-color: #b7bdf8;
+  --h6-color: #8d94b4;
+  --sp-h1-color: #ed8796;
+  --sp-h2-color: #f5a97f;
+  --sp-h3-color: #8bd5ca;
+  --sp-h4-color: #a6da95;
+  --sp-h5-color: #b7bdf8;
+  --sp-h6-color: #8d94b4;
+  --code-comment: rgb(143, 151, 183);
+  --code-function: rgb(138, 173, 244);
+  --code-keyword: rgb(183, 189, 248);
+  --code-string: rgb(166, 218, 149);
+  --code-value: rgb(245, 169, 127);
+  --code-property: rgb(139, 213, 202);
+  --code-tag: rgb(237, 135, 150);
+  --code-operator: rgb(145, 215, 227);
+  --code-important: rgb(238, 212, 159);
+  --sp-rf-red: 237, 135, 150;
+  --sp-rf-maroon: 238, 153, 160;
+  --sp-rf-peach: 245, 169, 127;
+  --sp-rf-yellow: 238, 212, 159;
+  --sp-rf-green: 166, 218, 149;
+  --sp-rf-teal: 139, 213, 202;
+  --sp-rf-sky: 145, 215, 227;
+  --sp-rf-sapphire: 125, 196, 228;
+  --sp-rf-blue: 138, 173, 244;
+  --sp-rf-lavender: 183, 189, 248;
+  --sp-rf-mauve: 198, 160, 246;
+  --sp-folder-c2: 237, 135, 150;
+  --sp-folder-c3: 238, 153, 160;
+  --sp-folder-c4: 245, 169, 127;
+  --sp-folder-c5: 238, 212, 159;
+  --sp-folder-c6: 166, 218, 149;
+  --sp-folder-c7: 139, 213, 202;
+  --sp-folder-c8: 145, 215, 227;
+  --sp-folder-c9: 125, 196, 228;
+  --sp-folder-c10: 138, 173, 244;
+  --sp-folder-c11: 183, 189, 248;
+  --sp-folder-c1: 198, 160, 246;
+}
+/* Catppuccin Frappe (AnuPpuccin) */
+body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-frappe {
+  --ctp-rosewater: 242, 213, 207;
+  --ctp-flamingo: 238, 190, 190;
+  --ctp-pink: 244, 184, 228;
+  --ctp-mauve: 202, 158, 230;
+  --ctp-red: 231, 130, 132;
+  --ctp-maroon: 234, 153, 156;
+  --ctp-peach: 239, 159, 118;
+  --ctp-yellow: 229, 200, 144;
+  --ctp-green: 166, 209, 137;
+  --ctp-teal: 129, 200, 190;
+  --ctp-sky: 153, 209, 219;
+  --ctp-sapphire: 133, 193, 220;
+  --ctp-blue: 140, 170, 238;
+  --ctp-lavender: 186, 187, 241;
+  --ctp-text: 198, 206, 239;
+  --ctp-subtext1: 181, 189, 220;
+  --ctp-subtext0: 165, 172, 201;
+  --ctp-overlay2: 148, 155, 183;
+  --ctp-overlay1: 131, 138, 164;
+  --ctp-overlay0: 115, 120, 145;
+  --ctp-surface2: 83, 88, 109;
+  --ctp-surface1: 81, 86, 108;
+  --ctp-surface0: 65, 69, 89;
+  --ctp-base: 48, 52, 70;
+  --ctp-mantle: 41, 44, 60;
+  --ctp-crust: 35, 38, 52;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #85c1dc;
+  --sp-teal-active: #95c4e1;
+  --sp-teal-dark: #85c1dc;
+  --sp-surface-gray: #222431;
+  --sp-popover-titlebar-dark: #85c1dc;
+  --sp-tab-active-text-dark: #85c1dc;
+  --sp-sidebar-tab-active-hover-dark: #91c3df;
+  --sp-tree-text-dark: #c6ceef;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #303446;
+  --sp-frame-tab-hover: #73a5be;
+  --sp-frame-tab-active: #6a96ad;
+  --sp-rainbow-text-dark: #c6ceef;
+  --sp-search-toggle-off: rgb(181, 189, 220);
+  --sp-scrollbar-thumb: rgba(198, 206, 239, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(198, 206, 239, 0.36);
+  --inline-title-color: #c6ceef;
+  --h1-color: #e78284;
+  --h2-color: #ef9f76;
+  --h3-color: #81c8be;
+  --h4-color: #a6d189;
+  --h5-color: #babbf1;
+  --h6-color: #9298b4;
+  --sp-h1-color: #e78284;
+  --sp-h2-color: #ef9f76;
+  --sp-h3-color: #81c8be;
+  --sp-h4-color: #a6d189;
+  --sp-h5-color: #babbf1;
+  --sp-h6-color: #9298b4;
+  --code-comment: rgb(148, 155, 183);
+  --code-function: rgb(140, 170, 238);
+  --code-keyword: rgb(186, 187, 241);
+  --code-string: rgb(166, 209, 137);
+  --code-value: rgb(239, 159, 118);
+  --code-property: rgb(129, 200, 190);
+  --code-tag: rgb(231, 130, 132);
+  --code-operator: rgb(153, 209, 219);
+  --code-important: rgb(229, 200, 144);
+  --sp-rf-red: 231, 130, 132;
+  --sp-rf-maroon: 234, 153, 156;
+  --sp-rf-peach: 239, 159, 118;
+  --sp-rf-yellow: 229, 200, 144;
+  --sp-rf-green: 166, 209, 137;
+  --sp-rf-teal: 129, 200, 190;
+  --sp-rf-sky: 153, 209, 219;
+  --sp-rf-sapphire: 133, 193, 220;
+  --sp-rf-blue: 140, 170, 238;
+  --sp-rf-lavender: 186, 187, 241;
+  --sp-rf-mauve: 202, 158, 230;
+  --sp-folder-c2: 234, 148, 149;
+  --sp-folder-c3: 234, 153, 156;
+  --sp-folder-c4: 239, 159, 118;
+  --sp-folder-c5: 229, 200, 144;
+  --sp-folder-c6: 166, 209, 137;
+  --sp-folder-c7: 129, 200, 190;
+  --sp-folder-c8: 153, 209, 219;
+  --sp-folder-c9: 133, 193, 220;
+  --sp-folder-c10: 141, 171, 238;
+  --sp-folder-c11: 186, 187, 241;
+  --sp-folder-c1: 202, 158, 230;
 }
 /* Nord (rex-themes) */
 body.theme-dark.sp-dark-src-classic.sp-dark-nord {
@@ -3540,6 +3792,728 @@ body.theme-dark.sp-dark-src-classic.sp-dark-tokyo-night {
   --sp-folder-c10: 135, 177, 252;
   --sp-folder-c11: 177, 187, 255;
   --sp-folder-c1: 204, 166, 250;
+}
+
+/* --- DARK: AnuPpuccin (8) --- */
+/* Biscuit Dark (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-biscuit-dark {
+  --ctp-rosewater: 219, 177, 127;
+  --ctp-flamingo: 205, 98, 123;
+  --ctp-pink: 174, 63, 130;
+  --ctp-mauve: 181, 126, 74;
+  --ctp-red: 220, 96, 116;
+  --ctp-maroon: 207, 48, 34;
+  --ctp-peach: 227, 156, 69;
+  --ctp-yellow: 227, 187, 69;
+  --ctp-green: 149, 154, 107;
+  --ctp-teal: 118, 143, 128;
+  --ctp-sky: 118, 143, 134;
+  --ctp-sapphire: 155, 167, 147;
+  --ctp-blue: 168, 111, 58;
+  --ctp-lavender: 207, 159, 99;
+  --ctp-text: 255, 233, 199;
+  --ctp-subtext1: 220, 201, 188;
+  --ctp-subtext0: 194, 178, 178;
+  --ctp-overlay2: 174, 152, 152;
+  --ctp-overlay1: 156, 129, 129;
+  --ctp-overlay0: 140, 110, 110;
+  --ctp-surface2: 114, 90, 90;
+  --ctp-surface1: 100, 79, 79;
+  --ctp-surface0: 83, 65, 65;
+  --ctp-base: 69, 54, 54;
+  --ctp-mantle: 45, 36, 36;
+  --ctp-crust: 26, 21, 21;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #9ba793;
+  --sp-teal-active: #b4b8a0;
+  --sp-teal-dark: #9ba793;
+  --sp-surface-gray: #302626;
+  --sp-popover-titlebar-dark: #9ba793;
+  --sp-tab-active-text-dark: #a2ac97;
+  --sp-sidebar-tab-active-hover-dark: #adb39c;
+  --sp-tree-text-dark: #ffe9c7;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #453636;
+  --sp-frame-tab-hover: #adb7a6;
+  --sp-frame-tab-active: #b9c1b3;
+  --sp-rainbow-text-dark: #ffe9c7;
+  --sp-search-toggle-off: rgb(220, 201, 188);
+  --sp-scrollbar-thumb: rgba(255, 233, 199, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(255, 233, 199, 0.36);
+  --inline-title-color: #ffe9c7;
+  --h1-color: #e6807e;
+  --h2-color: #e39c45;
+  --h3-color: #93a28f;
+  --h4-color: #9da072;
+  --h5-color: #cf9f63;
+  --h6-color: #beaa94;
+  --sp-h1-color: #e6807e;
+  --sp-h2-color: #e39c45;
+  --sp-h3-color: #93a28f;
+  --sp-h4-color: #9da072;
+  --sp-h5-color: #cf9f63;
+  --sp-h6-color: #beaa94;
+  --code-comment: rgb(174, 152, 152);
+  --code-function: rgb(168, 111, 58);
+  --code-keyword: rgb(207, 159, 99);
+  --code-string: rgb(149, 154, 107);
+  --code-value: rgb(227, 156, 69);
+  --code-property: rgb(118, 143, 128);
+  --code-tag: rgb(216, 70, 87);
+  --code-operator: rgb(118, 143, 134);
+  --code-important: rgb(227, 187, 69);
+  --sp-rf-red: 207, 34, 62;
+  --sp-rf-maroon: 207, 48, 34;
+  --sp-rf-peach: 227, 156, 69;
+  --sp-rf-yellow: 227, 187, 69;
+  --sp-rf-green: 149, 154, 107;
+  --sp-rf-teal: 118, 143, 128;
+  --sp-rf-sky: 118, 143, 134;
+  --sp-rf-sapphire: 155, 167, 147;
+  --sp-rf-blue: 168, 111, 58;
+  --sp-rf-lavender: 207, 159, 99;
+  --sp-rf-mauve: 181, 126, 74;
+  --sp-folder-c2: 236, 157, 178;
+  --sp-folder-c3: 233, 165, 176;
+  --sp-folder-c4: 243, 180, 142;
+  --sp-folder-c5: 241, 220, 174;
+  --sp-folder-c6: 170, 222, 165;
+  --sp-folder-c7: 152, 222, 210;
+  --sp-folder-c8: 143, 216, 230;
+  --sp-folder-c9: 126, 198, 230;
+  --sp-folder-c10: 144, 180, 241;
+  --sp-folder-c11: 179, 189, 246;
+  --sp-folder-c1: 202, 170, 240;
+}
+/* Coffee Dark (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-coffee-dark {
+  --ctp-rosewater: 236, 222, 213;
+  --ctp-flamingo: 234, 195, 214;
+  --ctp-pink: 234, 159, 194;
+  --ctp-mauve: 215, 159, 234;
+  --ctp-red: 234, 159, 159;
+  --ctp-maroon: 234, 169, 159;
+  --ctp-peach: 234, 178, 159;
+  --ctp-yellow: 234, 201, 159;
+  --ctp-green: 174, 213, 165;
+  --ctp-teal: 164, 234, 192;
+  --ctp-sky: 174, 224, 206;
+  --ctp-sapphire: 163, 225, 235;
+  --ctp-blue: 163, 200, 235;
+  --ctp-lavender: 182, 186, 226;
+  --ctp-text: 250, 218, 195;
+  --ctp-subtext1: 247, 204, 172;
+  --ctp-subtext0: 235, 192, 160;
+  --ctp-overlay2: 199, 163, 136;
+  --ctp-overlay1: 173, 144, 124;
+  --ctp-overlay0: 120, 102, 96;
+  --ctp-surface2: 94, 84, 86;
+  --ctp-surface1: 85, 77, 82;
+  --ctp-surface0: 76, 70, 78;
+  --ctp-base: 58, 56, 69;
+  --ctp-mantle: 47, 46, 56;
+  --ctp-crust: 38, 37, 45;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #a3e1eb;
+  --sp-teal-active: #b9dfe1;
+  --sp-teal-dark: #a3e1eb;
+  --sp-surface-gray: #292730;
+  --sp-popover-titlebar-dark: #a3e1eb;
+  --sp-tab-active-text-dark: #a3e1eb;
+  --sp-sidebar-tab-active-hover-dark: #b3e0e4;
+  --sp-tree-text-dark: #fadac3;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #3a3845;
+  --sp-frame-tab-hover: #8cbfc9;
+  --sp-frame-tab-active: #80acb6;
+  --sp-rainbow-text-dark: #fadac3;
+  --sp-search-toggle-off: rgb(247, 204, 172);
+  --sp-scrollbar-thumb: rgba(250, 218, 195, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(250, 218, 195, 0.36);
+  --inline-title-color: #fadac3;
+  --h1-color: #ea9f9f;
+  --h2-color: #eab29f;
+  --h3-color: #a4eac0;
+  --h4-color: #aed5a5;
+  --h5-color: #b6bae2;
+  --h6-color: #b7a197;
+  --sp-h1-color: #ea9f9f;
+  --sp-h2-color: #eab29f;
+  --sp-h3-color: #a4eac0;
+  --sp-h4-color: #aed5a5;
+  --sp-h5-color: #b6bae2;
+  --sp-h6-color: #b7a197;
+  --code-comment: rgb(199, 163, 136);
+  --code-function: rgb(163, 200, 235);
+  --code-keyword: rgb(182, 186, 226);
+  --code-string: rgb(174, 213, 165);
+  --code-value: rgb(234, 178, 159);
+  --code-property: rgb(164, 234, 192);
+  --code-tag: rgb(234, 159, 159);
+  --code-operator: rgb(174, 224, 206);
+  --code-important: rgb(234, 201, 159);
+  --sp-rf-red: 234, 159, 159;
+  --sp-rf-maroon: 234, 169, 159;
+  --sp-rf-peach: 234, 178, 159;
+  --sp-rf-yellow: 234, 201, 159;
+  --sp-rf-green: 174, 213, 165;
+  --sp-rf-teal: 164, 234, 192;
+  --sp-rf-sky: 174, 224, 206;
+  --sp-rf-sapphire: 163, 225, 235;
+  --sp-rf-blue: 163, 200, 235;
+  --sp-rf-lavender: 182, 186, 226;
+  --sp-rf-mauve: 215, 159, 234;
+  --sp-folder-c2: 230, 158, 176;
+  --sp-folder-c3: 227, 168, 177;
+  --sp-folder-c4: 237, 183, 149;
+  --sp-folder-c5: 238, 220, 180;
+  --sp-folder-c6: 175, 220, 171;
+  --sp-folder-c7: 160, 220, 209;
+  --sp-folder-c8: 152, 215, 226;
+  --sp-folder-c9: 135, 196, 225;
+  --sp-folder-c10: 147, 179, 233;
+  --sp-folder-c11: 181, 189, 240;
+  --sp-folder-c1: 200, 172, 234;
+}
+/* Everforest Dark (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-everforest-dark {
+  --ctp-rosewater: 231, 198, 155;
+  --ctp-flamingo: 224, 186, 207;
+  --ctp-pink: 227, 150, 174;
+  --ctp-mauve: 114, 76, 97;
+  --ctp-red: 142, 64, 64;
+  --ctp-maroon: 218, 116, 98;
+  --ctp-peach: 215, 127, 72;
+  --ctp-yellow: 107, 85, 34;
+  --ctp-green: 137, 156, 64;
+  --ctp-teal: 52, 96, 74;
+  --ctp-sky: 86, 157, 144;
+  --ctp-sapphire: 121, 168, 161;
+  --ctp-blue: 90, 147, 162;
+  --ctp-lavender: 99, 79, 111;
+  --ctp-text: 211, 198, 170;
+  --ctp-subtext1: 182, 192, 180;
+  --ctp-subtext0: 154, 167, 157;
+  --ctp-overlay2: 142, 152, 141;
+  --ctp-overlay1: 127, 137, 125;
+  --ctp-overlay0: 81, 91, 97;
+  --ctp-surface2: 74, 85, 91;
+  --ctp-surface1: 64, 76, 81;
+  --ctp-surface0: 55, 66, 71;
+  --ctp-base: 47, 56, 62;
+  --ctp-mantle: 39, 47, 52;
+  --ctp-crust: 34, 40, 44;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #79a8a1;
+  --sp-teal-active: #a1b6a5;
+  --sp-teal-dark: #79a8a1;
+  --sp-surface-gray: #21272b;
+  --sp-popover-titlebar-dark: #79a8a1;
+  --sp-tab-active-text-dark: #86aca2;
+  --sp-sidebar-tab-active-hover-dark: #89ada3;
+  --sp-tree-text-dark: #d3c6aa;
+  --sp-folder-text-dark: #d3c6aa;
+  --sp-folder-ink: #2f383e;
+  --sp-frame-tab-hover: #91b8b2;
+  --sp-frame-tab-active: #a1c2bd;
+  --sp-rainbow-text-dark: #d3c6aa;
+  --sp-search-toggle-off: rgb(182, 192, 180);
+  --sp-scrollbar-thumb: rgba(211, 198, 170, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(211, 198, 170, 0.36);
+  --inline-title-color: #d3c6aa;
+  --h1-color: #d88278;
+  --h2-color: #d78652;
+  --h3-color: #6fa583;
+  --h4-color: #91a14c;
+  --h5-color: #b490ca;
+  --h6-color: #9b9585;
+  --sp-h1-color: #d88278;
+  --sp-h2-color: #d78652;
+  --sp-h3-color: #6fa583;
+  --sp-h4-color: #91a14c;
+  --sp-h5-color: #b490ca;
+  --sp-h6-color: #9b9585;
+  --code-comment: rgb(142, 152, 141);
+  --code-function: rgb(90, 147, 162);
+  --code-keyword: rgb(180, 144, 202);
+  --code-string: rgb(137, 156, 64);
+  --code-value: rgb(215, 127, 72);
+  --code-property: rgb(86, 157, 121);
+  --code-tag: rgb(218, 99, 98);
+  --code-operator: rgb(86, 157, 144);
+  --code-important: rgb(191, 152, 61);
+  --sp-rf-red: 218, 99, 98;
+  --sp-rf-maroon: 218, 116, 98;
+  --sp-rf-peach: 215, 127, 72;
+  --sp-rf-yellow: 191, 152, 61;
+  --sp-rf-green: 137, 156, 64;
+  --sp-rf-teal: 86, 157, 121;
+  --sp-rf-sky: 86, 157, 144;
+  --sp-rf-sapphire: 121, 168, 161;
+  --sp-rf-blue: 90, 147, 162;
+  --sp-rf-lavender: 180, 144, 202;
+  --sp-rf-mauve: 184, 123, 157;
+  --sp-folder-c2: 243, 145, 173;
+  --sp-folder-c3: 240, 161, 174;
+  --sp-folder-c4: 250, 177, 132;
+  --sp-folder-c5: 244, 219, 165;
+  --sp-folder-c6: 163, 225, 158;
+  --sp-folder-c7: 141, 224, 210;
+  --sp-folder-c8: 130, 219, 234;
+  --sp-folder-c9: 112, 199, 238;
+  --sp-folder-c10: 135, 177, 252;
+  --sp-folder-c11: 177, 187, 255;
+  --sp-folder-c1: 204, 166, 249;
+}
+/* Flexoki Dark (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-flexoki-dark {
+  --ctp-rosewater: 245, 224, 220;
+  --ctp-flamingo: 242, 205, 205;
+  --ctp-pink: 245, 194, 231;
+  --ctp-mauve: 203, 166, 247;
+  --ctp-red: 243, 139, 168;
+  --ctp-maroon: 235, 160, 172;
+  --ctp-peach: 250, 179, 135;
+  --ctp-yellow: 249, 226, 175;
+  --ctp-green: 166, 227, 161;
+  --ctp-teal: 148, 226, 213;
+  --ctp-sky: 137, 220, 235;
+  --ctp-sapphire: 116, 199, 236;
+  --ctp-blue: 135, 176, 249;
+  --ctp-lavender: 180, 190, 254;
+  --ctp-text: 207, 206, 196;
+  --ctp-subtext1: 179, 177, 168;
+  --ctp-subtext0: 158, 156, 148;
+  --ctp-overlay2: 136, 134, 129;
+  --ctp-overlay1: 123, 122, 116;
+  --ctp-overlay0: 111, 110, 105;
+  --ctp-surface2: 87, 86, 83;
+  --ctp-surface1: 64, 62, 60;
+  --ctp-surface0: 52, 51, 49;
+  --ctp-base: 28, 27, 26;
+  --ctp-mantle: 16, 15, 15;
+  --ctp-crust: 8, 7, 7;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #74c7ec;
+  --sp-teal-active: #8bc9e2;
+  --sp-teal-dark: #74c7ec;
+  --sp-surface-gray: #141312;
+  --sp-popover-titlebar-dark: #74c7ec;
+  --sp-tab-active-text-dark: #74c7ec;
+  --sp-sidebar-tab-active-hover-dark: #84c8e5;
+  --sp-tree-text-dark: #cfcec4;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #1c1b1a;
+  --sp-frame-tab-hover: #61a4c3;
+  --sp-frame-tab-active: #5691ac;
+  --sp-rainbow-text-dark: #cfcec4;
+  --sp-search-toggle-off: rgb(179, 177, 168);
+  --sp-scrollbar-thumb: rgba(207, 206, 196, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(207, 206, 196, 0.36);
+  --inline-title-color: #cfcec4;
+  --h1-color: #f38ba8;
+  --h2-color: #fab387;
+  --h3-color: #94e2d5;
+  --h4-color: #a6e3a1;
+  --h5-color: #b4befe;
+  --h6-color: #908f88;
+  --sp-h1-color: #f38ba8;
+  --sp-h2-color: #fab387;
+  --sp-h3-color: #94e2d5;
+  --sp-h4-color: #a6e3a1;
+  --sp-h5-color: #b4befe;
+  --sp-h6-color: #908f88;
+  --code-comment: rgb(136, 134, 129);
+  --code-function: rgb(135, 176, 249);
+  --code-keyword: rgb(180, 190, 254);
+  --code-string: rgb(166, 227, 161);
+  --code-value: rgb(250, 179, 135);
+  --code-property: rgb(148, 226, 213);
+  --code-tag: rgb(243, 139, 168);
+  --code-operator: rgb(137, 220, 235);
+  --code-important: rgb(249, 226, 175);
+  --sp-rf-red: 243, 139, 168;
+  --sp-rf-maroon: 235, 160, 172;
+  --sp-rf-peach: 250, 179, 135;
+  --sp-rf-yellow: 249, 226, 175;
+  --sp-rf-green: 166, 227, 161;
+  --sp-rf-teal: 148, 226, 213;
+  --sp-rf-sky: 137, 220, 235;
+  --sp-rf-sapphire: 116, 199, 236;
+  --sp-rf-blue: 135, 176, 249;
+  --sp-rf-lavender: 180, 190, 254;
+  --sp-rf-mauve: 203, 166, 247;
+  --sp-folder-c2: 239, 145, 170;
+  --sp-folder-c3: 236, 163, 175;
+  --sp-folder-c4: 247, 179, 137;
+  --sp-folder-c5: 243, 220, 169;
+  --sp-folder-c6: 166, 224, 161;
+  --sp-folder-c7: 146, 223, 210;
+  --sp-folder-c8: 136, 218, 232;
+  --sp-folder-c9: 119, 198, 234;
+  --sp-folder-c10: 138, 177, 247;
+  --sp-folder-c11: 178, 188, 251;
+  --sp-folder-c1: 203, 168, 245;
+}
+/* Kanagawa Dark (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-kanagawa-dark {
+  --ctp-rosewater: 255, 200, 148;
+  --ctp-flamingo: 210, 126, 129;
+  --ctp-pink: 210, 126, 153;
+  --ctp-mauve: 150, 128, 185;
+  --ctp-red: 255, 93, 98;
+  --ctp-maroon: 228, 104, 118;
+  --ctp-peach: 255, 160, 102;
+  --ctp-yellow: 230, 195, 132;
+  --ctp-green: 152, 187, 108;
+  --ctp-teal: 122, 168, 159;
+  --ctp-sky: 163, 212, 213;
+  --ctp-sapphire: 127, 180, 202;
+  --ctp-blue: 126, 156, 216;
+  --ctp-lavender: 147, 138, 169;
+  --ctp-text: 220, 215, 186;
+  --ctp-subtext1: 212, 206, 170;
+  --ctp-subtext0: 200, 192, 147;
+  --ctp-overlay2: 126, 125, 140;
+  --ctp-overlay1: 84, 84, 109;
+  --ctp-overlay0: 73, 73, 95;
+  --ctp-surface2: 62, 62, 81;
+  --ctp-surface1: 54, 54, 69;
+  --ctp-surface0: 42, 42, 55;
+  --ctp-base: 31, 31, 40;
+  --ctp-mantle: 22, 22, 29;
+  --ctp-crust: 11, 11, 15;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #7fb4ca;
+  --sp-teal-active: #96bdc6;
+  --sp-teal-dark: #7fb4ca;
+  --sp-surface-gray: #16161c;
+  --sp-popover-titlebar-dark: #7fb4ca;
+  --sp-tab-active-text-dark: #7fb4ca;
+  --sp-sidebar-tab-active-hover-dark: #90bac7;
+  --sp-tree-text-dark: #dcd7ba;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #1f1f28;
+  --sp-frame-tab-hover: #6a96a8;
+  --sp-frame-tab-active: #5f8596;
+  --sp-rainbow-text-dark: #dcd7ba;
+  --sp-search-toggle-off: rgb(212, 206, 170);
+  --sp-scrollbar-thumb: rgba(220, 215, 186, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(220, 215, 186, 0.36);
+  --inline-title-color: #dcd7ba;
+  --h1-color: #ff5d62;
+  --h2-color: #ffa066;
+  --h3-color: #7aa89f;
+  --h4-color: #98bb6c;
+  --h5-color: #938aa9;
+  --h6-color: #9a9787;
+  --sp-h1-color: #ff5d62;
+  --sp-h2-color: #ffa066;
+  --sp-h3-color: #7aa89f;
+  --sp-h4-color: #98bb6c;
+  --sp-h5-color: #938aa9;
+  --sp-h6-color: #9a9787;
+  --code-comment: rgb(126, 125, 140);
+  --code-function: rgb(126, 156, 216);
+  --code-keyword: rgb(147, 138, 169);
+  --code-string: rgb(152, 187, 108);
+  --code-value: rgb(255, 160, 102);
+  --code-property: rgb(122, 168, 159);
+  --code-tag: rgb(255, 93, 98);
+  --code-operator: rgb(163, 212, 213);
+  --code-important: rgb(230, 195, 132);
+  --sp-rf-red: 255, 93, 98;
+  --sp-rf-maroon: 228, 104, 118;
+  --sp-rf-peach: 255, 160, 102;
+  --sp-rf-yellow: 230, 195, 132;
+  --sp-rf-green: 152, 187, 108;
+  --sp-rf-teal: 122, 168, 159;
+  --sp-rf-sky: 163, 212, 213;
+  --sp-rf-sapphire: 127, 180, 202;
+  --sp-rf-blue: 126, 156, 216;
+  --sp-rf-lavender: 147, 138, 169;
+  --sp-rf-mauve: 149, 127, 184;
+  --sp-folder-c2: 232, 149, 171;
+  --sp-folder-c3: 230, 167, 176;
+  --sp-folder-c4: 241, 181, 145;
+  --sp-folder-c5: 240, 220, 176;
+  --sp-folder-c6: 172, 221, 167;
+  --sp-folder-c7: 156, 221, 210;
+  --sp-folder-c8: 147, 216, 228;
+  --sp-folder-c9: 129, 197, 228;
+  --sp-folder-c10: 143, 178, 238;
+  --sp-folder-c11: 180, 189, 244;
+  --sp-folder-c1: 201, 171, 238;
+}
+/* Material Gruvbox (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-material-gruvbox {
+  --ctp-rosewater: 231, 138, 78;
+  --ctp-flamingo: 148, 94, 128;
+  --ctp-pink: 211, 134, 155;
+  --ctp-mauve: 112, 71, 97;
+  --ctp-red: 136, 61, 57;
+  --ctp-maroon: 193, 74, 74;
+  --ctp-peach: 195, 94, 10;
+  --ctp-yellow: 120, 72, 41;
+  --ctp-green: 169, 182, 101;
+  --ctp-teal: 68, 90, 65;
+  --ctp-sky: 125, 174, 163;
+  --ctp-sapphire: 137, 180, 130;
+  --ctp-blue: 69, 112, 122;
+  --ctp-lavender: 114, 72, 84;
+  --ctp-text: 212, 190, 152;
+  --ctp-subtext1: 242, 229, 188;
+  --ctp-subtext0: 235, 219, 178;
+  --ctp-overlay2: 213, 196, 161;
+  --ctp-overlay1: 146, 131, 116;
+  --ctp-overlay0: 102, 92, 84;
+  --ctp-surface2: 80, 73, 69;
+  --ctp-surface1: 60, 56, 54;
+  --ctp-surface0: 50, 48, 47;
+  --ctp-base: 40, 40, 40;
+  --ctp-mantle: 29, 32, 33;
+  --ctp-crust: 19, 21, 22;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #89b482;
+  --sp-teal-active: #9cb688;
+  --sp-teal-dark: #89b482;
+  --sp-surface-gray: #1c1c1c;
+  --sp-popover-titlebar-dark: #89b482;
+  --sp-tab-active-text-dark: #89b482;
+  --sp-sidebar-tab-active-hover-dark: #96b686;
+  --sp-tree-text-dark: #d4be98;
+  --sp-folder-text-dark: #d4be98;
+  --sp-folder-ink: #282828;
+  --sp-frame-tab-hover: #9ec298;
+  --sp-frame-tab-active: #accaa8;
+  --sp-rainbow-text-dark: #d4be98;
+  --sp-search-toggle-off: rgb(242, 229, 188);
+  --sp-scrollbar-thumb: rgba(212, 190, 152, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(212, 190, 152, 0.36);
+  --inline-title-color: #d4be98;
+  --h1-color: #ea6962;
+  --h2-color: #c7752c;
+  --h3-color: #89b482;
+  --h4-color: #a9b665;
+  --h5-color: #d3869b;
+  --h6-color: #988a71;
+  --sp-h1-color: #ea6962;
+  --sp-h2-color: #c7752c;
+  --sp-h3-color: #89b482;
+  --sp-h4-color: #a9b665;
+  --sp-h5-color: #d3869b;
+  --sp-h6-color: #988a71;
+  --code-comment: rgb(213, 196, 161);
+  --code-function: rgb(96, 127, 128);
+  --code-keyword: rgb(211, 134, 155);
+  --code-string: rgb(169, 182, 101);
+  --code-value: rgb(195, 94, 10);
+  --code-property: rgb(137, 180, 130);
+  --code-tag: rgb(234, 105, 98);
+  --code-operator: rgb(125, 174, 163);
+  --code-important: rgb(231, 138, 78);
+  --sp-rf-red: 234, 105, 98;
+  --sp-rf-maroon: 193, 74, 74;
+  --sp-rf-peach: 195, 94, 10;
+  --sp-rf-yellow: 231, 138, 78;
+  --sp-rf-green: 169, 182, 101;
+  --sp-rf-teal: 137, 180, 130;
+  --sp-rf-sky: 125, 174, 163;
+  --sp-rf-sapphire: 137, 180, 130;
+  --sp-rf-blue: 69, 112, 122;
+  --sp-rf-lavender: 211, 134, 155;
+  --sp-rf-mauve: 148, 94, 128;
+  --sp-folder-c2: 237, 146, 170;
+  --sp-folder-c3: 235, 164, 175;
+  --sp-folder-c4: 246, 179, 138;
+  --sp-folder-c5: 242, 220, 170;
+  --sp-folder-c6: 167, 223, 162;
+  --sp-folder-c7: 148, 223, 210;
+  --sp-folder-c8: 138, 217, 232;
+  --sp-folder-c9: 121, 198, 233;
+  --sp-folder-c10: 139, 177, 245;
+  --sp-folder-c11: 178, 188, 250;
+  --sp-folder-c1: 203, 169, 244;
+}
+/* Notion Dark (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-notion-dark {
+  --ctp-rosewater: 246, 174, 138;
+  --ctp-flamingo: 248, 160, 154;
+  --ctp-pink: 226, 85, 161;
+  --ctp-mauve: 156, 112, 216;
+  --ctp-red: 255, 115, 105;
+  --ctp-maroon: 255, 120, 105;
+  --ctp-peach: 255, 163, 68;
+  --ctp-yellow: 255, 220, 73;
+  --ctp-green: 77, 171, 154;
+  --ctp-teal: 77, 171, 165;
+  --ctp-sky: 77, 166, 171;
+  --ctp-sapphire: 107, 187, 207;
+  --ctp-blue: 82, 156, 202;
+  --ctp-lavender: 156, 125, 198;
+  --ctp-text: 227, 230, 232;
+  --ctp-subtext1: 222, 225, 227;
+  --ctp-subtext0: 200, 205, 208;
+  --ctp-overlay2: 178, 185, 189;
+  --ctp-overlay1: 156, 165, 171;
+  --ctp-overlay0: 134, 145, 152;
+  --ctp-surface2: 94, 104, 110;
+  --ctp-surface1: 94, 104, 110;
+  --ctp-surface0: 75, 83, 88;
+  --ctp-base: 61, 68, 72;
+  --ctp-mantle: 54, 60, 63;
+  --ctp-crust: 47, 52, 55;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #6bbbcf;
+  --sp-teal-active: #93cad7;
+  --sp-teal-dark: #6bbbcf;
+  --sp-surface-gray: #2b3032;
+  --sp-popover-titlebar-dark: #6bbbcf;
+  --sp-tab-active-text-dark: #78c0d2;
+  --sp-sidebar-tab-active-hover-dark: #81c3d4;
+  --sp-tree-text-dark: #e3e6e8;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #3d4448;
+  --sp-frame-tab-hover: #86c7d8;
+  --sp-frame-tab-active: #97cfdd;
+  --sp-rainbow-text-dark: #e3e6e8;
+  --sp-search-toggle-off: rgb(222, 225, 227);
+  --sp-scrollbar-thumb: rgba(227, 230, 232, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(227, 230, 232, 0.36);
+  --inline-title-color: #e3e6e8;
+  --h1-color: #fa8981;
+  --h2-color: #ffa344;
+  --h3-color: #68b6b1;
+  --h4-color: #6bb7aa;
+  --h5-color: #b4a1d2;
+  --h6-color: #a9adb0;
+  --sp-h1-color: #fa8981;
+  --sp-h2-color: #ffa344;
+  --sp-h3-color: #68b6b1;
+  --sp-h4-color: #6bb7aa;
+  --sp-h5-color: #b4a1d2;
+  --sp-h6-color: #a9adb0;
+  --code-comment: rgb(178, 185, 189);
+  --code-function: rgb(83, 157, 202);
+  --code-keyword: rgb(164, 137, 202);
+  --code-string: rgb(77, 171, 154);
+  --code-value: rgb(255, 163, 68);
+  --code-property: rgb(77, 171, 165);
+  --code-tag: rgb(255, 115, 105);
+  --code-operator: rgb(77, 166, 171);
+  --code-important: rgb(255, 220, 73);
+  --sp-rf-red: 255, 115, 105;
+  --sp-rf-maroon: 255, 120, 105;
+  --sp-rf-peach: 255, 163, 68;
+  --sp-rf-yellow: 255, 220, 73;
+  --sp-rf-green: 77, 171, 154;
+  --sp-rf-teal: 77, 171, 165;
+  --sp-rf-sky: 77, 166, 171;
+  --sp-rf-sapphire: 107, 187, 207;
+  --sp-rf-blue: 82, 156, 202;
+  --sp-rf-lavender: 156, 125, 198;
+  --sp-rf-mauve: 154, 109, 215;
+  --sp-folder-c2: 243, 170, 190;
+  --sp-folder-c3: 239, 173, 184;
+  --sp-folder-c4: 248, 178, 135;
+  --sp-folder-c5: 243, 220, 168;
+  --sp-folder-c6: 165, 224, 160;
+  --sp-folder-c7: 145, 223, 210;
+  --sp-folder-c8: 135, 218, 233;
+  --sp-folder-c9: 121, 201, 236;
+  --sp-folder-c10: 158, 191, 249;
+  --sp-folder-c11: 178, 188, 252;
+  --sp-folder-c1: 208, 177, 247;
+}
+/* Rosebox (AnuPpuccin) */
+body.theme-dark.sp-dark-src-anp.sp-dark-rosebox {
+  --ctp-rosewater: 165, 117, 98;
+  --ctp-flamingo: 165, 117, 98;
+  --ctp-pink: 180, 142, 173;
+  --ctp-mauve: 180, 142, 173;
+  --ctp-red: 197, 113, 121;
+  --ctp-maroon: 191, 97, 106;
+  --ctp-peach: 208, 135, 112;
+  --ctp-yellow: 235, 203, 139;
+  --ctp-green: 163, 190, 140;
+  --ctp-teal: 143, 188, 187;
+  --ctp-sky: 136, 192, 208;
+  --ctp-sapphire: 136, 192, 208;
+  --ctp-blue: 94, 129, 172;
+  --ctp-lavender: 129, 161, 193;
+  --ctp-text: 163, 165, 170;
+  --ctp-subtext1: 147, 149, 156;
+  --ctp-subtext0: 135, 138, 143;
+  --ctp-overlay2: 128, 129, 132;
+  --ctp-overlay1: 82, 82, 82;
+  --ctp-overlay0: 71, 71, 71;
+  --ctp-surface2: 59, 59, 59;
+  --ctp-surface1: 51, 51, 51;
+  --ctp-surface0: 40, 40, 40;
+  --ctp-base: 35, 35, 35;
+  --ctp-mantle: 30, 30, 30;
+  --ctp-crust: 25, 25, 25;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-teal-link: #88c0d0;
+  --sp-teal-active: #8fb9c6;
+  --sp-teal-dark: #88c0d0;
+  --sp-surface-gray: #181818;
+  --sp-popover-titlebar-dark: #88c0d0;
+  --sp-tab-active-text-dark: #88c0d0;
+  --sp-sidebar-tab-active-hover-dark: #8dbbc9;
+  --sp-tree-text-dark: #a3a5aa;
+  --sp-folder-text-dark: #12141a;
+  --sp-folder-ink: #232323;
+  --sp-frame-tab-hover: #74a2af;
+  --sp-frame-tab-active: #69919d;
+  --sp-rainbow-text-dark: #a3a5aa;
+  --sp-search-toggle-off: rgb(147, 149, 156);
+  --sp-scrollbar-thumb: rgba(163, 165, 170, 0.22);
+  --sp-scrollbar-thumb-hover: rgba(163, 165, 170, 0.36);
+  --inline-title-color: #a3a5aa;
+  --h1-color: #b97078;
+  --h2-color: #d08770;
+  --h3-color: #8fbcbb;
+  --h4-color: #a3be8c;
+  --h5-color: #81a1c1;
+  --h6-color: #7f8184;
+  --sp-h1-color: #b97078;
+  --sp-h2-color: #d08770;
+  --sp-h3-color: #8fbcbb;
+  --sp-h4-color: #a3be8c;
+  --sp-h5-color: #81a1c1;
+  --sp-h6-color: #7f8184;
+  --code-comment: rgb(128, 129, 132);
+  --code-function: rgb(94, 129, 172);
+  --code-keyword: rgb(129, 161, 193);
+  --code-string: rgb(163, 190, 140);
+  --code-value: rgb(208, 135, 112);
+  --code-property: rgb(143, 188, 187);
+  --code-tag: rgb(191, 97, 106);
+  --code-operator: rgb(136, 192, 208);
+  --code-important: rgb(235, 203, 139);
+  --sp-rf-red: 191, 97, 106;
+  --sp-rf-maroon: 191, 97, 106;
+  --sp-rf-peach: 208, 135, 112;
+  --sp-rf-yellow: 235, 203, 139;
+  --sp-rf-green: 163, 190, 140;
+  --sp-rf-teal: 143, 188, 187;
+  --sp-rf-sky: 136, 192, 208;
+  --sp-rf-sapphire: 136, 192, 208;
+  --sp-rf-blue: 94, 129, 172;
+  --sp-rf-lavender: 129, 161, 193;
+  --sp-rf-mauve: 180, 142, 173;
+  --sp-folder-c2: 228, 152, 171;
+  --sp-folder-c3: 227, 168, 177;
+  --sp-folder-c4: 237, 183, 149;
+  --sp-folder-c5: 238, 220, 180;
+  --sp-folder-c6: 175, 220, 171;
+  --sp-folder-c7: 160, 220, 209;
+  --sp-folder-c8: 152, 215, 226;
+  --sp-folder-c9: 135, 196, 225;
+  --sp-folder-c10: 146, 178, 233;
+  --sp-folder-c11: 181, 189, 240;
+  --sp-folder-c1: 200, 172, 234;
 }
 
 /* --- DARK: Cool & Forest (6) --- */
@@ -4536,7 +5510,7 @@ body.theme-dark.sp-dark-src-warm.sp-dark-velvet-dusk {
   --sp-folder-c1: 203, 168, 245;
 }
 
-/* --- LIGHT: Classic (2) --- */
+/* --- LIGHT: Classic (3) --- */
 /* Catppuccin Latte (rex-themes) */
 body.theme-light.sp-light-src-classic.sp-light-catppuccin-latte {
   --ctp-rosewater: 186, 27, 66;
@@ -4630,6 +5604,99 @@ body.theme-light.sp-light-src-classic.sp-light-catppuccin-latte {
   --sp-folder-c11: 77, 84, 146;
   --sp-folder-c1: 103, 68, 140;
 }
+/* Rosé Pine Dawn (AnuPpuccin) */
+body.theme-light.sp-light-src-classic.sp-light-rose-pine-dawn {
+  --ctp-rosewater: 214, 129, 125;
+  --ctp-flamingo: 214, 129, 125;
+  --ctp-pink: 144, 122, 169;
+  --ctp-mauve: 112, 95, 132;
+  --ctp-red: 149, 82, 101;
+  --ctp-maroon: 180, 99, 122;
+  --ctp-peach: 214, 129, 125;
+  --ctp-yellow: 140, 94, 31;
+  --ctp-green: 86, 148, 159;
+  --ctp-teal: 64, 110, 118;
+  --ctp-sky: 40, 105, 131;
+  --ctp-sapphire: 38, 99, 123;
+  --ctp-blue: 40, 105, 131;
+  --ctp-lavender: 112, 95, 132;
+  --ctp-text: 87, 82, 121;
+  --ctp-subtext1: 92, 86, 126;
+  --ctp-subtext0: 112, 108, 140;
+  --ctp-overlay2: 103, 98, 133;
+  --ctp-overlay1: 152, 147, 165;
+  --ctp-overlay0: 161, 156, 173;
+  --ctp-surface2: 202, 193, 185;
+  --ctp-surface1: 211, 203, 196;
+  --ctp-surface0: 220, 211, 203;
+  --ctp-base: 238, 230, 221;
+  --ctp-mantle: 230, 219, 209;
+  --ctp-crust: 221, 208, 198;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-blue-light: #26637b;
+  --sp-cream-light: #faf8f5;
+  --sp-inline-title-light: #575279;
+  --sp-tab-active-text-light: #26637b;
+  --sp-sidebar-tab-hover-light: rgba(38, 99, 123, 0.90);
+  --sp-sidebar-tab-active-hover-light: #21556a;
+  --sp-nav-btn-active-bg-light: #dcd3cb;
+  --sp-vault-switcher-light: #e1e6e6;
+  --sp-vault-switcher-hover-light: #faf8f5;
+  --sp-root-file-bg-light: #d3cbc4;
+  --sp-status-bar-bg-light: #e6dbd1;
+  --sp-folder-text-light: #faf8f5;
+  --sp-folder-ink: #eee6dd;
+  --sp-frame-tab-hover: #1f5165;
+  --sp-frame-tab-active: #1b4556;
+  --sp-tree-icon-light: #676285;
+  --sp-rainbow-text-light: #575279;
+  --sp-search-toggle-off: rgb(103, 98, 133);
+  --sp-scrollbar-thumb: rgba(87, 82, 121, 0.16);
+  --sp-scrollbar-thumb-hover: rgba(87, 82, 121, 0.28);
+  --h1-color: #9e576b;
+  --h2-color: #985c59;
+  --h3-color: #43737c;
+  --h4-color: #43737c;
+  --h5-color: #78658c;
+  --h6-color: #716d7e;
+  --sp-h1-color: #9e576b;
+  --sp-h2-color: #985c59;
+  --sp-h3-color: #43737c;
+  --sp-h4-color: #43737c;
+  --sp-h5-color: #78658c;
+  --sp-h6-color: #716d7e;
+  --code-comment: rgb(103, 98, 133);
+  --code-function: rgb(39, 102, 127);
+  --code-keyword: rgb(104, 88, 122);
+  --code-string: rgb(59, 102, 110);
+  --code-value: rgb(133, 80, 78);
+  --code-property: rgb(59, 102, 110);
+  --code-tag: rgb(139, 76, 94);
+  --code-operator: rgb(39, 102, 127);
+  --code-important: rgb(129, 86, 29);
+  --sp-rf-red: 180, 99, 122;
+  --sp-rf-maroon: 180, 99, 122;
+  --sp-rf-peach: 214, 129, 125;
+  --sp-rf-yellow: 234, 157, 52;
+  --sp-rf-green: 86, 148, 159;
+  --sp-rf-teal: 86, 148, 159;
+  --sp-rf-sky: 40, 105, 131;
+  --sp-rf-sapphire: 38, 99, 123;
+  --sp-rf-blue: 40, 105, 131;
+  --sp-rf-lavender: 144, 122, 169;
+  --sp-rf-mauve: 144, 122, 169;
+  --sp-folder-c2: 128, 65, 83;
+  --sp-folder-c3: 127, 75, 84;
+  --sp-folder-c4: 124, 79, 50;
+  --sp-folder-c5: 104, 87, 48;
+  --sp-folder-c6: 62, 98, 59;
+  --sp-folder-c7: 39, 100, 91;
+  --sp-folder-c8: 32, 99, 110;
+  --sp-folder-c9: 31, 96, 122;
+  --sp-folder-c10: 57, 85, 134;
+  --sp-folder-c11: 80, 87, 133;
+  --sp-folder-c1: 99, 75, 127;
+}
 /* Solarized Light (rex-themes) */
 body.theme-light.sp-light-src-classic.sp-light-solarized-light {
   --ctp-rosewater: 195, 59, 58;
@@ -4722,6 +5789,287 @@ body.theme-light.sp-light-src-classic.sp-light-solarized-light {
   --sp-folder-c10: 46, 83, 150;
   --sp-folder-c11: 77, 84, 146;
   --sp-folder-c1: 103, 68, 140;
+}
+
+/* --- LIGHT: AnuPpuccin (3) --- */
+/* Everforest Light (AnuPpuccin) */
+body.theme-light.sp-light-src-anp.sp-light-everforest-light {
+  --ctp-rosewater: 222, 177, 145;
+  --ctp-flamingo: 221, 181, 194;
+  --ctp-pink: 233, 130, 190;
+  --ctp-mauve: 134, 89, 114;
+  --ctp-red: 184, 63, 61;
+  --ctp-maroon: 248, 104, 82;
+  --ctp-peach: 245, 125, 38;
+  --ctp-yellow: 126, 100, 40;
+  --ctp-green: 137, 156, 64;
+  --ctp-teal: 62, 113, 87;
+  --ctp-sky: 86, 157, 139;
+  --ctp-sapphire: 64, 118, 104;
+  --ctp-blue: 90, 147, 162;
+  --ctp-lavender: 123, 95, 110;
+  --ctp-text: 92, 106, 114;
+  --ctp-subtext1: 92, 106, 114;
+  --ctp-subtext0: 110, 124, 122;
+  --ctp-overlay2: 101, 114, 119;
+  --ctp-overlay1: 164, 173, 158;
+  --ctp-overlay0: 223, 219, 200;
+  --ctp-surface2: 227, 224, 204;
+  --ctp-surface1: 237, 234, 213;
+  --ctp-surface0: 243, 239, 218;
+  --ctp-base: 253, 246, 227;
+  --ctp-mantle: 246, 241, 221;
+  --ctp-crust: 240, 237, 216;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-blue-light: #407668;
+  --sp-cream-light: #fefcf7;
+  --sp-inline-title-light: #5c6a72;
+  --sp-tab-active-text-light: #407668;
+  --sp-sidebar-tab-hover-light: rgba(64, 118, 104, 0.90);
+  --sp-sidebar-tab-active-hover-light: #376559;
+  --sp-nav-btn-active-bg-light: #f3efda;
+  --sp-vault-switcher-light: #e7ece6;
+  --sp-vault-switcher-hover-light: #fefcf7;
+  --sp-root-file-bg-light: #edead5;
+  --sp-status-bar-bg-light: #f6f1dd;
+  --sp-folder-text-light: #fefcf7;
+  --sp-folder-ink: #fdf6e3;
+  --sp-frame-tab-hover: #346155;
+  --sp-frame-tab-active: #2d5349;
+  --sp-tree-icon-light: #657277;
+  --sp-rainbow-text-light: #5c6a72;
+  --sp-search-toggle-off: rgb(101, 114, 119);
+  --sp-scrollbar-thumb: rgba(92, 106, 114, 0.16);
+  --sp-scrollbar-thumb-hover: rgba(92, 106, 114, 0.28);
+  --h1-color: #ce4744;
+  --h2-color: #b55c1c;
+  --h3-color: #478163;
+  --h4-color: #6c7b33;
+  --h5-color: #8d6d7f;
+  --h6-color: #757a7a;
+  --sp-h1-color: #ce4744;
+  --sp-h2-color: #b55c1c;
+  --sp-h3-color: #478163;
+  --sp-h4-color: #6c7b33;
+  --sp-h5-color: #8d6d7f;
+  --sp-h6-color: #757a7a;
+  --code-comment: rgb(101, 114, 119);
+  --code-function: rgb(72, 118, 130);
+  --code-keyword: rgb(133, 103, 120);
+  --code-string: rgb(103, 117, 48);
+  --code-value: rgb(172, 88, 27);
+  --code-property: rgb(67, 122, 94);
+  --code-tag: rgb(196, 67, 65);
+  --code-operator: rgb(67, 122, 108);
+  --code-important: rgb(136, 108, 43);
+  --sp-rf-red: 248, 85, 82;
+  --sp-rf-maroon: 248, 104, 82;
+  --sp-rf-peach: 245, 125, 38;
+  --sp-rf-yellow: 191, 152, 61;
+  --sp-rf-green: 137, 156, 64;
+  --sp-rf-teal: 86, 157, 121;
+  --sp-rf-sky: 86, 157, 139;
+  --sp-rf-sapphire: 64, 118, 104;
+  --sp-rf-blue: 90, 147, 162;
+  --sp-rf-lavender: 208, 161, 187;
+  --sp-rf-mauve: 184, 122, 156;
+  --sp-folder-c2: 140, 54, 82;
+  --sp-folder-c3: 139, 68, 82;
+  --sp-folder-c4: 146, 79, 33;
+  --sp-folder-c5: 119, 94, 29;
+  --sp-folder-c6: 54, 110, 50;
+  --sp-folder-c7: 0, 109, 98;
+  --sp-folder-c8: 0, 103, 116;
+  --sp-folder-c9: 0, 97, 128;
+  --sp-folder-c10: 46, 83, 149;
+  --sp-folder-c11: 77, 84, 146;
+  --sp-folder-c1: 103, 68, 140;
+}
+/* Luminescence (AnuPpuccin) */
+body.theme-light.sp-light-src-anp.sp-light-luminescence {
+  --ctp-rosewater: 227, 130, 130;
+  --ctp-flamingo: 227, 130, 154;
+  --ctp-pink: 237, 172, 171;
+  --ctp-mauve: 121, 94, 113;
+  --ctp-red: 137, 90, 89;
+  --ctp-maroon: 209, 149, 148;
+  --ctp-peach: 229, 172, 154;
+  --ctp-yellow: 119, 99, 69;
+  --ctp-green: 148, 189, 117;
+  --ctp-teal: 69, 110, 99;
+  --ctp-sky: 98, 157, 157;
+  --ctp-sapphire: 62, 81, 100;
+  --ctp-blue: 130, 146, 201;
+  --ctp-lavender: 98, 98, 137;
+  --ctp-text: 101, 73, 65;
+  --ctp-subtext1: 119, 88, 80;
+  --ctp-subtext0: 122, 91, 82;
+  --ctp-overlay2: 128, 101, 93;
+  --ctp-overlay1: 194, 171, 163;
+  --ctp-overlay0: 223, 219, 200;
+  --ctp-surface2: 246, 243, 239;
+  --ctp-surface1: 225, 212, 208;
+  --ctp-surface0: 209, 189, 182;
+  --ctp-base: 242, 238, 232;
+  --ctp-mantle: 236, 231, 223;
+  --ctp-crust: 236, 231, 223;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-blue-light: #3e5164;
+  --sp-cream-light: #fbfaf9;
+  --sp-inline-title-light: #654941;
+  --sp-tab-active-text-light: #3e5164;
+  --sp-sidebar-tab-hover-light: rgba(62, 81, 100, 0.90);
+  --sp-sidebar-tab-active-hover-light: #354656;
+  --sp-nav-btn-active-bg-light: #d1bdb6;
+  --sp-vault-switcher-light: #e4e6e7;
+  --sp-vault-switcher-hover-light: #fbfaf9;
+  --sp-root-file-bg-light: #e1d4d0;
+  --sp-status-bar-bg-light: #ece7df;
+  --sp-folder-text-light: #fbfaf9;
+  --sp-folder-ink: #f2eee8;
+  --sp-frame-tab-hover: #334252;
+  --sp-frame-tab-active: #2b3946;
+  --sp-tree-icon-light: #80655d;
+  --sp-rainbow-text-light: #654941;
+  --sp-search-toggle-off: rgb(128, 101, 93);
+  --sp-scrollbar-thumb: rgba(101, 73, 65, 0.16);
+  --sp-scrollbar-thumb-hover: rgba(101, 73, 65, 0.28);
+  --h1-color: #976362;
+  --h2-color: #8c695e;
+  --h3-color: #4c7a6f;
+  --h4-color: #5f794b;
+  --h5-color: #6d6d98;
+  --h6-color: #81716a;
+  --sp-h1-color: #976362;
+  --sp-h2-color: #8c695e;
+  --sp-h3-color: #4c7a6f;
+  --sp-h4-color: #5f794b;
+  --sp-h5-color: #6d6d98;
+  --sp-h6-color: #81716a;
+  --code-comment: rgb(128, 101, 93);
+  --code-function: rgb(95, 107, 147);
+  --code-keyword: rgb(104, 104, 146);
+  --code-string: rgb(90, 115, 71);
+  --code-value: rgb(135, 101, 91);
+  --code-property: rgb(73, 116, 105);
+  --code-tag: rgb(146, 96, 95);
+  --code-operator: rgb(73, 116, 116);
+  --code-important: rgb(126, 106, 73);
+  --sp-rf-red: 232, 152, 151;
+  --sp-rf-maroon: 209, 149, 148;
+  --sp-rf-peach: 229, 172, 154;
+  --sp-rf-yellow: 242, 203, 140;
+  --sp-rf-green: 148, 189, 117;
+  --sp-rf-teal: 98, 157, 142;
+  --sp-rf-sky: 98, 157, 157;
+  --sp-rf-sapphire: 62, 81, 100;
+  --sp-rf-blue: 130, 146, 201;
+  --sp-rf-lavender: 151, 151, 211;
+  --sp-rf-mauve: 212, 165, 198;
+  --sp-folder-c2: 130, 63, 83;
+  --sp-folder-c3: 130, 75, 85;
+  --sp-folder-c4: 132, 82, 50;
+  --sp-folder-c5: 109, 91, 47;
+  --sp-folder-c6: 62, 102, 59;
+  --sp-folder-c7: 36, 104, 95;
+  --sp-folder-c8: 27, 102, 113;
+  --sp-folder-c9: 26, 96, 123;
+  --sp-folder-c10: 56, 84, 136;
+  --sp-folder-c11: 80, 86, 134;
+  --sp-folder-c1: 100, 74, 129;
+}
+/* Sandy Beaches (AnuPpuccin) */
+body.theme-light.sp-light-src-anp.sp-light-sandy-beaches {
+  --ctp-rosewater: 228, 212, 196;
+  --ctp-flamingo: 214, 188, 174;
+  --ctp-pink: 200, 164, 152;
+  --ctp-mauve: 109, 99, 101;
+  --ctp-red: 118, 97, 87;
+  --ctp-maroon: 186, 144, 123;
+  --ctp-peach: 199, 161, 135;
+  --ctp-yellow: 112, 99, 85;
+  --ctp-green: 152, 150, 134;
+  --ctp-teal: 98, 103, 101;
+  --ctp-sky: 138, 155, 163;
+  --ctp-sapphire: 89, 96, 103;
+  --ctp-blue: 109, 111, 123;
+  --ctp-lavender: 105, 100, 111;
+  --ctp-text: 104, 88, 80;
+  --ctp-subtext1: 105, 89, 81;
+  --ctp-subtext0: 111, 96, 88;
+  --ctp-overlay2: 117, 102, 94;
+  --ctp-overlay1: 124, 110, 103;
+  --ctp-overlay0: 130, 117, 110;
+  --ctp-surface2: 205, 197, 193;
+  --ctp-surface1: 216, 210, 204;
+  --ctp-surface0: 222, 216, 209;
+  --ctp-base: 240, 234, 226;
+  --ctp-mantle: 237, 231, 224;
+  --ctp-crust: 230, 223, 216;
+  --ctp-accent: var(--ctp-sapphire);
+  --sp-blue-light: #596067;
+  --sp-cream-light: #fbf9f7;
+  --sp-inline-title-light: #685850;
+  --sp-tab-active-text-light: #596067;
+  --sp-sidebar-tab-hover-light: rgba(89, 96, 103, 0.90);
+  --sp-sidebar-tab-active-hover-light: #4d5359;
+  --sp-nav-btn-active-bg-light: #ded8d1;
+  --sp-vault-switcher-light: #e8e7e6;
+  --sp-vault-switcher-hover-light: #fbf9f7;
+  --sp-root-file-bg-light: #d8d2cc;
+  --sp-status-bar-bg-light: #ede7e0;
+  --sp-folder-text-light: #fbf9f7;
+  --sp-folder-ink: #f0eae2;
+  --sp-frame-tab-hover: #494f54;
+  --sp-frame-tab-active: #3e4348;
+  --sp-tree-icon-light: #75665e;
+  --sp-rainbow-text-light: #685850;
+  --sp-search-toggle-off: rgb(117, 102, 94);
+  --sp-scrollbar-thumb: rgba(104, 88, 80, 0.16);
+  --sp-scrollbar-thumb-hover: rgba(104, 88, 80, 0.28);
+  --h1-color: #80695f;
+  --h2-color: #836a59;
+  --h3-color: #6b706e;
+  --h4-color: #706f63;
+  --h5-color: #716c77;
+  --h6-color: #7a6f69;
+  --sp-h1-color: #80695f;
+  --sp-h2-color: #836a59;
+  --sp-h3-color: #6b706e;
+  --sp-h4-color: #706f63;
+  --sp-h5-color: #716c77;
+  --sp-h6-color: #7a6f69;
+  --code-comment: rgb(117, 102, 94);
+  --code-function: rgb(101, 103, 114);
+  --code-keyword: rgb(108, 102, 114);
+  --code-string: rgb(105, 103, 92);
+  --code-value: rgb(121, 98, 82);
+  --code-property: rgb(100, 105, 103);
+  --code-tag: rgb(121, 100, 90);
+  --code-operator: rgb(94, 105, 111);
+  --code-important: rgb(114, 101, 86);
+  --sp-rf-red: 166, 137, 123;
+  --sp-rf-maroon: 186, 144, 123;
+  --sp-rf-peach: 199, 161, 135;
+  --sp-rf-yellow: 212, 187, 160;
+  --sp-rf-green: 152, 150, 134;
+  --sp-rf-teal: 149, 156, 153;
+  --sp-rf-sky: 138, 155, 163;
+  --sp-rf-sapphire: 89, 96, 103;
+  --sp-rf-blue: 109, 111, 123;
+  --sp-rf-lavender: 135, 128, 142;
+  --sp-rf-mauve: 149, 136, 138;
+  --sp-folder-c2: 128, 65, 83;
+  --sp-folder-c3: 128, 76, 85;
+  --sp-folder-c4: 126, 80, 50;
+  --sp-folder-c5: 106, 89, 49;
+  --sp-folder-c6: 63, 100, 60;
+  --sp-folder-c7: 40, 101, 92;
+  --sp-folder-c8: 33, 100, 111;
+  --sp-folder-c9: 31, 96, 122;
+  --sp-folder-c10: 57, 85, 134;
+  --sp-folder-c11: 80, 87, 133;
+  --sp-folder-c1: 99, 75, 127;
 }
 
 /* --- LIGHT: Soft Paper (8) --- */
@@ -5468,6 +6816,68 @@ body.theme-light.sp-light-src-soft.sp-light-terracotta-noon {
   --sp-folder-c10: 46, 83, 150;
   --sp-folder-c11: 77, 84, 146;
   --sp-folder-c1: 103, 68, 140;
+}
+
+/*===============================================================
+ * SOFT PAPER (DEFAULT) CONTRAST SLIDER
+ * Adjusts surfaces & text via color-mix() without CSS filter().
+ * Scoped strictly to sp-dark-src-default / sp-light-src-default.
+ *===============================================================*/
+
+body.theme-dark.sp-dark-src-default {
+  --sp-dc-bg-pos: calc(max(0, var(--sp-default-contrast, 0)) * 0.68%);
+  --sp-dc-bg-neg: calc(max(0, calc(var(--sp-default-contrast, 0) * -1)) * 0.38%);
+  --sp-dc-fg-pos: calc(max(0, var(--sp-default-contrast, 0)) * 0.75%);
+  --sp-dc-fg-neg: calc(max(0, calc(var(--sp-default-contrast, 0) * -1)) * 0.38%);
+  --background-primary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #000000 var(--sp-dc-bg-pos)), #70768e var(--sp-dc-bg-neg));
+  --background-primary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #000000 var(--sp-dc-bg-pos)), #70768e var(--sp-dc-bg-neg));
+  --background-secondary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #000000 var(--sp-dc-bg-pos)), #70768e var(--sp-dc-bg-neg));
+  --background-secondary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #000000 var(--sp-dc-bg-pos)), #70768e var(--sp-dc-bg-neg));
+  --card-foreground-color: var(--background-primary);
+  --code-background: var(--background-secondary-alt);
+  --color-base-00: var(--background-secondary-alt);
+  --color-base-10: var(--background-secondary);
+  --color-base-20: var(--background-primary);
+  --color-base-25: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface0)), #000000 var(--sp-dc-bg-pos)), #70768e var(--sp-dc-bg-neg));
+  --background-modifier-border: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface0)), #000000 var(--sp-dc-bg-pos)), #7a8098 var(--sp-dc-bg-neg));
+  --text-normal: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #ffffff var(--sp-dc-fg-pos)), #8c92a8 var(--sp-dc-fg-neg));
+  --text-muted: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-subtext1)), #ffffff var(--sp-dc-fg-pos)), #858ba2 var(--sp-dc-fg-neg));
+  --text-faint: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-overlay2)), #d8f8f8 var(--sp-dc-fg-pos)), #6a9ea0 var(--sp-dc-fg-neg));
+  --inline-title-color: var(--text-normal);
+  --sp-tree-text-dark: var(--text-normal);
+}
+
+body.theme-dark.sp-dark-src-default .status-bar {
+  background-color: var(--color-base-25);
+  color: var(--text-normal);
+}
+
+body.theme-dark.sp-dark-src-default .nav-files-container > div > .nav-file > .nav-file-title {
+  background-color: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface2)), #000000 var(--sp-dc-bg-pos)), #7a8098 var(--sp-dc-bg-neg));
+}
+
+body.theme-light.sp-light-src-default {
+  --sp-dc-bg-pos: calc(max(0, var(--sp-default-contrast, 0)) * 0.95%);
+  --sp-dc-bg-neg: calc(max(0, calc(var(--sp-default-contrast, 0) * -1)) * 0.35%);
+  --sp-dc-fg-pos: calc(max(0, var(--sp-default-contrast, 0)) * 0.80%);
+  --sp-dc-fg-neg: calc(max(0, calc(var(--sp-default-contrast, 0) * -1)) * 0.32%);
+  --background-primary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-base)), #ffffff var(--sp-dc-bg-pos)), #baafa4 var(--sp-dc-bg-neg));
+  --background-primary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #ffffff var(--sp-dc-bg-pos)), #baafa4 var(--sp-dc-bg-neg));
+  --background-secondary: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-mantle)), #ffffff var(--sp-dc-bg-pos)), #baafa4 var(--sp-dc-bg-neg));
+  --background-secondary-alt: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-crust)), #ffffff var(--sp-dc-bg-pos)), #baafa4 var(--sp-dc-bg-neg));
+  --card-foreground-color: var(--background-primary);
+  --code-background: var(--background-secondary-alt);
+  --color-base-00: var(--background-primary);
+  --color-base-10: var(--background-secondary);
+  --color-base-20: var(--background-secondary-alt);
+  --color-base-25: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface0)), #ffffff var(--sp-dc-bg-pos)), #afa498 var(--sp-dc-bg-neg));
+  --background-modifier-border: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-surface1)), #ffffff var(--sp-dc-bg-pos)), #a69a8e var(--sp-dc-bg-neg));
+  --text-normal: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-text)), #000000 var(--sp-dc-fg-pos)), #948ea2 var(--sp-dc-fg-neg));
+  --text-muted: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-overlay2)), #000000 var(--sp-dc-fg-pos)), #9a94a6 var(--sp-dc-fg-neg));
+  --text-faint: color-mix(in srgb, color-mix(in srgb, rgb(var(--ctp-subtext0)), #005b7a var(--sp-dc-fg-pos)), #6ba4b8 var(--sp-dc-fg-neg));
+  --sp-inline-title-light: var(--text-normal);
+  --sp-status-bar-bg-light: var(--background-secondary);
+  --sp-root-file-bg-light: color-mix(in srgb, color-mix(in srgb, #D0CFCE, #ffffff var(--sp-dc-bg-pos)), #aaa39c var(--sp-dc-bg-neg));
 }
 
 /*===============================================================
