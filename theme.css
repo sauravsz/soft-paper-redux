@@ -26,35 +26,15 @@ settings:
     level: 2
     collapsed: false
   -
-    id: sp-dark-themes
-    title: Dark Themes
-    type: heading
-    level: 3
-    collapsed: false
-  -
-    id: sp-dark-group
-    title: Active dark group
-    description: Pick which dark theme group is active (avoids conflicts between dropdowns).
+    id: sp-dark-theme
+    title: Dark theme
     type: class-select
     allowEmpty: false
-    default: sp-dark-src-default
+    default: sp-dark-default
     options:
       -
         label: Soft Paper Redux
-        value: sp-dark-src-default
-      -
-        label: Classic (4)
-        value: sp-dark-src-classic
-      -
-        label: Editorial (2)
-        value: sp-dark-src-anp
-  -
-    id: sp-dark-classic
-    title: Classic
-    type: class-select
-    allowEmpty: false
-    default: sp-dark-catppuccin-mocha
-    options:
+        value: sp-dark-default
       -
         label: Mocha
         value: sp-dark-catppuccin-mocha
@@ -67,13 +47,6 @@ settings:
       -
         label: Rosé Pine
         value: sp-dark-rose-pine
-  -
-    id: sp-dark-anp
-    title: Editorial
-    type: class-select
-    allowEmpty: false
-    default: sp-dark-everforest-dark
-    options:
       -
         label: Everforest Dark
         value: sp-dark-everforest-dark
@@ -81,38 +54,15 @@ settings:
         label: Notion Dark
         value: sp-dark-notion-dark
   -
-    id: sp-light-themes
-    title: Light Themes
-    type: heading
-    level: 3
-    collapsed: true
-  -
-    id: sp-light-group
-    title: Active light group
-    description: Pick which light theme group is active (avoids conflicts between dropdowns).
+    id: sp-light-theme
+    title: Light theme
     type: class-select
     allowEmpty: false
-    default: sp-light-src-default
+    default: sp-light-default
     options:
       -
         label: Soft Paper Redux
-        value: sp-light-src-default
-      -
-        label: Classic (3)
-        value: sp-light-src-classic
-      -
-        label: Warm (3)
-        value: sp-light-src-anp
-      -
-        label: Soft Paper (8)
-        value: sp-light-src-soft
-  -
-    id: sp-light-classic
-    title: Classic
-    type: class-select
-    allowEmpty: false
-    default: sp-light-catppuccin-latte
-    options:
+        value: sp-light-default
       -
         label: Latte
         value: sp-light-catppuccin-latte
@@ -122,13 +72,6 @@ settings:
       -
         label: Solarized Light
         value: sp-light-solarized-light
-  -
-    id: sp-light-anp
-    title: Warm
-    type: class-select
-    allowEmpty: false
-    default: sp-light-sandy-beaches
-    options:
       -
         label: Everforest Light
         value: sp-light-everforest-light
@@ -138,13 +81,6 @@ settings:
       -
         label: Sandy Beaches
         value: sp-light-sandy-beaches
-  -
-    id: sp-light-soft
-    title: Soft Paper
-    type: class-select
-    allowEmpty: false
-    default: sp-light-coastal-linen
-    options:
       -
         label: Buttercream Diner
         value: sp-light-buttercream-diner
@@ -3166,7 +3102,7 @@ body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item
  * Light: ctp-rosepine-light + custom overrides + ctp-accent-light-blue
  *===============================================================*/
 
-body.theme-dark.sp-dark-src-default {
+body.theme-dark.sp-dark-default {
   --ctp-rosewater: 245, 224, 220;
   --ctp-flamingo: 242, 205, 205;
   --ctp-pink: 245, 194, 231;
@@ -3250,7 +3186,7 @@ body.theme-dark.sp-dark-src-default {
   --sp-folder-c1: 203, 166, 247;
 }
 
-body.theme-light.sp-light-src-default {
+body.theme-light.sp-light-default {
   --ctp-rosewater: 214, 129, 125;
   --ctp-flamingo: 214, 129, 125;
   --ctp-pink: 144, 122, 169;
@@ -3336,37 +3272,36 @@ body.theme-light.sp-light-src-default {
 }
 
 /* AnuPpuccin H1-H4 colored bottom dividers on default Soft Paper Redux */
-body.theme-dark.sp-dark-src-default .markdown-rendered h1,
-body.theme-dark.sp-dark-src-default .HyperMD-header-1,
-body.theme-dark.sp-dark-src-default .markdown-rendered h2,
-body.theme-dark.sp-dark-src-default .HyperMD-header-2,
-body.theme-dark.sp-dark-src-default .markdown-rendered h3,
-body.theme-dark.sp-dark-src-default .HyperMD-header-3,
-body.theme-dark.sp-dark-src-default .markdown-rendered h4,
-body.theme-dark.sp-dark-src-default .HyperMD-header-4,
-body.theme-light.sp-light-src-default .markdown-rendered h1,
-body.theme-light.sp-light-src-default .HyperMD-header-1,
-body.theme-light.sp-light-src-default .markdown-rendered h2,
-body.theme-light.sp-light-src-default .HyperMD-header-2,
-body.theme-light.sp-light-src-default .markdown-rendered h3,
-body.theme-light.sp-light-src-default .HyperMD-header-3,
-body.theme-light.sp-light-src-default .markdown-rendered h4,
-body.theme-light.sp-light-src-default .HyperMD-header-4 {
+body.theme-dark.sp-dark-default .markdown-rendered h1,
+body.theme-dark.sp-dark-default .HyperMD-header-1,
+body.theme-dark.sp-dark-default .markdown-rendered h2,
+body.theme-dark.sp-dark-default .HyperMD-header-2,
+body.theme-dark.sp-dark-default .markdown-rendered h3,
+body.theme-dark.sp-dark-default .HyperMD-header-3,
+body.theme-dark.sp-dark-default .markdown-rendered h4,
+body.theme-dark.sp-dark-default .HyperMD-header-4,
+body.theme-light.sp-light-default .markdown-rendered h1,
+body.theme-light.sp-light-default .HyperMD-header-1,
+body.theme-light.sp-light-default .markdown-rendered h2,
+body.theme-light.sp-light-default .HyperMD-header-2,
+body.theme-light.sp-light-default .markdown-rendered h3,
+body.theme-light.sp-light-default .HyperMD-header-3,
+body.theme-light.sp-light-default .markdown-rendered h4,
+body.theme-light.sp-light-default .HyperMD-header-4 {
   border-bottom: var(--hr-thickness, 2px) solid currentColor;
   padding-bottom: 2px;
 }
 
 /*===============================================================
  * CURATED REX, ANUPPUCCIN & CLASSIC COLOR PALETTES (20 TOTAL)
- * - 6 calm dark palettes (Classic 4, Editorial 2)
- * - 14 calm light palettes (Classic 3, Warm 3, Soft Paper 8)
- * Select in Style Settings -> Themes.
- * Group-scoped selectors prevent stale dropdown selections from conflicting.
+ * - 6 calm dark palettes
+ * - 14 calm light palettes
+ * Select in Style Settings -> Themes (single Dark/Light selector).
  *===============================================================*/
 
-/* --- DARK: Classic (4) --- */
+/* --- DARK (6) --- */
 /* Catppuccin Mocha (rex-themes) */
-body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-mocha {
+body.theme-dark.sp-dark-catppuccin-mocha {
   --ctp-rosewater: 231, 163, 192;
   --ctp-flamingo: 244, 160, 192;
   --ctp-pink: 244, 169, 203;
@@ -3456,7 +3391,7 @@ body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-mocha {
   --sp-folder-c1: 203, 166, 247;
 }
 /* Catppuccin Macchiato (AnuPpuccin) */
-body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-macchiato {
+body.theme-dark.sp-dark-catppuccin-macchiato {
   --ctp-rosewater: 244, 219, 214;
   --ctp-flamingo: 240, 198, 198;
   --ctp-pink: 245, 189, 230;
@@ -3546,7 +3481,7 @@ body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-macchiato {
   --sp-folder-c1: 198, 160, 246;
 }
 /* Catppuccin Frappe (AnuPpuccin) */
-body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-frappe {
+body.theme-dark.sp-dark-catppuccin-frappe {
   --ctp-rosewater: 242, 213, 207;
   --ctp-flamingo: 238, 190, 190;
   --ctp-pink: 244, 184, 228;
@@ -3636,7 +3571,7 @@ body.theme-dark.sp-dark-src-classic.sp-dark-catppuccin-frappe {
   --sp-folder-c1: 202, 158, 230;
 }
 /* Rosé Pine (rex-themes) */
-body.theme-dark.sp-dark-src-classic.sp-dark-rose-pine {
+body.theme-dark.sp-dark-rose-pine {
   --ctp-rosewater: 231, 147, 177;
   --ctp-flamingo: 220, 132, 178;
   --ctp-pink: 214, 142, 193;
@@ -3725,10 +3660,8 @@ body.theme-dark.sp-dark-src-classic.sp-dark-rose-pine {
   --sp-folder-c11: 180, 189, 243;
   --sp-folder-c1: 201, 171, 238;
 }
-
-/* --- DARK: Editorial (2) --- */
 /* Everforest Dark (AnuPpuccin) */
-body.theme-dark.sp-dark-src-anp.sp-dark-everforest-dark {
+body.theme-dark.sp-dark-everforest-dark {
   --ctp-rosewater: 231, 198, 155;
   --ctp-flamingo: 224, 186, 207;
   --ctp-pink: 227, 150, 174;
@@ -3818,7 +3751,7 @@ body.theme-dark.sp-dark-src-anp.sp-dark-everforest-dark {
   --sp-folder-c1: 204, 166, 249;
 }
 /* Notion Dark (AnuPpuccin) */
-body.theme-dark.sp-dark-src-anp.sp-dark-notion-dark {
+body.theme-dark.sp-dark-notion-dark {
   --ctp-rosewater: 246, 174, 138;
   --ctp-flamingo: 248, 160, 154;
   --ctp-pink: 226, 85, 161;
@@ -3908,9 +3841,9 @@ body.theme-dark.sp-dark-src-anp.sp-dark-notion-dark {
   --sp-folder-c1: 208, 177, 247;
 }
 
-/* --- LIGHT: Classic (3) --- */
+/* --- LIGHT (14) --- */
 /* Catppuccin Latte (rex-themes) */
-body.theme-light.sp-light-src-classic.sp-light-catppuccin-latte {
+body.theme-light.sp-light-catppuccin-latte {
   --ctp-rosewater: 186, 27, 66;
   --ctp-flamingo: 219, 54, 112;
   --ctp-pink: 223, 72, 137;
@@ -4003,7 +3936,7 @@ body.theme-light.sp-light-src-classic.sp-light-catppuccin-latte {
   --sp-folder-c1: 103, 68, 140;
 }
 /* Rosé Pine Dawn (AnuPpuccin) */
-body.theme-light.sp-light-src-classic.sp-light-rose-pine-dawn {
+body.theme-light.sp-light-rose-pine-dawn {
   --ctp-rosewater: 214, 129, 125;
   --ctp-flamingo: 214, 129, 125;
   --ctp-pink: 144, 122, 169;
@@ -4096,7 +4029,7 @@ body.theme-light.sp-light-src-classic.sp-light-rose-pine-dawn {
   --sp-folder-c1: 99, 75, 127;
 }
 /* Solarized Light (rex-themes) */
-body.theme-light.sp-light-src-classic.sp-light-solarized-light {
+body.theme-light.sp-light-solarized-light {
   --ctp-rosewater: 195, 59, 58;
   --ctp-flamingo: 217, 52, 79;
   --ctp-pink: 215, 52, 93;
@@ -4188,10 +4121,8 @@ body.theme-light.sp-light-src-classic.sp-light-solarized-light {
   --sp-folder-c11: 77, 84, 146;
   --sp-folder-c1: 103, 68, 140;
 }
-
-/* --- LIGHT: Warm (3) --- */
 /* Everforest Light (AnuPpuccin) */
-body.theme-light.sp-light-src-anp.sp-light-everforest-light {
+body.theme-light.sp-light-everforest-light {
   --ctp-rosewater: 222, 177, 145;
   --ctp-flamingo: 221, 181, 194;
   --ctp-pink: 233, 130, 190;
@@ -4284,7 +4215,7 @@ body.theme-light.sp-light-src-anp.sp-light-everforest-light {
   --sp-folder-c1: 103, 68, 140;
 }
 /* Luminescence (AnuPpuccin) */
-body.theme-light.sp-light-src-anp.sp-light-luminescence {
+body.theme-light.sp-light-luminescence {
   --ctp-rosewater: 227, 130, 130;
   --ctp-flamingo: 227, 130, 154;
   --ctp-pink: 237, 172, 171;
@@ -4377,7 +4308,7 @@ body.theme-light.sp-light-src-anp.sp-light-luminescence {
   --sp-folder-c1: 100, 74, 129;
 }
 /* Sandy Beaches (AnuPpuccin) */
-body.theme-light.sp-light-src-anp.sp-light-sandy-beaches {
+body.theme-light.sp-light-sandy-beaches {
   --ctp-rosewater: 228, 212, 196;
   --ctp-flamingo: 214, 188, 174;
   --ctp-pink: 200, 164, 152;
@@ -4469,10 +4400,8 @@ body.theme-light.sp-light-src-anp.sp-light-sandy-beaches {
   --sp-folder-c11: 80, 87, 133;
   --sp-folder-c1: 99, 75, 127;
 }
-
-/* --- LIGHT: Soft Paper (8) --- */
 /* Buttercream Diner (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-buttercream-diner {
+body.theme-light.sp-light-buttercream-diner {
   --ctp-rosewater: 178, 66, 48;
   --ctp-flamingo: 186, 73, 82;
   --ctp-pink: 179, 76, 98;
@@ -4565,7 +4494,7 @@ body.theme-light.sp-light-src-soft.sp-light-buttercream-diner {
   --sp-folder-c1: 103, 68, 140;
 }
 /* Coastal Linen (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-coastal-linen {
+body.theme-light.sp-light-coastal-linen {
   --ctp-rosewater: 170, 82, 73;
   --ctp-flamingo: 175, 86, 103;
   --ctp-pink: 167, 87, 117;
@@ -4658,7 +4587,7 @@ body.theme-light.sp-light-src-soft.sp-light-coastal-linen {
   --sp-folder-c1: 103, 68, 140;
 }
 /* Glacier Mint (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-glacier-mint {
+body.theme-light.sp-light-glacier-mint {
   --ctp-rosewater: 166, 78, 68;
   --ctp-flamingo: 171, 83, 108;
   --ctp-pink: 161, 84, 125;
@@ -4751,7 +4680,7 @@ body.theme-light.sp-light-src-soft.sp-light-glacier-mint {
   --sp-folder-c1: 103, 69, 139;
 }
 /* Lavender Postcard (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-lavender-postcard {
+body.theme-light.sp-light-lavender-postcard {
   --ctp-rosewater: 169, 74, 85;
   --ctp-flamingo: 170, 81, 123;
   --ctp-pink: 160, 83, 140;
@@ -4844,7 +4773,7 @@ body.theme-light.sp-light-src-soft.sp-light-lavender-postcard {
   --sp-folder-c1: 103, 68, 140;
 }
 /* Orchard Breeze (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-orchard-breeze {
+body.theme-light.sp-light-orchard-breeze {
   --ctp-rosewater: 173, 79, 64;
   --ctp-flamingo: 177, 82, 101;
   --ctp-pink: 168, 83, 116;
@@ -4937,7 +4866,7 @@ body.theme-light.sp-light-src-soft.sp-light-orchard-breeze {
   --sp-folder-c1: 103, 68, 140;
 }
 /* Peach Veranda (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-peach-veranda {
+body.theme-light.sp-light-peach-veranda {
   --ctp-rosewater: 175, 75, 53;
   --ctp-flamingo: 181, 81, 86;
   --ctp-pink: 174, 82, 100;
@@ -5030,7 +4959,7 @@ body.theme-light.sp-light-src-soft.sp-light-peach-veranda {
   --sp-folder-c1: 103, 68, 140;
 }
 /* Sunlit Parchment (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-sunlit-parchment {
+body.theme-light.sp-light-sunlit-parchment {
   --ctp-rosewater: 164, 67, 47;
   --ctp-flamingo: 171, 75, 83;
   --ctp-pink: 165, 78, 99;
@@ -5123,7 +5052,7 @@ body.theme-light.sp-light-src-soft.sp-light-sunlit-parchment {
   --sp-folder-c1: 103, 69, 138;
 }
 /* Terracotta Noon (Rex) */
-body.theme-light.sp-light-src-soft.sp-light-terracotta-noon {
+body.theme-light.sp-light-terracotta-noon {
   --ctp-rosewater: 168, 71, 45;
   --ctp-flamingo: 177, 79, 77;
   --ctp-pink: 171, 81, 91;
@@ -5223,8 +5152,8 @@ body.theme-light.sp-light-src-soft.sp-light-terracotta-noon {
  * Toggle "Use calm Rex sidebar" in Style Settings for --ctp-crust/--ctp-mantle chrome.
  *===============================================================*/
 
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar),
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) {
   --card-background-color: rgb(var(--ctp-accent));
   --card-foreground-color: var(--background-primary);
   --tab-container-background: rgb(var(--ctp-accent));
@@ -5234,107 +5163,107 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) {
 }
 
 /* Consistent outer accent chrome across splits, headers, desktop ribbon, and vault bar */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-container,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-container,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-container,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-container,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left:before,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-drawer-vault,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .sidebar-toggle-button,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-container,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-container,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-container,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-container,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left:before,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-drawer-vault,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .sidebar-toggle-button {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-container,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-container,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-container,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-container,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left:before,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-drawer-vault,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .sidebar-toggle-button,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-container,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-container,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-container,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-container,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .workspace-ribbon.mod-left:before,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-drawer-vault,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .sidebar-toggle-button {
   background-color: var(--sp-sb-accent-bg);
 }
 
 /* AnuPpuccin card shadows & inner sidebar card foreground */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content[data-type=file-explorer] {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-split .workspace-leaf-content[data-type=file-explorer] {
   background-color: var(--card-foreground-color);
   box-shadow: 0 3px 4px 0px rgba(0, 0, 0, 0.05);
 }
 
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar):not(.is-mobile) .side-dock-actions {
   background-color: var(--sp-sb-card-bg);
 }
 
 /* Contrast-safe inactive hover & active tab pills on colorful frame */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
   background-color: var(--sp-frame-tab-hover);
 }
 
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active:hover,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active:hover,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active:hover,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active:hover,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active:hover,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active:hover,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active {
   background-color: var(--sp-frame-tab-active);
 }
 
 /* Crisp ink on accent sidebar icons, pinned icons, and vault profile chevron/text */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile svg.svg-icon,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .clickable-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile svg.svg-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
   color: var(--sp-surface-gray);
   --icon-color: var(--sp-surface-gray);
   --icon-color-hover: var(--sp-surface-gray);
   --icon-color-focused: var(--sp-surface-gray);
 }
 
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .clickable-icon,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile svg.svg-icon,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .clickable-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .workspace-sidedock-vault-profile svg.svg-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
   color: var(--sp-cream-light);
   --icon-color: var(--sp-cream-light);
   --icon-color-hover: var(--sp-cream-light);
@@ -5349,92 +5278,92 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-rex-calm-sidebar) .mod-right-sp
  *===============================================================*/
 
 /* Outer sidebar surfaces & local card variable overrides */
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left {
   --card-background-color: var(--sp-sb-chrome-bg);
   --tab-container-background: var(--sp-sb-chrome-bg);
   --card-foreground-color: var(--sp-sb-calm-card-bg);
   background-color: var(--sp-sb-chrome-bg);
 }
 
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs .workspace-leaf,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs .workspace-leaf,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-container,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-container,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left:before,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs .workspace-leaf,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs .workspace-leaf,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-container,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-container,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left:before {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs .workspace-leaf,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs .workspace-leaf,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-container,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-container,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left:before,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs .workspace-leaf,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tabs .workspace-leaf,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-container,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-container,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-ribbon.mod-left:before {
   background-color: var(--sp-sb-chrome-bg);
 }
 
 /* Inner sidebar pane cards & left ribbon action pill */
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .view-header,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .view-header,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar:not(.is-mobile) .side-dock-actions,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content[data-type=file-explorer],
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .view-header,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .view-header,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar:not(.is-mobile) .side-dock-actions {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .view-header,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .view-header,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar:not(.is-mobile) .side-dock-actions,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-leaf-content[data-type=file-explorer],
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .view-header,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .view-header,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar:not(.is-mobile) .side-dock-actions {
   background-color: var(--sp-sb-calm-card-bg);
 }
 
 /* Inactive sidebar tab header & pinned icons (high contrast on --ctp-crust) */
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon {
   color: rgb(var(--ctp-subtext1));
   --icon-color: rgb(var(--ctp-subtext1));
   --icon-color-hover: rgb(var(--ctp-text));
   --icon-color-focused: rgb(var(--ctp-text));
 }
 
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon {
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-tab-list .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-container > .workspace-tab-header-new-tab .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon.mod-pinned,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active) .workspace-tab-header-status-icon:not(.is-active) .clickable-icon {
   color: rgb(var(--ctp-subtext1));
   --icon-color: rgb(var(--ctp-subtext1));
   --icon-color-hover: rgb(var(--ctp-text));
@@ -5442,38 +5371,38 @@ body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .w
 }
 
 /* Hover state on inactive sidebar tabs */
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
   background-color: rgb(var(--ctp-surface0));
   color: rgb(var(--ctp-text));
   --icon-color: rgb(var(--ctp-text));
 }
 
 /* Preserve crisp ink on active accent sidebar tab pills (focused or unfocused) */
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
   color: var(--sp-surface-gray);
   --icon-color: var(--sp-surface-gray);
   --icon-color-hover: var(--sp-surface-gray);
   --icon-color-focused: var(--sp-surface-gray);
 }
 
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header.is-active .workspace-tab-header-status-icon.mod-pinned,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-left-split .workspace-tab-header-status-icon.is-active .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .workspace-tab-header-status-icon.is-active .clickable-icon {
   color: var(--sp-cream-light);
   --icon-color: var(--sp-cream-light);
   --icon-color-hover: var(--sp-cream-light);
@@ -5481,44 +5410,44 @@ body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .mod-right-split .w
 }
 
 /* Vault switcher bar on calm --ctp-crust surface */
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-drawer-vault,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-drawer-vault {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-drawer-vault,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-drawer-vault {
   background-color: rgb(var(--ctp-crust));
   border-top: 1px solid var(--tab-outline-color);
 }
 
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile svg.svg-icon {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile svg.svg-icon {
   color: rgb(var(--ctp-subtext1));
   --icon-color: rgb(var(--ctp-subtext1));
   --icon-color-hover: rgb(var(--ctp-text));
   --icon-color-focused: rgb(var(--ctp-text));
 }
 
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile svg.svg-icon {
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher svg,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile svg.svg-icon {
   color: rgb(var(--ctp-subtext1));
   --icon-color: rgb(var(--ctp-subtext1));
   --icon-color-hover: rgb(var(--ctp-text));
   --icon-color-focused: rgb(var(--ctp-text));
 }
 
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-name,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover svg,
-body.theme-dark[class*="sp-dark-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon:hover,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-name,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover svg,
-body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon:hover {
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-name,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover svg,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon:hover,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover .workspace-drawer-vault-name,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover svg,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vault-profile .clickable-icon:hover {
   color: rgb(var(--ctp-text));
   --icon-color: rgb(var(--ctp-text));
 }
@@ -5530,135 +5459,135 @@ body.theme-light[class*="sp-light-src-"].sp-rex-calm-sidebar .workspace-sidedock
  * Turn off folder colors is enabled in Style Settings.
  *===============================================================*/
 
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2) {
   --rainbow-folder-color: var(--sp-folder-c2);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3) {
   --rainbow-folder-color: var(--sp-folder-c3);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4) {
   --rainbow-folder-color: var(--sp-folder-c4);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5) {
   --rainbow-folder-color: var(--sp-folder-c5);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6) {
   --rainbow-folder-color: var(--sp-folder-c6);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7) {
   --rainbow-folder-color: var(--sp-folder-c7);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8) {
   --rainbow-folder-color: var(--sp-folder-c8);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9) {
   --rainbow-folder-color: var(--sp-folder-c9);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10) {
   --rainbow-folder-color: var(--sp-folder-c10);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11) {
   --rainbow-folder-color: var(--sp-folder-c11);
 }
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1) {
   --rainbow-folder-color: var(--sp-folder-c1);
 }
 
 /* AnuPpuccin Full Rainbow geometry & opacity */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
   --anp-rainbow-folder-bg-opacity: 0.9;
   background-color: oklch(from rgba(var(--rainbow-folder-color), var(--anp-rainbow-folder-bg-opacity)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h / alpha);
   border-radius: 5px;
   margin-bottom: 2px;
 }
 
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children {
   padding: 0 5px 0 5px;
   border-color: rgba(var(--ctp-crust), 0.4);
 }
 
 /* Subfolders and nested bookmarks inherit parent color */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item {
   --rainbow-folder-color: inherit;
 }
 
 /* AnuPpuccin Full Rainbow text & icons (default --ctp-base / --background-primary) */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner {
   color: var(--sp-sb-folder-ink);
   --icon-color: var(--sp-sb-folder-ink);
   --nav-collapse-icon-color: var(--sp-sb-folder-ink);
@@ -5666,24 +5595,24 @@ body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-fol
 }
 
 /* Hover & active file states matching AnuPpuccin Full Rainbow */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
   background-color: rgba(var(--ctp-base), 0.1);
   color: var(--sp-sb-folder-ink);
   filter: none;
 }
 
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active,
-body.theme-light[class*="sp-light-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
   border-color: rgba(var(--ctp-base), 0.2);
   background-color: rgba(var(--ctp-base), 0.2);
   color: var(--sp-sb-folder-ink);
 }
 
 /* Dark mode root files stay dark when unfocused; focused root file matches AnuPpuccin */
-body.theme-dark[class*="sp-dark-src-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-file.has-focus > .nav-file-title {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-file.has-focus > .nav-file-title {
   background-color: rgba(var(--ctp-text), 0.9);
   color: rgb(var(--ctp-base));
   --icon-color: rgb(var(--ctp-base));
