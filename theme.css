@@ -5290,7 +5290,7 @@ body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar:not(.is-mobile) .worksp
   background-color: var(--sp-sb-chrome-bg);
 }
 
-/* Calm canvas behind main editor rounded tab bar & rounded card */
+/* Calm canvas behind main editor rounded card; flush edge-to-edge top tab bar */
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root,
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root .workspace-tabs.mod-top,
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root .workspace-tabs .workspace-leaf,
@@ -5303,8 +5303,8 @@ body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-root .workspace-ta
 
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root .workspace-tab-header-container,
 body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-root .workspace-tab-header-container {
-  border-radius: var(--anp-card-radius);
-  margin-bottom: 3px;
+  margin-left: calc(var(--anp-card-layout-padding, 1px) * -1);
+  margin-right: calc(var(--anp-card-layout-padding, 1px) * -1);
 }
 
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs,
