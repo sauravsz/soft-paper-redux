@@ -5272,8 +5272,7 @@ body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) .mod-right-split 
 
 /*===============================================================
  * CALM REX SIDEBAR (opt-in via Style Settings toggle)
- * - Outer sidebar chrome, tab headers, left ribbon, and vault bar: --ctp-crust
- * - Inner sidebar pane cards (Explorer, Search, Backlinks, etc.) and dock actions: --ctp-mantle
+ * - Outer sidebar chrome, tab headers, left ribbon, vault bar, and pane cards match --background-primary
  * - Accent reserved for active sidebar tabs and toggle buttons
  *===============================================================*/
 
@@ -5409,12 +5408,12 @@ body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-right-split .works
   --icon-color-focused: var(--sp-cream-light);
 }
 
-/* Vault switcher bar on calm --ctp-crust surface */
+/* Vault switcher bar matching --background-primary */
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .workspace-drawer-vault,
 body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-split.mod-left-split .workspace-sidedock-vault-profile,
 body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-drawer-vault {
-  background-color: rgb(var(--ctp-crust));
+  background-color: var(--sp-sb-chrome-bg);
   border-top: 1px solid var(--tab-outline-color);
 }
 
@@ -5655,8 +5654,8 @@ body.theme-dark {
   --heading-formatting: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
   --sp-sb-accent-bg: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   --sp-sb-card-bg: oklch(from rgb(var(--ctp-base)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
-  --sp-sb-calm-card-bg: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
-  --sp-sb-chrome-bg: oklch(from rgb(var(--ctp-crust)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-calm-card-bg: oklch(from var(--background-primary) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-chrome-bg: oklch(from var(--background-primary) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   --sp-sb-folder-ink: oklch(from var(--sp-folder-ink) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
 
@@ -5743,8 +5742,8 @@ body.theme-light {
   --heading-formatting: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-tone-slope) + var(--sp-tone-b) + var(--sp-tone-s) * (1 - l) * (1 - l) + var(--sp-tone-h) * l * l, 1) calc(c * var(--sp-sat-mult)) h);
   --sp-sb-accent-bg: oklch(from rgb(var(--ctp-accent)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   --sp-sb-card-bg: oklch(from rgb(var(--ctp-base)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
-  --sp-sb-calm-card-bg: oklch(from rgb(var(--ctp-mantle)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
-  --sp-sb-chrome-bg: oklch(from rgb(var(--ctp-crust)) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-calm-card-bg: oklch(from var(--background-primary) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
+  --sp-sb-chrome-bg: oklch(from var(--background-primary) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   --sp-sb-folder-ink: oklch(from var(--sp-folder-ink) clamp(0, 0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
 
