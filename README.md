@@ -24,15 +24,15 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 
 | Group | Palettes |
 | --- | --- |
-| Classic (4) | Catppuccin Mocha *(default)*, Catppuccin Macchiato, Catppuccin Frappe, Rosé Pine |
-| AnuPpuccin (2) | Everforest Dark *(default)*, Notion Dark |
+| Classic (4) | Mocha *(default)*, Macchiato, Frappe, Rosé Pine |
+| Editorial (2) | Everforest Dark *(default)*, Notion Dark |
 
 ### Light Palettes (14 + Soft Paper Redux)
 
 | Group | Palettes |
 | --- | --- |
-| Classic (3) | Catppuccin Latte *(default)*, Rosé Pine Dawn, Solarized Light |
-| AnuPpuccin (3) | Everforest Light, Luminescence, Sandy Beaches *(default)* |
+| Classic (3) | Latte *(default)*, Rosé Pine Dawn, Solarized Light |
+| Warm (3) | Everforest Light, Luminescence, Sandy Beaches *(default)* |
 | Soft Paper (8) | Buttercream Diner, Coastal Linen *(default)*, Glacier Mint, Lavender Postcard, Orchard Breeze, Peach Veranda, Sunlit Parchment, Terracotta Noon |
 
 ## Attribution

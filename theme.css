@@ -46,7 +46,7 @@ settings:
         label: Classic (4)
         value: sp-dark-src-classic
       -
-        label: AnuPpuccin (2)
+        label: Editorial (2)
         value: sp-dark-src-anp
   -
     id: sp-dark-classic
@@ -56,20 +56,20 @@ settings:
     default: sp-dark-catppuccin-mocha
     options:
       -
-        label: Catppuccin Mocha
+        label: Mocha
         value: sp-dark-catppuccin-mocha
       -
-        label: Catppuccin Macchiato
+        label: Macchiato
         value: sp-dark-catppuccin-macchiato
       -
-        label: Catppuccin Frappe
+        label: Frappe
         value: sp-dark-catppuccin-frappe
       -
         label: Rosé Pine
         value: sp-dark-rose-pine
   -
     id: sp-dark-anp
-    title: AnuPpuccin
+    title: Editorial
     type: class-select
     allowEmpty: false
     default: sp-dark-everforest-dark
@@ -101,7 +101,7 @@ settings:
         label: Classic (3)
         value: sp-light-src-classic
       -
-        label: AnuPpuccin (3)
+        label: Warm (3)
         value: sp-light-src-anp
       -
         label: Soft Paper (8)
@@ -114,7 +114,7 @@ settings:
     default: sp-light-catppuccin-latte
     options:
       -
-        label: Catppuccin Latte
+        label: Latte
         value: sp-light-catppuccin-latte
       -
         label: Rosé Pine Dawn
@@ -124,7 +124,7 @@ settings:
         value: sp-light-solarized-light
   -
     id: sp-light-anp
-    title: AnuPpuccin
+    title: Warm
     type: class-select
     allowEmpty: false
     default: sp-light-sandy-beaches
@@ -368,7 +368,7 @@ settings:
   -
     id: sp-view-header
     title: Note title bar
-    description: Show, auto-hide on hover (matching AnuPpuccin), or hide the note navigation/title bar.
+    description: Show, auto-hide on hover, or hide the note navigation/title bar.
     type: class-select
     allowEmpty: false
     default: sp-view-header-show
@@ -3358,8 +3358,8 @@ body.theme-light.sp-light-src-default .HyperMD-header-4 {
 
 /*===============================================================
  * CURATED REX, ANUPPUCCIN & CLASSIC COLOR PALETTES (20 TOTAL)
- * - 6 calm dark palettes (Classic 4, AnuPpuccin 2)
- * - 14 calm light palettes (Classic 3, AnuPpuccin 3, Soft Paper 8)
+ * - 6 calm dark palettes (Classic 4, Editorial 2)
+ * - 14 calm light palettes (Classic 3, Warm 3, Soft Paper 8)
  * Select in Style Settings -> Themes.
  * Group-scoped selectors prevent stale dropdown selections from conflicting.
  *===============================================================*/
@@ -3726,7 +3726,7 @@ body.theme-dark.sp-dark-src-classic.sp-dark-rose-pine {
   --sp-folder-c1: 201, 171, 238;
 }
 
-/* --- DARK: AnuPpuccin (2) --- */
+/* --- DARK: Editorial (2) --- */
 /* Everforest Dark (AnuPpuccin) */
 body.theme-dark.sp-dark-src-anp.sp-dark-everforest-dark {
   --ctp-rosewater: 231, 198, 155;
@@ -4189,7 +4189,7 @@ body.theme-light.sp-light-src-classic.sp-light-solarized-light {
   --sp-folder-c1: 103, 68, 140;
 }
 
-/* --- LIGHT: AnuPpuccin (3) --- */
+/* --- LIGHT: Warm (3) --- */
 /* Everforest Light (AnuPpuccin) */
 body.theme-light.sp-light-src-anp.sp-light-everforest-light {
   --ctp-rosewater: 222, 177, 145;
