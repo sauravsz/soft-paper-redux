@@ -1,16 +1,16 @@
 # Soft Paper Redux
 
-Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **40 curated, calm color palettes** inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes, [rex-themes](https://github.com/AlbertoBarrago/rex-themes), and [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin), switched inside simplified **Style Settings** sections.
+Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick Milo that adds **20 curated, calm color palettes** inspired by the [Rex terminal](https://www.superlogical.com/rex) built-in themes, [rex-themes](https://github.com/AlbertoBarrago/rex-themes), and [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin), switched inside simplified **Style Settings** sections.
 
 - **Separate theme name & Style Settings ID**: Installed as `Soft Paper Redux` (`id: soft-paper-redux-settings`), so it can coexist side-by-side with upstream `Soft Paper`.
 - **Default theme (`Soft Paper Redux`)**: Matches the AnuPpuccin `ctp-mocha-old` (dark, teal accent) and `ctp-rosepine-light` (light, blue accent) setup with custom overrides, `New York` + `Fraunces` fonts, H1–H4 colored dividers, H1–H6 weights/sizes (`anp-h3-green`), `tag-radius: 2px`, floating status bar, accent colorful frame, and AnuPpuccin Full Rainbow 11-color folders.
-- **OKLCH Tone & Color sliders**: Under **Themes > Tone & Color**, pure-CSS `oklch(from ...)` sliders (zero `filter:`) control **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** for the theme separately from **Sidebar contrast** and **Sidebar saturation** across **all** themes (`Soft Paper Redux` + all 40 palettes).
+- **OKLCH Tone & Color sliders**: Under **Themes > Tone & Color**, pure-CSS `oklch(from ...)` sliders (zero `filter:`) control **Brightness**, **Contrast**, **Shadows**, **Highlights**, and **Saturation** for the theme separately from **Sidebar contrast** and **Sidebar saturation** across **all** themes (`Soft Paper Redux` + all 20 palettes).
 - **Simple Style Settings (5 sections)**: Organized into **Themes** (`Dark Themes`, `Light Themes`, and `Tone & Color`), **Sidebar & Folders**, **Spacing & Density**, **Properties**, and **Appearance**.
 - **Fast & compliant**: Pure single-file `theme.css` (no build step), zero `!important`, zero `:has()`, and no added animations, filters, or wildcard selectors.
 - **WCAG-verified palettes**: Every curated palette keeps body text, links, muted text, active tabs, accent-bar icons, headings, and folder chips readable (`>= 4.5:1` for text, links, accent ink, and folder chips; `>= 4.0:1` for faint text and headings).
-- **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors. `Silver Point Dark` stays strictly monochrome.
+- **Coordinated UI details**: Selecting a palette updates workspace surfaces, sidebars, tabs, inline title, H1–H6 (including Settings modal headings), links, ACE and 11-color rainbow folders, status bar, vault bar, scrollbars, and code syntax colors.
 - **Accent colorful frame & AnuPpuccin-style cards**: Active by default for all Rex palettes (outer frame, sidebar headers, left ribbon, vault bar, and toggle buttons consistently use `rgb(var(--ctp-accent))` with contrast-safe icons and vault chevron; inner cards use `8px` radius, `1px` padding, and subtle card shadows). Toggle **Use calm sidebar** under **Sidebar & Folders** to switch to calm `--ctp-crust`/`--ctp-mantle` sidebar chrome.
-- **AnuPpuccin Full Rainbow 11-color folders**: Replaces upstream Soft Paper's 7 repeated mauve slots with an 11-color smooth spectrum (`red -> maroon -> peach -> yellow -> green -> teal -> sky -> sapphire -> blue -> lavender -> mauve`, `0.9` opacity, `5px` radius, `2px` gap, `--ctp-base` ink) across all 40 palettes without needing **Soft rainbow folders** enabled. `Catppuccin Mocha`, `Macchiato`, and `Frappe` use canonical Catppuccin hues; dark root files stay dark when unfocused (highlighted on focus). Subfolders and nested bookmarks inherit their parent color.
+- **AnuPpuccin Full Rainbow 11-color folders**: Replaces upstream Soft Paper's 7 repeated mauve slots with an 11-color smooth spectrum (`red -> maroon -> peach -> yellow -> green -> teal -> sky -> sapphire -> blue -> lavender -> mauve`, `0.9` opacity, `5px` radius, `2px` gap, `--ctp-base` ink) across all 20 palettes without needing **Soft rainbow folders** enabled. `Catppuccin Mocha`, `Macchiato`, and `Frappe` use canonical Catppuccin hues; dark root files stay dark when unfocused (highlighted on focus). Subfolders and nested bookmarks inherit their parent color.
 
 ## Install
 
@@ -18,16 +18,14 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 2. In Obsidian, open **Settings > Appearance > Themes** and select **Soft Paper Redux**.
 3. Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Redux > Themes** and pick an active group and palette.
 
-## Included Palettes (40 Total)
+## Included Palettes (20 Total)
 
-### Dark Palettes (26 + Soft Paper Redux)
+### Dark Palettes (6 + Soft Paper Redux)
 
 | Group | Palettes |
 | --- | --- |
-| Classic (7) | Catppuccin Mocha *(default)*, Catppuccin Macchiato, Catppuccin Frappe, Nord, One Dark, Rosé Pine, Tokyo Night |
-| AnuPpuccin (8) | Biscuit Dark, Coffee Dark, Everforest Dark *(default)*, Flexoki Dark, Kanagawa Dark, Material Gruvbox, Notion Dark, Rosebox |
-| Cool & Forest (6) | Abyssal Trench, Basalt Shore, Cobalt Foundry, Juniper Smoke, Misty Forest *(default)*, Moss Cathedral |
-| Warm & Neutral (5) | Charcoal Atelier, Roasted Umber *(default)*, Silver Point Dark, Sonoran Dusk, Velvet Dusk |
+| Classic (4) | Catppuccin Mocha *(default)*, Catppuccin Macchiato, Catppuccin Frappe, Rosé Pine |
+| AnuPpuccin (2) | Everforest Dark *(default)*, Notion Dark |
 
 ### Light Palettes (14 + Soft Paper Redux)
 
@@ -40,7 +38,7 @@ Fork of [Soft Paper](https://github.com/nickmilo/soft-paper) (v1.6.12) by Nick M
 ## Attribution
 
 - Upstream theme: [Soft Paper](https://github.com/nickmilo/soft-paper) by Nick Milo (GPL-3.0), based on [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin) by Anubis.
-- Additional calm flavor palettes (10 dark, 4 light): [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin) v1.7.0 (GPL-3.0).
+- Additional calm flavor palettes (2 dark, 4 light): [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin) v1.7.0 (GPL-3.0).
 - Rex built-in palettes: [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (MIT, extracting palettes from [Rex](https://www.superlogical.com/rex)).
 - Classic terminal palettes: [rex-themes](https://github.com/AlbertoBarrago/rex-themes) by Alberto Barrago (MIT) and [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) by Mark Badolato (MIT).
 - Companion discovery: [awesome-rex](https://github.com/beejmaxx/awesome-rex) (CC0-1.0).
