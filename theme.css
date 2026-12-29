@@ -923,7 +923,7 @@ body {
   --file-header-border: var(--border-width) dashed var(--background-modifier-border);
   --ribbon-padding: 0;
   --anp-card-layout-padding: 1px;
-  --anp-card-radius: 8px;
+  --anp-card-radius: 12px;
   --anp-card-header-left-padding: 10px;
   --header-height: 40px;
   --tab-stacked-header-width: 40px;
@@ -1004,6 +1004,7 @@ body .workspace-split.mod-left-split .workspace-sidedock-vault-profile.workspace
 .workspace-split .workspace-leaf-content:not([data-type=file-explorer]),
 .workspace-leaf-content[data-type=file-explorer] {
   border-radius: var(--anp-card-radius, var(--radius-xl));
+  overflow: hidden;
   background-color: var(--card-foreground-color);
   border: 1px solid var(--tab-outline-color);
   margin-bottom: var(--anp-card-layout-padding, 10px);
@@ -1088,7 +1089,7 @@ body .workspace-split.mod-left-split .workspace-sidedock-vault-profile.workspace
 }
 
 .workspace-split.mod-vertical.mod-root .workspace-tabs .workspace-tab-header-container .workspace-tab-header-container-inner .workspace-tab-header {
-  border-radius: 5px;
+  border-radius: 8px;
   border: 1px solid var(--tab-outline-color);
   background-color: var(--tab-background-inactive);
   color: var(--text-muted);
@@ -5148,7 +5149,7 @@ body.theme-light.sp-light-terracotta-noon {
 /*===============================================================
  * ANUPPUCCIN-STYLE ACCENT COLORFUL FRAME (default for Rex palettes)
  * - Outer frame, sidebar headers, left ribbon, vault bar, toggles: rgb(var(--ctp-accent))
- * - Card layout geometry matches AnuPpuccin: 8px radius, 1px padding, card shadows
+ * - Card layout geometry: 12px radius, 1px padding, card shadows
  * Toggle "Use calm Rex sidebar" in Style Settings for --ctp-crust/--ctp-mantle chrome.
  *===============================================================*/
 
@@ -5158,7 +5159,7 @@ body.theme-light[class*="sp-light-"]:not(.sp-rex-calm-sidebar) {
   --card-foreground-color: var(--background-primary);
   --tab-container-background: rgb(var(--ctp-accent));
   --colorful-frame-color: rgb(var(--ctp-accent));
-  --anp-card-radius: 8px;
+  --anp-card-radius: 12px;
   --anp-card-layout-padding: 1px;
 }
 
@@ -5287,6 +5288,23 @@ body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar:not(.is-mobile) .worksp
   --tab-container-background: var(--sp-sb-chrome-bg);
   --card-foreground-color: var(--sp-sb-calm-card-bg);
   background-color: var(--sp-sb-chrome-bg);
+}
+
+/* Calm canvas behind main editor rounded tab bar & rounded card */
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root .workspace-tabs.mod-top,
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root .workspace-tabs .workspace-leaf,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-root,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-root .workspace-tabs.mod-top,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-root .workspace-tabs .workspace-leaf {
+  --tab-container-background: var(--sp-sb-chrome-bg);
+  background-color: var(--sp-sb-chrome-bg);
+}
+
+body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-root .workspace-tab-header-container,
+body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .mod-root .workspace-tab-header-container {
+  border-radius: var(--anp-card-radius);
+  margin-bottom: 3px;
 }
 
 body.theme-dark[class*="sp-dark-"].sp-rex-calm-sidebar .mod-left-split .workspace-tabs,
