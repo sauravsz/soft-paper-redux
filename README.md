@@ -24,24 +24,15 @@ A calm, colorful theme for Obsidian with 7 dark and 15 light color styles, easy 
 2. Search for **Soft Paper Redux**, then click **Install and use**.
 3. *(Optional, to change colors)* Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Redux > Redux**.
 
-## What you can change
+## What Redux adds
 
-Soft Paper Redux keeps the original Soft Paper sections and toggles intact, with Redux-only controls grouped under **Redux**:
+Soft Paper Redux builds on Nick Milo's original Soft Paper theme and keeps all of its familiar **The "See More" Settings** and **Special Tweaks** right where you expect them. Everything added in Redux lives in one **Redux** section at the top of Style Settings:
 
-- **Redux**: Pick from 7 dark and 15 light themes, switch between the accent frame and a calm sidebar, choose the note top bar mode (`Shown`, `Auto-hide on hover`, or `Hidden`), and open **Tone & Color** to tune brightness, contrast, highlights, shadows, and saturation for the note and sidebar separately.
-- **The "See More" Settings**: Original Soft Paper condensing toggles (`Condense everything`, bases, file explorer, sidebar panes, body text, Settings popup) plus minimal in-note properties and text size/spacing sliders.
-- **Special Tweaks**: Original Soft Paper toggles (`Hide "Add property" button`, `Hide scrollbars`, `Make status bar blue`, `Make settings more see-through`, `Heading font`, `Turn off folder colors`, and `Rainbow-Colored Folders`).
-
-## Changelog
-
-### 2.0.1 (2026-12-30)
-
-- The Style Settings menu now matches the original Soft Paper sections and names, so anyone switching over will feel right at home.
-- All extra options, including the dark and light theme pickers, color sliders, calm sidebar toggle, and note title bar setting, now live together in a top section called **Redux**.
-- Turning off folder colors now always overrides the rainbow folder toggle, even if you leave both switched on by mistake.
-- All screenshots in the README were updated to match the latest look, and a new preview shows the Quick Switcher, tables, quotes, footnotes, and folder styles.
-
-See [CHANGELOG.md](CHANGELOG.md) for older releases.
+- **More color themes:** Choose from 7 dark and 15 light palettes in two simple dropdown menus, each with matching folder colors so every theme feels complete from the sidebar to the note.
+- **Brightness and color sliders:** Open **Tone & Color** to gently adjust brightness, contrast, highlights, shadows, and saturation for your notes and your sidebar separately.
+- **Calm sidebar toggle:** Switch between the colorful accent frame and a softer, quieter sidebar whenever you want fewer distractions while writing.
+- **Note title bar control:** Keep the bar at the top of each note visible, let it fade in only when you hover over it, or hide it completely for a cleaner writing space.
+- **Wider Obsidian styling:** Everyday screens like the Quick Switcher, PDF viewer, tables, quotes, footnotes, Canvas, Graph, and Bases follow your active theme, and exporting to PDF uses a clean light page.
 
 ## Credits
 
