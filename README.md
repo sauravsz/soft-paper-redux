@@ -14,19 +14,23 @@ A calm, colorful theme for Obsidian with 7 dark and 15 light color styles, easy 
 
 ![Light palettes: Everforest Light, Latte, Glacier Mint, Lavender Postcard](screenshots/palettes-light.png)
 
+### Surfaces & folder styles
+
+![Quick Switcher, Tables/Quotes/Footnotes, Rainbow-Colored Folders condensed, and Turn off folder colors](screenshots/surfaces-v2.png)
+
 ## How to install
 
 1. Open Obsidian **Settings > Appearance > Themes > Manage**.
 2. Search for **Soft Paper Redux**, then click **Install and use**.
-3. *(Optional, to change colors)* Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Redux > Appearance**.
+3. *(Optional, to change colors)* Install the **Style Settings** community plugin, then open **Settings > Style Settings > Soft Paper Redux > Redux**.
 
 ## What you can change
 
-- **Colors**: Pick from 7 dark and 15 light themes in one dropdown each.
-- **Brightness & color sliders**: Open **Appearance > Tone & Color** to soften or sharpen colors for the note and sidebar separately.
-- **Sidebar & folders**: Switch between a bright accent frame or a calm sidebar, and pick Full rainbow, Soft rainbow, or Plain folders in one dropdown.
-- **Top bar**: Show, auto-hide, or hide the bar at the top of each note.
-- **Spacing & density**: Pick Comfortable, Compact, or Dense in one dropdown, plus separate controls for note properties.
+Soft Paper Redux keeps the original Soft Paper sections and toggles intact, with Redux-only controls grouped under **Redux**:
+
+- **Redux**: Pick from 7 dark and 15 light themes, switch between the accent frame and a calm sidebar, choose the note top bar mode (`Shown`, `Auto-hide on hover`, or `Hidden`), and open **Tone & Color** to tune brightness, contrast, highlights, shadows, and saturation for the note and sidebar separately.
+- **The "See More" Settings**: Original Soft Paper condensing toggles (`Condense everything`, bases, file explorer, sidebar panes, body text, Settings popup) plus minimal in-note properties and text size/spacing sliders.
+- **Special Tweaks**: Original Soft Paper toggles (`Hide "Add property" button`, `Hide scrollbars`, `Make status bar blue`, `Make settings more see-through`, `Heading font`, `Turn off folder colors`, and `Rainbow-Colored Folders`).
 
 ## Credits
 

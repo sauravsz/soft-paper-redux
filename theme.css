@@ -3,8 +3,8 @@ name: Soft Paper Redux
 id: soft-paper-redux-settings
 settings:
   -
-    id: sp-appearance
-    title: Appearance
+    id: sp-redux
+    title: Redux
     type: heading
     level: 2
     collapsed: false
@@ -89,20 +89,10 @@ settings:
         label: Terracotta Noon
         value: sp-light-terracotta-noon
   -
-    id: sp-status-bar-blue
-    title: Accent status bar
+    id: sp-rex-calm-sidebar
+    title: Use calm sidebar
     type: class-toggle
     default: false
-  -
-    id: sp-heading-font
-    title: Heading font
-    type: variable-text
-    default: '"New York", "Iowan Old Style", "Source Serif 4", Georgia, serif'
-  -
-    id: sp-hide-scrollbars
-    title: Hide scrollbars
-    type: class-toggle
-    default: true
   -
     id: sp-view-header
     title: Note title bar
@@ -119,11 +109,6 @@ settings:
       -
         label: Hidden
         value: sp-view-header-hide
-  -
-    id: sp-settings-transparent-80
-    title: See-through Settings window
-    type: class-toggle
-    default: false
   -
     id: sp-tone-color
     title: Tone & Color
@@ -187,33 +172,51 @@ settings:
     max: 100
     step: 5
   -
-    id: sp-properties
-    title: Properties
+    id: sp-see-more
+    title: The "See More" Settings
     type: heading
     level: 2
     collapsed: true
   -
-    id: sp-hide-add-property
-    title: 'Hide "Add property" button'
+    id: sp-compact-all
+    title: Condense everything
+    description: Enables all condensing settings at once
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-bases
+    title: Make bases condensed
+    description: Tighter vertical spacing in Bases plugin tables
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-explorer
+    title: Make file explorer condensed
+    description: Tighter vertical spacing in the file explorer
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-explorer-extra
+    title: Make file explorer extra condensed
+    description: Even tighter spacing (18px rows, matches sidebar panes)
+    type: class-toggle
+    default: false
+  -
+    id: sp-compact-panes
+    title: Make sidebar panes condensed
+    description: Tighter vertical spacing in Tags, Properties, Backlinks, Outgoing Links, Outline, Bookmarks, and Search panes
     type: class-toggle
     default: false
   -
     id: sp-compact-properties
-    title: Minimal in-note properties
+    title: Make in-note properties minimal
+    description: Smaller text, no dividers, no "Properties" title (a small chevron collapses them). Icon and name on the left, values beside them, lists flow inline
     type: class-toggle
     default: false
   -
-    id: sp-prop-gap
-    title: Spacing
-    type: variable-number-slider
-    default: 6
-    min: 0
-    max: 12
-    step: 1
-    format: px
-  -
     id: sp-prop-size
-    title: Text size
+    title: Minimal properties text size
+    description: Text size for minimal in-note properties. Rows, the names column and the buttons scale with it
     type: variable-number-slider
     default: 14
     min: 9
@@ -221,54 +224,74 @@ settings:
     step: 0.5
     format: px
   -
-    id: sp-sidebar-folders
-    title: Sidebar & Folders
-    type: heading
-    level: 2
-    collapsed: true
+    id: sp-prop-gap
+    title: Minimal properties spacing
+    description: Extra space between properties, for minimal in-note properties. 0 keeps them tight
+    type: variable-number-slider
+    default: 6
+    min: 0
+    max: 12
+    step: 1
+    format: px
   -
-    id: sp-folder-colors
-    title: Folder colors
-    type: class-select
-    allowEmpty: false
-    default: sp-folder-colors-full
-    options:
-      -
-        label: Full rainbow
-        value: sp-folder-colors-full
-      -
-        label: Soft rainbow
-        value: sp-folder-colors-soft
-      -
-        label: Plain (no colors)
-        value: sp-folder-colors-none
-  -
-    id: sp-rex-calm-sidebar
-    title: Use calm sidebar
+    id: sp-compact-body
+    title: Make body text condensed
+    description: Tighter line spacing and paragraph gaps in the editor (keeps font size unchanged)
     type: class-toggle
     default: false
   -
-    id: sp-spacing-density
-    title: Spacing & Density
+    id: sp-compact-settings
+    title: Make settings popup condensed
+    description: Tighter spacing in the Settings modal sidebar and main content
+    type: class-toggle
+    default: false
+  -
+    id: sp-special-tweaks
+    title: Special Tweaks
     type: heading
     level: 2
     collapsed: true
   -
-    id: sp-density
-    title: Density
-    type: class-select
-    allowEmpty: false
-    default: sp-density-comfortable
-    options:
-      -
-        label: Comfortable
-        value: sp-density-comfortable
-      -
-        label: Compact
-        value: sp-density-compact
-      -
-        label: Dense
-        value: sp-density-dense
+    id: sp-hide-add-property
+    title: Hide "Add property" button
+    description: Remove the "Add property" button below properties
+    type: class-toggle
+    default: false
+  -
+    id: sp-hide-scrollbars
+    title: Hide scrollbars
+    type: class-toggle
+    default: true
+  -
+    id: sp-status-bar-blue
+    title: Make status bar blue
+    description: Toggle the lower-right file details bar between blue/accent and default
+    type: class-toggle
+    default: false
+  -
+    id: sp-settings-transparent-80
+    title: Make settings more see-through
+    description: Settings window at 80% opacity for even more visibility
+    type: class-toggle
+    default: false
+  -
+    id: sp-heading-font
+    title: Heading font
+    description: Font for headings and note titles (falls back to Iowan Old Style, Source Serif 4, and Georgia)
+    type: variable-text
+    default: '"New York", "Iowan Old Style", "Source Serif 4", Georgia, serif'
+  -
+    id: sp-no-folder-colors
+    title: Turn off folder colors
+    description: Plain file explorer with no colored folders (overrides rainbow). Useful if you color folders with a plugin
+    type: class-toggle
+    default: false
+  -
+    id: sp-rainbow-folders
+    title: Rainbow-Colored Folders
+    description: Switch from solid full-spectrum to soft translucent 11-color rainbow folders
+    type: class-toggle
+    default: false
 */
 
 /* Soft Paper Redux (GPL-3.0) — fork of Soft Paper by Nick Milo; palettes from Rex & AnuPpuccin. */
@@ -1589,14 +1612,14 @@ body:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.
   border-color: rgba(var(--rainbow-folder-color), 0.5);
 }
 
-.sp-folder-colors-soft.theme-light {
+.sp-rainbow-folders.theme-light {
   --sp-rf-red: var(--sp-folder-c2, var(--ctp-red)); --sp-rf-maroon: var(--sp-folder-c3, var(--ctp-maroon)); --sp-rf-peach: var(--sp-folder-c4, var(--ctp-peach));
   --sp-rf-yellow: var(--sp-folder-c5, var(--ctp-yellow)); --sp-rf-green: var(--sp-folder-c6, var(--ctp-green)); --sp-rf-teal: var(--sp-folder-c7, var(--ctp-teal));
   --sp-rf-sky: var(--sp-folder-c8, var(--ctp-sky)); --sp-rf-sapphire: var(--sp-folder-c9, var(--ctp-sapphire)); --sp-rf-blue: var(--sp-folder-c10, var(--ctp-blue));
   --sp-rf-lavender: var(--sp-folder-c11, var(--ctp-lavender)); --sp-rf-mauve: var(--sp-folder-c1, var(--ctp-mauve));
   --anp-rainbow-folder-bg-opacity: 0.16;
 }
-.sp-folder-colors-soft.theme-dark {
+.sp-rainbow-folders.theme-dark {
   --sp-rf-red: var(--sp-folder-c2, var(--ctp-red)); --sp-rf-maroon: var(--sp-folder-c3, var(--ctp-maroon)); --sp-rf-peach: var(--sp-folder-c4, var(--ctp-peach));
   --sp-rf-yellow: var(--sp-folder-c5, var(--ctp-yellow)); --sp-rf-green: var(--sp-folder-c6, var(--ctp-green)); --sp-rf-teal: var(--sp-folder-c7, var(--ctp-teal));
   --sp-rf-sky: var(--sp-folder-c8, var(--ctp-sky)); --sp-rf-sapphire: var(--sp-folder-c9, var(--ctp-sapphire)); --sp-rf-blue: var(--sp-folder-c10, var(--ctp-blue));
@@ -1604,149 +1627,149 @@ body:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.
   --anp-rainbow-folder-bg-opacity: 0.22;
 }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 2),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 2)  { --rainbow-folder-color: var(--sp-rf-red); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 2),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 2)  { --rainbow-folder-color: var(--sp-rf-red); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 3),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 3)  { --rainbow-folder-color: var(--sp-rf-maroon); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 3),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 3)  { --rainbow-folder-color: var(--sp-rf-maroon); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 4),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 4)  { --rainbow-folder-color: var(--sp-rf-peach); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 4),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 4)  { --rainbow-folder-color: var(--sp-rf-peach); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 5),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 5)  { --rainbow-folder-color: var(--sp-rf-yellow); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 5),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 5)  { --rainbow-folder-color: var(--sp-rf-yellow); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 6),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 6)  { --rainbow-folder-color: var(--sp-rf-green); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 6),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 6)  { --rainbow-folder-color: var(--sp-rf-green); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 7),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 7)  { --rainbow-folder-color: var(--sp-rf-teal); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 7),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 7)  { --rainbow-folder-color: var(--sp-rf-teal); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 8),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 8)  { --rainbow-folder-color: var(--sp-rf-sky); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 8),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 8)  { --rainbow-folder-color: var(--sp-rf-sky); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 9),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 9)  { --rainbow-folder-color: var(--sp-rf-sapphire); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 9),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 9)  { --rainbow-folder-color: var(--sp-rf-sapphire); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 10),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 10) { --rainbow-folder-color: var(--sp-rf-blue); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 10),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 10) { --rainbow-folder-color: var(--sp-rf-blue); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 11),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 11) { --rainbow-folder-color: var(--sp-rf-lavender); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 11),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 11) { --rainbow-folder-color: var(--sp-rf-lavender); }
 
-.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 1),
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 1) { --rainbow-folder-color: var(--sp-rf-mauve); }
+.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 1),
+.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 1) { --rainbow-folder-color: var(--sp-rf-mauve); }
 
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder > .nav-folder-title {
+.sp-rainbow-folders .nav-files-container > div > .nav-folder > .nav-folder-title {
   background-color: rgba(var(--rainbow-folder-color), calc(var(--anp-rainbow-folder-bg-opacity) + 0.25));
   border-radius: 6px;
 }
 
-.sp-folder-colors-soft .nav-files-container > div > .nav-folder > .nav-folder-children {
+.sp-rainbow-folders .nav-files-container > div > .nav-folder > .nav-folder-children {
   border-left: 2px solid rgba(var(--rainbow-folder-color), 0.55);
   margin-left: 6px;
   padding-left: 4px;
 }
 
-.sp-folder-colors-soft [data-type="bookmarks"] .tree-item > .tree-item-self {
+.sp-rainbow-folders [data-type="bookmarks"] .tree-item > .tree-item-self {
   background-color: rgba(var(--rainbow-folder-color), calc(var(--anp-rainbow-folder-bg-opacity) + 0.15));
   border-radius: 6px;
 }
 
-body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-folder-title,
-body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-file-title,
-body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-file-title-content,
-body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.sp-folder-colors-soft.theme-light [data-type="bookmarks"] .tree-item-inner {
+body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-folder-title,
+body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-file-title,
+body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-file-title-content,
+body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.sp-rainbow-folders.theme-light [data-type="bookmarks"] .tree-item-inner {
   color: var(--sp-rainbow-text-light);
 }
 
-body.sp-folder-colors-soft.theme-light .nav-files-container .collapse-icon svg.svg-icon,
-body.sp-folder-colors-soft.theme-light .nav-files-container .nav-folder .nav-file-title {
+body.sp-rainbow-folders.theme-light .nav-files-container .collapse-icon svg.svg-icon,
+body.sp-rainbow-folders.theme-light .nav-files-container .nav-folder .nav-file-title {
   color: var(--sp-rainbow-text-light);
   --icon-color: var(--sp-rainbow-text-light);
 }
 
-body.sp-folder-colors-soft.theme-light .nav-files-container .nav-file-title.is-active,
-body.sp-folder-colors-soft.theme-light .nav-files-container .nav-file-title.is-active .nav-file-title-content {
+body.sp-rainbow-folders.theme-light .nav-files-container .nav-file-title.is-active,
+body.sp-rainbow-folders.theme-light .nav-files-container .nav-file-title.is-active .nav-file-title-content {
   color: var(--sp-rainbow-text-light);
   font-weight: 600;
 }
 
-body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title,
-body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-file-title,
-body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-file-title-content,
-body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.sp-folder-colors-soft.theme-dark [data-type="bookmarks"] .tree-item-inner {
+body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title,
+body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-file-title,
+body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-file-title-content,
+body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.sp-rainbow-folders.theme-dark [data-type="bookmarks"] .tree-item-inner {
   color: var(--sp-rainbow-text-dark);
 }
 
-body.sp-folder-colors-soft.theme-dark .nav-files-container .collapse-icon svg.svg-icon,
-body.sp-folder-colors-soft.theme-dark .nav-files-container .nav-folder .nav-file-title {
+body.sp-rainbow-folders.theme-dark .nav-files-container .collapse-icon svg.svg-icon,
+body.sp-rainbow-folders.theme-dark .nav-files-container .nav-folder .nav-file-title {
   color: var(--sp-rainbow-text-dark);
   --icon-color: var(--sp-rainbow-text-dark);
 }
 
-body.sp-folder-colors-soft.theme-dark .nav-files-container .nav-file-title.is-active,
-body.sp-folder-colors-soft.theme-dark .nav-files-container .nav-file-title.is-active .nav-file-title-content {
+body.sp-rainbow-folders.theme-dark .nav-files-container .nav-file-title.is-active,
+body.sp-rainbow-folders.theme-dark .nav-files-container .nav-file-title.is-active .nav-file-title-content {
   color: var(--sp-rainbow-text-dark);
   font-weight: 600;
 }
 
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder > .nav-folder-title,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-file > .nav-file-title,
-body.sp-folder-colors-none.sp-folder-colors-none [data-type="bookmarks"] .tree-item,
-body.sp-folder-colors-none.sp-folder-colors-none [data-type="bookmarks"] .tree-item > .tree-item-self {
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder > .nav-folder-title,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-file > .nav-file-title,
+body.sp-no-folder-colors.sp-no-folder-colors [data-type="bookmarks"] .tree-item,
+body.sp-no-folder-colors.sp-no-folder-colors [data-type="bookmarks"] .tree-item > .tree-item-self {
   background-color: transparent;
 }
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-folder-title,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-folder-title-content,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title-content,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-folder-title,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-file-title,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-file-title-content,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.sp-folder-colors-none.sp-folder-colors-none [data-type="bookmarks"] .tree-item-inner {
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-folder-title,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-folder-title-content,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title-content,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-folder-title,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-file-title,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-file-title-content,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.sp-no-folder-colors.sp-no-folder-colors [data-type="bookmarks"] .tree-item-inner {
   color: var(--nav-item-color);
   --icon-color: var(--text-muted);
 }
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .collapse-icon svg.svg-icon,
-body.sp-folder-colors-none.sp-folder-colors-none .tree-item-self .tree-item-icon {
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .collapse-icon svg.svg-icon,
+body.sp-no-folder-colors.sp-no-folder-colors .tree-item-self .tree-item-icon {
   color: var(--text-faint);
   --icon-color: var(--text-faint);
 }
-body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container .nav-folder-title:hover,
-body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container .nav-file-title:hover,
-body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
+body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container .nav-folder-title:hover,
+body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container .nav-file-title:hover,
+body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
   color: var(--nav-item-color-hover);
   background-color: var(--nav-item-background-hover);
 }
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title.is-active,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title.is-active .nav-file-title-content,
-body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title.is-active,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title.is-active .nav-file-title-content,
+body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
   color: var(--nav-item-color-active);
   background-color: var(--nav-item-background-active);
   border-color: transparent;
 }
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-folder > .nav-folder-children,
-body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder > .nav-folder-children {
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-folder > .nav-folder-children,
+body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder > .nav-folder-children {
   border-color: var(--background-modifier-border);
 }
 
@@ -2263,7 +2286,7 @@ body.is-translucent {
   background-color: transparent;
 }
 
-:is(.sp-density-compact, .sp-density-dense) .nav-files-container .tree-item-self {
+:is(.sp-compact-explorer, .sp-compact-all) .nav-files-container .tree-item-self {
   min-height: 22px;
   line-height: 22px;
   padding-top: 0;
@@ -2272,14 +2295,14 @@ body.is-translucent {
   align-items: center;
 }
 
-:is(.sp-density-compact, .sp-density-dense) .nav-folder-children {
+:is(.sp-compact-explorer, .sp-compact-all) .nav-folder-children {
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
 
-.sp-density-dense .nav-files-container .tree-item-self {
+:is(.sp-compact-explorer-extra, .sp-compact-all) .nav-files-container .tree-item-self {
   min-height: 18px;
   line-height: 18px;
   padding-top: 0;
@@ -2289,68 +2312,68 @@ body.is-translucent {
   font-size: 13px;
 }
 
-.sp-density-dense .nav-folder-children {
+:is(.sp-compact-explorer-extra, .sp-compact-all) .nav-folder-children {
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
 
-.sp-density-dense .nav-files-container .tree-item-icon {
+:is(.sp-compact-explorer-extra, .sp-compact-all) .nav-files-container .tree-item-icon {
   min-height: 18px;
   line-height: 18px;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .bases-view { --bases-table-row-height: 20px; --bases-table-font-size: 13px; }
-body:is(.sp-density-compact, .sp-density-dense) .bases-table-row, body:is(.sp-density-compact, .sp-density-dense) .bases-table-header-row { min-height: 20px; height: 20px; max-height: 20px; }
-body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell, body:is(.sp-density-compact, .sp-density-dense) .bases-table-header-cell { padding: 0px 6px; line-height: 1.2; }
-body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell-content { padding: 0; margin: 0; line-height: 1.2; min-height: unset; height: auto; }
-body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell-content * { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
-body:is(.sp-density-compact, .sp-density-dense) .bases-table-row td, body:is(.sp-density-compact, .sp-density-dense) .bases-table-row th { padding-top: 0; padding-bottom: 0; }
-body:is(.sp-density-compact, .sp-density-dense) .bases-table-row[style], body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell[style] { height: 20px; min-height: 20px; }
+body:is(.sp-compact-bases, .sp-compact-all) .bases-view { --bases-table-row-height: 20px; --bases-table-font-size: 13px; }
+body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row, body:is(.sp-compact-bases, .sp-compact-all) .bases-table-header-row { min-height: 20px; height: 20px; max-height: 20px; }
+body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell, body:is(.sp-compact-bases, .sp-compact-all) .bases-table-header-cell { padding: 0px 6px; line-height: 1.2; }
+body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell-content { padding: 0; margin: 0; line-height: 1.2; min-height: unset; height: auto; }
+body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell-content * { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row td, body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row th { padding-top: 0; padding-bottom: 0; }
+body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row[style], body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell[style] { height: 20px; min-height: 20px; }
 
-body:is(.sp-density-compact, .sp-density-dense) [data-type="tag"] .tree-item-self,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="all-properties"] .tree-item-self,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .tree-item-self,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .tree-item-self,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="outline"] .tree-item-self,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="bookmarks"] .tree-item-self,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .tree-item-self {
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="tag"] .tree-item-self,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="all-properties"] .tree-item-self,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .tree-item-self,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .tree-item-self,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="outline"] .tree-item-self,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="bookmarks"] .tree-item-self,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .tree-item-self {
   min-height: 18px;
   line-height: 18px;
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) [data-type="tag"] .tree-item-children,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="all-properties"] .tree-item-children,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .tree-item-children,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .tree-item-children,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="outline"] .tree-item-children,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="bookmarks"] .tree-item-children,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .tree-item-children {
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="tag"] .tree-item-children,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="all-properties"] .tree-item-children,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .tree-item-children,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .tree-item-children,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="outline"] .tree-item-children,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="bookmarks"] .tree-item-children,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .tree-item-children {
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .search-result-file-matches,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .search-result-file-matches,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .search-result-file-matches {
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .search-result-file-matches,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .search-result-file-matches,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .search-result-file-matches {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .search-result-file-match,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .search-result-file-match,
-body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .search-result-file-match {
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .search-result-file-match,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .search-result-file-match,
+body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .search-result-file-match {
   min-height: 18px;
   padding-top: 1px;
   padding-bottom: 1px;
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container {
   --sp-prop-value-size: var(--sp-prop-size, 14px);
   --sp-prop-key-size: var(--sp-prop-value-size);
   --sp-prop-row: calc(var(--sp-prop-value-size) * 1.364);
@@ -2371,7 +2394,7 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container {
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading {
   position: absolute;
   top: var(--sp-prop-pad);
   left: 0;
@@ -2391,17 +2414,17 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   opacity: 0.7;
   cursor: pointer;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading:hover {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading:hover {
   opacity: 1;
   color: var(--text-normal);
   border-color: var(--background-modifier-border-hover);
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-title,
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading .collapse-indicator {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-title,
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading .collapse-indicator {
   display: none;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading::before {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -2412,26 +2435,26 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   border-top: 1.25px solid currentColor;
   transform: translate(-50%, -25%) rotate(45deg);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container.is-collapsed {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container.is-collapsed {
   min-height: calc(var(--sp-prop-row) + 2 * var(--sp-prop-pad) + 2px);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container.is-collapsed .metadata-properties-heading::before {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container.is-collapsed .metadata-properties-heading::before {
   transform: translate(-50%, -75%) rotate(225deg);
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-content,
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-content,
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties {
   padding: 0;
   gap: 0;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties {
   gap: var(--sp-prop-gap, 6px);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties {
   padding-left: calc(var(--sp-prop-button) + 8px);
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property {
   padding: 0;
   min-height: var(--sp-prop-row);
   border: none;
@@ -2439,12 +2462,12 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   background: transparent;
   align-items: flex-start;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property:hover .metadata-property-key-input,
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property:focus-within .metadata-property-key-input {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property:hover .metadata-property-key-input,
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property:focus-within .metadata-property-key-input {
   color: var(--text-normal);
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-key {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-key {
   flex: none;
   width: auto;
   min-width: 0;
@@ -2454,10 +2477,10 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   justify-content: flex-start;
   margin-right: 12px;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-key {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-key {
   gap: 0;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-icon {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-icon {
   flex: none;
   display: flex;
   align-items: center;
@@ -2468,11 +2491,11 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   padding: 0;
   --icon-size: calc(var(--sp-prop-key-size) * 1.05);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-icon:hover {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-icon:hover {
   color: var(--pill-color-remove);
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-key-input {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-key-input {
   font-size: var(--sp-prop-key-size);
   line-height: var(--sp-prop-row);
   color: var(--text-muted);
@@ -2487,14 +2510,14 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   text-overflow: ellipsis;
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value {
   min-height: var(--sp-prop-row);
   padding: 0;
   border: none;
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value :is(input:not([type="checkbox"]), .metadata-input-longtext, .metadata-input-number, .multi-select-input) {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value :is(input:not([type="checkbox"]), .metadata-input-longtext, .metadata-input-number, .multi-select-input) {
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
   min-height: var(--sp-prop-row);
@@ -2503,18 +2526,18 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   border: none;
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value .metadata-input-longtext {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value .metadata-input-longtext {
   padding: 0;
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-container {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-container {
   padding: 0;
   gap: 0 var(--sp-pill-gap, 8px);
   min-height: var(--sp-prop-row);
   border: none;
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill {
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
   height: auto;
@@ -2528,31 +2551,31 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-se
   background: transparent;
   box-shadow: none;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-content {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-content {
   padding: 0;
   line-height: var(--sp-prop-row);
   height: auto;
   min-width: 0;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-container {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-container {
   --sp-pill-gap: 8px;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value .multi-select-pill ~ .multi-select-input {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value .multi-select-pill ~ .multi-select-input {
   flex: 1 1 0;
   min-width: 0;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property {
   overflow: visible;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value {
   margin: -4px 0 -4px -5px;
   padding: 4px 0 4px 5px;
   border-radius: 5px;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill ~ .multi-select-input:focus {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill ~ .multi-select-input:focus {
   min-width: 6ch;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-remove-button {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-remove-button {
   display: flex;
   align-items: center;
   height: var(--sp-prop-row);
@@ -2564,38 +2587,38 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-se
   --icon-stroke: 2px;
   color: var(--pill-color-remove);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-remove-button:hover {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-remove-button:hover {
   color: var(--pill-color-remove-hover);
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container [placeholder]:empty::before,
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container input::placeholder {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container [placeholder]:empty::before,
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container input::placeholder {
   color: var(--text-muted);
   opacity: 0.45;
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value > :first-child,
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link,
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link-inner {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value > :first-child,
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link,
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link-inner {
   margin: 0;
   padding: 0;
   min-height: var(--sp-prop-row);
   line-height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link-inner {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link-inner {
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container input[type="date"].metadata-input-text.mod-date {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container input[type="date"].metadata-input-text.mod-date {
   height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value input:is([type="date"], [type="datetime-local"]).metadata-input-text {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value input:is([type="date"], [type="datetime-local"]).metadata-input-text {
   padding-inline-start: calc(var(--icon-size) + 6px);
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-content {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-content {
   margin: 0;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value input[type="checkbox"] {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value input[type="checkbox"] {
   --checkbox-size: calc(var(--sp-prop-row) * 0.72);
   width: var(--checkbox-size);
   height: var(--checkbox-size);
@@ -2605,8 +2628,8 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   margin: calc(var(--sp-prop-row) * 0.14) 0 0;
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link-flair,
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value .clickable-icon {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link-flair,
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value .clickable-icon {
   height: var(--sp-prop-row);
   padding: 0 2px;
   margin: 0 0 0 4px;
@@ -2636,11 +2659,11 @@ body .metadata-container .metadata-property-value:is([data-property-type="date"]
   color: var(--icon-color-hover);
   opacity: 1;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value {
   --icon-size: calc(var(--sp-prop-value-size) * 1.1);
 }
 
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button {
   position: absolute;
   left: 0;
   bottom: var(--sp-prop-pad);
@@ -2660,116 +2683,116 @@ body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata
   --icon-size: calc(var(--sp-prop-button) * 0.67);
   --icon-stroke: 1.75px;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container[data-property-count="1"]:not(.is-collapsed) {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container[data-property-count="1"]:not(.is-collapsed) {
   padding-bottom: calc(var(--sp-prop-row) + 2px + var(--sp-prop-pad));
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button:hover {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button:hover {
   opacity: 1;
   color: var(--text-normal);
   border-color: var(--background-modifier-border-hover);
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button .text-button-label {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button .text-button-label {
   display: none;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button .text-button-icon {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button .text-button-icon {
   display: flex;
   margin: 0;
   padding: 0;
 }
-body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button .text-button-icon svg {
+body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button .text-button-icon svg {
   color: currentColor;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) {
+body:is(.sp-compact-body, .sp-compact-all) {
   --line-height-normal: 1.25;
   --p-spacing: 0.15em;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .cm-content {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .cm-content {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .cm-line {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .cm-line {
   line-height: 1.25;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .HyperMD-list-line {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .HyperMD-list-line {
   line-height: 1.25;
   min-height: unset;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view {
   line-height: 1.25;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view p {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view p {
   margin-block-start: 0.15em;
   margin-block-end: 0.15em;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view ul,
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view ol {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view ul,
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view ol {
   margin-block-start: 0.1em;
   margin-block-end: 0.1em;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view li {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view li {
   line-height: 1.25;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view blockquote {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view blockquote {
   margin-block-start: 0.2em;
   margin-block-end: 0.2em;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view hr {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view hr {
   margin-top: 0.3em;
   margin-bottom: 0.3em;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view :is(h1,h2,h3,h4,h5,h6) {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view :is(h1,h2,h3,h4,h5,h6) {
   margin-top: 0.8em;
   margin-bottom: 0.3em;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .HyperMD-header {
+body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .HyperMD-header {
   margin-top: 0.8em;
   margin-bottom: 0.3em;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .vertical-tab-nav-item {
+body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .vertical-tab-nav-item {
   padding-top: 2px;
   padding-bottom: 2px;
   min-height: 20px;
   line-height: 1.3;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .vertical-tab-header-group-title {
+body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .vertical-tab-header-group-title {
   padding-top: 4px;
   padding-bottom: 2px;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .vertical-tab-nav-item-chevron {
+body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .vertical-tab-nav-item-chevron {
   padding: 0;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item {
+body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item {
   padding-top: 6px;
   padding-bottom: 6px;
   min-height: unset;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item-info {
+body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item-info {
   padding-right: 8px;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item-name {
+body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item-name {
   line-height: 1.3;
 }
 
-body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item-description {
+body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item-description {
   line-height: 1.3;
   margin-top: 1px;
 }
@@ -5086,154 +5109,154 @@ body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vau
   --icon-color: rgb(var(--ctp-text));
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 2),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 2),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 2),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 2) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2) {
   --rainbow-folder-color: var(--sp-folder-c2);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 3),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 3),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 3),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 3) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3) {
   --rainbow-folder-color: var(--sp-folder-c3);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 4),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 4),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 4),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 4) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4) {
   --rainbow-folder-color: var(--sp-folder-c4);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 5),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 5),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 5),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 5) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5) {
   --rainbow-folder-color: var(--sp-folder-c5);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 6),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 6),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 6),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 6) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6) {
   --rainbow-folder-color: var(--sp-folder-c6);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 7),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 7),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 7),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 7) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7) {
   --rainbow-folder-color: var(--sp-folder-c7);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 8),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 8),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 8),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 8) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8) {
   --rainbow-folder-color: var(--sp-folder-c8);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 9),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 9),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 9),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 9) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9) {
   --rainbow-folder-color: var(--sp-folder-c9);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 10),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 10),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 10),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 10) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10) {
   --rainbow-folder-color: var(--sp-folder-c10);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 11),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 11),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 11),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 11) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11) {
   --rainbow-folder-color: var(--sp-folder-c11);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 1),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 1),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 1),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 1) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1) {
   --rainbow-folder-color: var(--sp-folder-c1);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
   --anp-rainbow-folder-bg-opacity: 0.9;
   background-color: oklch(from rgba(var(--rainbow-folder-color), var(--anp-rainbow-folder-bg-opacity)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h / alpha);
   border-radius: 5px;
   margin-bottom: 2px;
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder > .nav-folder-children,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder > .nav-folder-children {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children {
   padding: 0 5px 0 5px;
   border-color: rgba(var(--ctp-crust), 0.4);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder.nav-folder .nav-folder,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item .tree-item,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder.nav-folder .nav-folder,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item .tree-item {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item {
   --rainbow-folder-color: inherit;
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-file-title,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self .tree-item-inner,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-file-title,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self .tree-item-inner {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner {
   color: var(--sp-sb-folder-ink);
   --icon-color: var(--sp-sb-folder-ink);
   --nav-collapse-icon-color: var(--sp-sb-folder-ink);
   --nav-collapse-icon-color-collapsed: var(--sp-sb-folder-ink);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
   background-color: rgba(var(--ctp-base), 0.1);
   color: var(--sp-sb-folder-ink);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active,
-body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
   border-color: rgba(var(--ctp-base), 0.2);
   background-color: rgba(var(--ctp-base), 0.2);
   color: var(--sp-sb-folder-ink);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-file.has-focus > .nav-file-title {
+body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-file.has-focus > .nav-file-title {
   background-color: rgba(var(--ctp-text), 0.9);
   color: rgb(var(--ctp-base));
   --icon-color: rgb(var(--ctp-base));
@@ -5322,7 +5345,7 @@ body.theme-dark:not(.sp-status-bar-blue) .status-bar {
   color: var(--text-normal);
 }
 
-body.theme-dark:not(.sp-folder-colors-none) .nav-files-container > div > .nav-file > .nav-file-title {
+body.theme-dark:not(.sp-no-folder-colors) .nav-files-container > div > .nav-file > .nav-file-title {
   background-color: oklch(from rgb(var(--ctp-surface2)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   color: oklch(from rgb(var(--ctp-text)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
@@ -5409,7 +5432,7 @@ body.theme-light:not(.sp-status-bar-blue) .status-bar {
   color: var(--text-normal);
 }
 
-body.theme-light:not(.sp-folder-colors-none) .nav-files-container > div > .nav-file > .nav-file-title {
+body.theme-light:not(.sp-no-folder-colors) .nav-files-container > div > .nav-file > .nav-file-title {
   background-color: oklch(from var(--sp-root-file-bg-light) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   color: oklch(from rgb(var(--ctp-text)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
