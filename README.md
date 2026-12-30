@@ -38,4 +38,9 @@ Everything added in Redux lives in one **Redux** section at the top of Style Set
 
 ## Credits
 
-Licensed under [GPL-3.0](LICENSE). Forked from [Soft Paper](https://github.com/nickmilo/soft-paper) by Nick Milo (based on [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin)). Extra color palettes come from [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin) (GPL-3.0), [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (MIT), [rex-themes](https://github.com/AlbertoBarrago/rex-themes) (MIT), and [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) (MIT), found via [awesome-rex](https://github.com/beejmaxx/awesome-rex) (CC0-1.0).
+- **License:** [GPL-3.0](LICENSE).
+- **[Soft Paper](https://github.com/nickmilo/soft-paper)** by Nick Milo — the original theme this fork builds on, including **The "See More" Settings** and **Special Tweaks**.
+- **[AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin)** (GPL-3.0) — the base behind Soft Paper, the starting colors for both default themes, and 8 extra palettes (4 dark, 4 light).
+- **[rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim)** (MIT) — 8 light palettes.
+- **[rex-themes](https://github.com/AlbertoBarrago/rex-themes)** (MIT) — 4 palettes (2 dark, 2 light), with upstream colors from **[iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes)** (MIT).
+- **[awesome-rex](https://github.com/beejmaxx/awesome-rex)** (CC0-1.0) — directory where the Rex theme repositories were found.
