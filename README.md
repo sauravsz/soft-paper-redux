@@ -24,9 +24,9 @@ A calm, colorful theme for Obsidian with 7 dark and 15 light color styles, easy 
 
 - **Colors**: Pick from 7 dark and 15 light themes in one dropdown each.
 - **Brightness & color sliders**: Open **Appearance > Tone & Color** to soften or sharpen colors for the note and sidebar separately.
-- **Sidebar & folders**: Switch between a bright accent frame or a calm sidebar, or turn folder colors softer or off.
+- **Sidebar & folders**: Switch between a bright accent frame or a calm sidebar, and pick Full rainbow, Soft rainbow, or Plain folders in one dropdown.
 - **Top bar**: Show, auto-hide, or hide the bar at the top of each note.
-- **Spacing & properties**: Make sidebars, text, and note properties more compact if you want more room.
+- **Spacing & density**: Pick Comfortable, Compact, or Dense in one dropdown, plus separate controls for note properties.
 
 ## Credits
 

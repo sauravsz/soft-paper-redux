@@ -97,7 +97,7 @@ settings:
     id: sp-heading-font
     title: Heading font
     type: variable-text
-    default: '"New York", Georgia, serif'
+    default: '"New York", "Iowan Old Style", "Source Serif 4", Georgia, serif'
   -
     id: sp-hide-scrollbars
     title: Hide scrollbars
@@ -227,15 +227,21 @@ settings:
     level: 2
     collapsed: true
   -
-    id: sp-no-folder-colors
-    title: Plain folders (no colors)
-    type: class-toggle
-    default: false
-  -
-    id: sp-rainbow-folders
-    title: Soft rainbow folders
-    type: class-toggle
-    default: false
+    id: sp-folder-colors
+    title: Folder colors
+    type: class-select
+    allowEmpty: false
+    default: sp-folder-colors-full
+    options:
+      -
+        label: Full rainbow
+        value: sp-folder-colors-full
+      -
+        label: Soft rainbow
+        value: sp-folder-colors-soft
+      -
+        label: Plain (no colors)
+        value: sp-folder-colors-none
   -
     id: sp-rex-calm-sidebar
     title: Use calm sidebar
@@ -248,40 +254,21 @@ settings:
     level: 2
     collapsed: true
   -
-    id: sp-compact-bases
-    title: Condense Bases tables
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-body
-    title: Condense body text
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-all
-    title: Condense everything
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-explorer
-    title: Condense file explorer
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-settings
-    title: Condense Settings window
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-panes
-    title: Condense sidebar panes
-    type: class-toggle
-    default: false
-  -
-    id: sp-compact-explorer-extra
-    title: Extra compact file explorer
-    type: class-toggle
-    default: false
+    id: sp-density
+    title: Density
+    type: class-select
+    allowEmpty: false
+    default: sp-density-comfortable
+    options:
+      -
+        label: Comfortable
+        value: sp-density-comfortable
+      -
+        label: Compact
+        value: sp-density-compact
+      -
+        label: Dense
+        value: sp-density-dense
 */
 
 /* Soft Paper Redux (GPL-3.0) — fork of Soft Paper by Nick Milo; palettes from Rex & AnuPpuccin. */
@@ -601,7 +588,7 @@ settings:
   --h3-color: var(--sp-teal-link);
   --h4-color: #67C48F;
   --h5-color: #BB93D6;
-  --h6-color: #8D8D8D;
+  --h6-color: #6E6E6E;
   
   color-scheme: dark;
   --highlight-mix-blend-mode: none;
@@ -682,7 +669,7 @@ settings:
 
 .theme-dark:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
 .theme-dark:not(.is-grabbing) .nav-files-container > div .nav-file .nav-file-title:hover {
-  filter: brightness(0.85);
+  background-color: rgba(0, 0, 0, 0.16);
 }
 
 .theme-dark .tree-item-inner-text {
@@ -728,9 +715,10 @@ body {
 }
 
 body {
-  --font-text-theme: "New York", Georgia, serif;
-  --font-interface-theme: "Fraunces", "New York", system-ui, sans-serif;
-  --sp-heading-font: "New York", Georgia, serif;
+  --font-text-theme: "New York", "Iowan Old Style", "Source Serif 4", Georgia, serif;
+  --font-interface-theme: "Fraunces", "New York", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-monospace-theme: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --sp-heading-font: "New York", "Iowan Old Style", "Source Serif 4", Georgia, serif;
   --h1-font: var(--sp-heading-font);
   --h2-font: var(--sp-heading-font);
   --h3-font: var(--sp-heading-font);
@@ -756,17 +744,9 @@ body {
   --h6-size: 1.1em;
   --h6-weight: var(--font-semibold);
   --h6-color: #8D8D8D;
-  --bold-weight: var(--font-bold);
   --code-comment: var(--color-orange-text);
-  --anp-header-font: var(--sp-heading-font);
   --anp-rainbow-folder-bg-opacity: 0.9;
-  --anp-rainbow-folder-border-opacity: 1;
-  --anp-rainbow-folder-collapse-border-custom: #00000044;
-  --anp-preview-width-pct: 95%;
-  --anp-preview-width-max: 800px;
-  --anp-header-margin-value: 15px;
   --tab-stacked-pane-width: var(--file-line-width);
-  --anp-table-width-pct: 100%;
   --code-background: var(--background-secondary-alt);
   --card-background-color: rgba(var(--ctp-accent), 1);
   --tab-inactive-color: rgb(var(--ctp-mantle));
@@ -807,8 +787,6 @@ body {
   --anp-card-header-left-padding: 10px;
   --header-height: 40px;
   --tab-stacked-header-width: 40px;
-  --anp-border-radius: 16px;
-  --anp-border-padding: 20px;
 }
 
 .sidebar-toggle-button,
@@ -1148,7 +1126,6 @@ body {
   --titlebar-text-color: var(--background-primary);
   --titlebar-text-color-focused: var(--background-secondary-alt);
   --colorful-frame-color: rgb(var(--ctp-accent));
-  --anp-colorful-frame-opacity: 1;
   background-color: rgba(var(--ctp-accent), 1);
 }
 
@@ -1492,47 +1469,37 @@ body.theme-dark:not(.is-mobile) .workspace-split.mod-left-split .workspace-sided
 
 .nav-folder-children > .nav-folder:nth-child(11n + 2),
 .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 2) { --rainbow-folder-color: var(--ctp-red); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 2) { --rainbow-folder-color: var(--sp-folder-c2, var(--ctp-red)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 3),
 .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 3) { --rainbow-folder-color: var(--ctp-lavender); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 3) { --rainbow-folder-color: var(--sp-folder-c3, var(--ctp-maroon)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 4),
 .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 4) { --rainbow-folder-color: var(--ctp-yellow); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 4) { --rainbow-folder-color: var(--sp-folder-c4, var(--ctp-peach)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 5),
 .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 5) { --rainbow-folder-color: var(--ctp-teal); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 5) { --rainbow-folder-color: var(--sp-folder-c5, var(--ctp-yellow)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 6),
 .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 6) { --rainbow-folder-color: var(--ctp-mauve); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 6) { --rainbow-folder-color: var(--sp-folder-c6, var(--ctp-green)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 7),
 .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 7) { --rainbow-folder-color: var(--ctp-mauve); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 7) { --rainbow-folder-color: var(--sp-folder-c7, var(--ctp-teal)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 8),
 .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 8) { --rainbow-folder-color: var(--ctp-mauve); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 8) { --rainbow-folder-color: var(--sp-folder-c8, var(--ctp-sky)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 9),
 .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 9) { --rainbow-folder-color: var(--ctp-mauve); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 9) { --rainbow-folder-color: var(--sp-folder-c9, var(--ctp-sapphire)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 10),
 .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 10) { --rainbow-folder-color: var(--ctp-mauve); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 10) { --rainbow-folder-color: var(--sp-folder-c10, var(--ctp-blue)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 11),
 .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 11) { --rainbow-folder-color: var(--ctp-mauve); }
-
+[data-type="bookmarks"] .tree-item:nth-child(11n + 11) { --rainbow-folder-color: var(--sp-folder-c11, var(--ctp-lavender)); }
 .nav-folder-children > .nav-folder:nth-child(11n + 1),
 .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-[data-type="bookmarks"] .tree-item:nth-child(11n + 1) { --rainbow-folder-color: var(--ctp-mauve); }
+[data-type="bookmarks"] .tree-item:nth-child(11n + 1) { --rainbow-folder-color: var(--sp-folder-c1, var(--ctp-mauve)); }
 
 .nav-files-container .nav-folder.nav-folder .nav-folder,
 [data-type=bookmarks] .tree-item .tree-item {
@@ -1601,7 +1568,7 @@ body.theme-light:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav
 }
 
 body.theme-light:not(.is-grabbing) .nav-files-container > div > .nav-file .nav-file-title:hover {
-  filter: brightness(0.9);
+  background-color: rgba(0, 0, 0, 0.08);
 }
 
 body:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
@@ -1622,164 +1589,164 @@ body:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.
   border-color: rgba(var(--rainbow-folder-color), 0.5);
 }
 
-.sp-rainbow-folders.theme-light {
-  --sp-rf-red: 210,15,57; --sp-rf-maroon: 230,69,83; --sp-rf-peach: 254,100,11;
-  --sp-rf-yellow: 228,147,32; --sp-rf-green: 64,160,43; --sp-rf-teal: 23,146,153;
-  --sp-rf-sky: 4,165,229; --sp-rf-sapphire: 32,159,181; --sp-rf-blue: 42,110,245;
-  --sp-rf-lavender: 114,135,253; --sp-rf-mauve: 136,57,239;
-  --anp-rainbow-folder-bg-opacity: 0.18;
+.sp-folder-colors-soft.theme-light {
+  --sp-rf-red: var(--sp-folder-c2, var(--ctp-red)); --sp-rf-maroon: var(--sp-folder-c3, var(--ctp-maroon)); --sp-rf-peach: var(--sp-folder-c4, var(--ctp-peach));
+  --sp-rf-yellow: var(--sp-folder-c5, var(--ctp-yellow)); --sp-rf-green: var(--sp-folder-c6, var(--ctp-green)); --sp-rf-teal: var(--sp-folder-c7, var(--ctp-teal));
+  --sp-rf-sky: var(--sp-folder-c8, var(--ctp-sky)); --sp-rf-sapphire: var(--sp-folder-c9, var(--ctp-sapphire)); --sp-rf-blue: var(--sp-folder-c10, var(--ctp-blue));
+  --sp-rf-lavender: var(--sp-folder-c11, var(--ctp-lavender)); --sp-rf-mauve: var(--sp-folder-c1, var(--ctp-mauve));
+  --anp-rainbow-folder-bg-opacity: 0.16;
 }
-.sp-rainbow-folders.theme-dark {
-  --sp-rf-red: 243,139,168; --sp-rf-maroon: 235,160,172; --sp-rf-peach: 250,179,135;
-  --sp-rf-yellow: 249,226,175; --sp-rf-green: 166,227,161; --sp-rf-teal: 148,226,213;
-  --sp-rf-sky: 137,220,235; --sp-rf-sapphire: 116,199,236; --sp-rf-blue: 135,176,249;
-  --sp-rf-lavender: 180,190,254; --sp-rf-mauve: 203,166,247;
+.sp-folder-colors-soft.theme-dark {
+  --sp-rf-red: var(--sp-folder-c2, var(--ctp-red)); --sp-rf-maroon: var(--sp-folder-c3, var(--ctp-maroon)); --sp-rf-peach: var(--sp-folder-c4, var(--ctp-peach));
+  --sp-rf-yellow: var(--sp-folder-c5, var(--ctp-yellow)); --sp-rf-green: var(--sp-folder-c6, var(--ctp-green)); --sp-rf-teal: var(--sp-folder-c7, var(--ctp-teal));
+  --sp-rf-sky: var(--sp-folder-c8, var(--ctp-sky)); --sp-rf-sapphire: var(--sp-folder-c9, var(--ctp-sapphire)); --sp-rf-blue: var(--sp-folder-c10, var(--ctp-blue));
+  --sp-rf-lavender: var(--sp-folder-c11, var(--ctp-lavender)); --sp-rf-mauve: var(--sp-folder-c1, var(--ctp-mauve));
   --anp-rainbow-folder-bg-opacity: 0.22;
 }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 2),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 2)  { --rainbow-folder-color: var(--sp-rf-red); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 2),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 2)  { --rainbow-folder-color: var(--sp-rf-red); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 3),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 3)  { --rainbow-folder-color: var(--sp-rf-maroon); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 3),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 3)  { --rainbow-folder-color: var(--sp-rf-maroon); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 4),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 4)  { --rainbow-folder-color: var(--sp-rf-peach); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 4),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 4)  { --rainbow-folder-color: var(--sp-rf-peach); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 5),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 5)  { --rainbow-folder-color: var(--sp-rf-yellow); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 5),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 5)  { --rainbow-folder-color: var(--sp-rf-yellow); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 6),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 6)  { --rainbow-folder-color: var(--sp-rf-green); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 6),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 6)  { --rainbow-folder-color: var(--sp-rf-green); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 7),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 7)  { --rainbow-folder-color: var(--sp-rf-teal); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 7),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 7)  { --rainbow-folder-color: var(--sp-rf-teal); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 8),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 8)  { --rainbow-folder-color: var(--sp-rf-sky); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 8),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 8)  { --rainbow-folder-color: var(--sp-rf-sky); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 9),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 9)  { --rainbow-folder-color: var(--sp-rf-sapphire); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 9),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 9)  { --rainbow-folder-color: var(--sp-rf-sapphire); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 10),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 10) { --rainbow-folder-color: var(--sp-rf-blue); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 10),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 10) { --rainbow-folder-color: var(--sp-rf-blue); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 11),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 11) { --rainbow-folder-color: var(--sp-rf-lavender); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 11),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 11) { --rainbow-folder-color: var(--sp-rf-lavender); }
 
-.sp-rainbow-folders .nav-folder-children > .nav-folder:nth-child(11n + 1),
-.sp-rainbow-folders .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item:nth-child(11n + 1) { --rainbow-folder-color: var(--sp-rf-mauve); }
+.sp-folder-colors-soft .nav-folder-children > .nav-folder:nth-child(11n + 1),
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item:nth-child(11n + 1) { --rainbow-folder-color: var(--sp-rf-mauve); }
 
-.sp-rainbow-folders .nav-files-container > div > .nav-folder > .nav-folder-title {
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder > .nav-folder-title {
   background-color: rgba(var(--rainbow-folder-color), calc(var(--anp-rainbow-folder-bg-opacity) + 0.25));
   border-radius: 6px;
 }
 
-.sp-rainbow-folders .nav-files-container > div > .nav-folder > .nav-folder-children {
+.sp-folder-colors-soft .nav-files-container > div > .nav-folder > .nav-folder-children {
   border-left: 2px solid rgba(var(--rainbow-folder-color), 0.55);
   margin-left: 6px;
   padding-left: 4px;
 }
 
-.sp-rainbow-folders [data-type="bookmarks"] .tree-item > .tree-item-self {
+.sp-folder-colors-soft [data-type="bookmarks"] .tree-item > .tree-item-self {
   background-color: rgba(var(--rainbow-folder-color), calc(var(--anp-rainbow-folder-bg-opacity) + 0.15));
   border-radius: 6px;
 }
 
-body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-folder-title,
-body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-file-title,
-body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder .nav-file-title-content,
-body.sp-rainbow-folders.theme-light .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.sp-rainbow-folders.theme-light [data-type="bookmarks"] .tree-item-inner {
+body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-folder-title,
+body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-file-title,
+body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder .nav-file-title-content,
+body.sp-folder-colors-soft.theme-light .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.sp-folder-colors-soft.theme-light [data-type="bookmarks"] .tree-item-inner {
   color: var(--sp-rainbow-text-light);
 }
 
-body.sp-rainbow-folders.theme-light .nav-files-container .collapse-icon svg.svg-icon,
-body.sp-rainbow-folders.theme-light .nav-files-container .nav-folder .nav-file-title {
+body.sp-folder-colors-soft.theme-light .nav-files-container .collapse-icon svg.svg-icon,
+body.sp-folder-colors-soft.theme-light .nav-files-container .nav-folder .nav-file-title {
   color: var(--sp-rainbow-text-light);
   --icon-color: var(--sp-rainbow-text-light);
 }
 
-body.sp-rainbow-folders.theme-light .nav-files-container .nav-file-title.is-active,
-body.sp-rainbow-folders.theme-light .nav-files-container .nav-file-title.is-active .nav-file-title-content {
+body.sp-folder-colors-soft.theme-light .nav-files-container .nav-file-title.is-active,
+body.sp-folder-colors-soft.theme-light .nav-files-container .nav-file-title.is-active .nav-file-title-content {
   color: var(--sp-rainbow-text-light);
   font-weight: 600;
 }
 
-body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title,
-body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-file-title,
-body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder .nav-file-title-content,
-body.sp-rainbow-folders.theme-dark .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.sp-rainbow-folders.theme-dark [data-type="bookmarks"] .tree-item-inner {
+body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title,
+body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-file-title,
+body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder .nav-file-title-content,
+body.sp-folder-colors-soft.theme-dark .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.sp-folder-colors-soft.theme-dark [data-type="bookmarks"] .tree-item-inner {
   color: var(--sp-rainbow-text-dark);
 }
 
-body.sp-rainbow-folders.theme-dark .nav-files-container .collapse-icon svg.svg-icon,
-body.sp-rainbow-folders.theme-dark .nav-files-container .nav-folder .nav-file-title {
+body.sp-folder-colors-soft.theme-dark .nav-files-container .collapse-icon svg.svg-icon,
+body.sp-folder-colors-soft.theme-dark .nav-files-container .nav-folder .nav-file-title {
   color: var(--sp-rainbow-text-dark);
   --icon-color: var(--sp-rainbow-text-dark);
 }
 
-body.sp-rainbow-folders.theme-dark .nav-files-container .nav-file-title.is-active,
-body.sp-rainbow-folders.theme-dark .nav-files-container .nav-file-title.is-active .nav-file-title-content {
+body.sp-folder-colors-soft.theme-dark .nav-files-container .nav-file-title.is-active,
+body.sp-folder-colors-soft.theme-dark .nav-files-container .nav-file-title.is-active .nav-file-title-content {
   color: var(--sp-rainbow-text-dark);
   font-weight: 600;
 }
 
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder > .nav-folder-title,
-body.sp-no-folder-colors.sp-no-folder-colors [data-type="bookmarks"] .tree-item,
-body.sp-no-folder-colors.sp-no-folder-colors [data-type="bookmarks"] .tree-item > .tree-item-self {
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder > .nav-folder-title,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-file > .nav-file-title,
+body.sp-folder-colors-none.sp-folder-colors-none [data-type="bookmarks"] .tree-item,
+body.sp-folder-colors-none.sp-folder-colors-none [data-type="bookmarks"] .tree-item > .tree-item-self {
   background-color: transparent;
 }
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-folder-title,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-folder-title-content,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title-content,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-folder-title,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-file-title,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder .nav-file-title-content,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.sp-no-folder-colors.sp-no-folder-colors [data-type="bookmarks"] .tree-item-inner {
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-folder-title,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-folder-title-content,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title-content,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-folder-title,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-file-title,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder .nav-file-title-content,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.sp-folder-colors-none.sp-folder-colors-none [data-type="bookmarks"] .tree-item-inner {
   color: var(--nav-item-color);
   --icon-color: var(--text-muted);
 }
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .collapse-icon svg.svg-icon,
-body.sp-no-folder-colors.sp-no-folder-colors .tree-item-self .tree-item-icon {
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .collapse-icon svg.svg-icon,
+body.sp-folder-colors-none.sp-folder-colors-none .tree-item-self .tree-item-icon {
   color: var(--text-faint);
   --icon-color: var(--text-faint);
 }
-body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container .nav-folder-title:hover,
-body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container .nav-file-title:hover,
-body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
+body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container .nav-folder-title:hover,
+body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container .nav-file-title:hover,
+body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
   color: var(--nav-item-color-hover);
   background-color: var(--nav-item-background-hover);
-  filter: none;
 }
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title.is-active,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-file-title.is-active .nav-file-title-content,
-body.sp-no-folder-colors.sp-no-folder-colors:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title.is-active,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-file-title.is-active .nav-file-title-content,
+body.sp-folder-colors-none.sp-folder-colors-none:not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
   color: var(--nav-item-color-active);
   background-color: var(--nav-item-background-active);
   border-color: transparent;
 }
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container .nav-folder > .nav-folder-children,
-body.sp-no-folder-colors.sp-no-folder-colors .nav-files-container > div > .nav-folder > .nav-folder-children {
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container .nav-folder > .nav-folder-children,
+body.sp-folder-colors-none.sp-folder-colors-none .nav-files-container > div > .nav-folder > .nav-folder-children {
   border-color: var(--background-modifier-border);
 }
 
@@ -2210,7 +2177,10 @@ body {
 }
 
 .markdown-rendered blockquote {
-  padding: 5px 5px 5px 10px;
+  border-left: 3px solid var(--blockquote-border-color);
+  background-color: rgba(var(--ctp-surface0), 0.45);
+  border-radius: 0 8px 8px 0;
+  padding: 0.6em 1em;
 }
 
 .markdown-rendered .search-highlight > div {
@@ -2247,6 +2217,7 @@ body {
   box-shadow: none;
   border: 1px solid var(--background-modifier-border);
   background-color: var(--background-secondary);
+  border-radius: 10px;
 }
 
 .canvas-controls button {
@@ -2292,7 +2263,7 @@ body.is-translucent {
   background-color: transparent;
 }
 
-:is(.sp-compact-explorer, .sp-compact-all) .nav-files-container .tree-item-self {
+:is(.sp-density-compact, .sp-density-dense) .nav-files-container .tree-item-self {
   min-height: 22px;
   line-height: 22px;
   padding-top: 0;
@@ -2301,14 +2272,14 @@ body.is-translucent {
   align-items: center;
 }
 
-:is(.sp-compact-explorer, .sp-compact-all) .nav-folder-children {
+:is(.sp-density-compact, .sp-density-dense) .nav-folder-children {
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
 
-:is(.sp-compact-explorer-extra, .sp-compact-all) .nav-files-container .tree-item-self {
+.sp-density-dense .nav-files-container .tree-item-self {
   min-height: 18px;
   line-height: 18px;
   padding-top: 0;
@@ -2318,68 +2289,68 @@ body.is-translucent {
   font-size: 13px;
 }
 
-:is(.sp-compact-explorer-extra, .sp-compact-all) .nav-folder-children {
+.sp-density-dense .nav-folder-children {
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
 
-:is(.sp-compact-explorer-extra, .sp-compact-all) .nav-files-container .tree-item-icon {
+.sp-density-dense .nav-files-container .tree-item-icon {
   min-height: 18px;
   line-height: 18px;
 }
 
-body:is(.sp-compact-bases, .sp-compact-all) .bases-view { --bases-table-row-height: 20px; --bases-table-font-size: 13px; }
-body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row, body:is(.sp-compact-bases, .sp-compact-all) .bases-table-header-row { min-height: 20px; height: 20px; max-height: 20px; }
-body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell, body:is(.sp-compact-bases, .sp-compact-all) .bases-table-header-cell { padding: 0px 6px; line-height: 1.2; }
-body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell-content { padding: 0; margin: 0; line-height: 1.2; min-height: unset; height: auto; }
-body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell-content * { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
-body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row td, body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row th { padding-top: 0; padding-bottom: 0; }
-body:is(.sp-compact-bases, .sp-compact-all) .bases-table-row[style], body:is(.sp-compact-bases, .sp-compact-all) .bases-table-cell[style] { height: 20px; min-height: 20px; }
+body:is(.sp-density-compact, .sp-density-dense) .bases-view { --bases-table-row-height: 20px; --bases-table-font-size: 13px; }
+body:is(.sp-density-compact, .sp-density-dense) .bases-table-row, body:is(.sp-density-compact, .sp-density-dense) .bases-table-header-row { min-height: 20px; height: 20px; max-height: 20px; }
+body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell, body:is(.sp-density-compact, .sp-density-dense) .bases-table-header-cell { padding: 0px 6px; line-height: 1.2; }
+body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell-content { padding: 0; margin: 0; line-height: 1.2; min-height: unset; height: auto; }
+body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell-content * { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+body:is(.sp-density-compact, .sp-density-dense) .bases-table-row td, body:is(.sp-density-compact, .sp-density-dense) .bases-table-row th { padding-top: 0; padding-bottom: 0; }
+body:is(.sp-density-compact, .sp-density-dense) .bases-table-row[style], body:is(.sp-density-compact, .sp-density-dense) .bases-table-cell[style] { height: 20px; min-height: 20px; }
 
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="tag"] .tree-item-self,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="all-properties"] .tree-item-self,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .tree-item-self,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .tree-item-self,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="outline"] .tree-item-self,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="bookmarks"] .tree-item-self,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .tree-item-self {
+body:is(.sp-density-compact, .sp-density-dense) [data-type="tag"] .tree-item-self,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="all-properties"] .tree-item-self,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .tree-item-self,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .tree-item-self,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="outline"] .tree-item-self,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="bookmarks"] .tree-item-self,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .tree-item-self {
   min-height: 18px;
   line-height: 18px;
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="tag"] .tree-item-children,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="all-properties"] .tree-item-children,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .tree-item-children,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .tree-item-children,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="outline"] .tree-item-children,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="bookmarks"] .tree-item-children,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .tree-item-children {
+body:is(.sp-density-compact, .sp-density-dense) [data-type="tag"] .tree-item-children,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="all-properties"] .tree-item-children,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .tree-item-children,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .tree-item-children,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="outline"] .tree-item-children,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="bookmarks"] .tree-item-children,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .tree-item-children {
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
 
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .search-result-file-matches,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .search-result-file-matches,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .search-result-file-matches {
+body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .search-result-file-matches,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .search-result-file-matches,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .search-result-file-matches {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="backlink"] .search-result-file-match,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="outgoing-link"] .search-result-file-match,
-body:is(.sp-compact-panes, .sp-compact-all) [data-type="search"] .search-result-file-match {
+body:is(.sp-density-compact, .sp-density-dense) [data-type="backlink"] .search-result-file-match,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="outgoing-link"] .search-result-file-match,
+body:is(.sp-density-compact, .sp-density-dense) [data-type="search"] .search-result-file-match {
   min-height: 18px;
   padding-top: 1px;
   padding-bottom: 1px;
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container {
   --sp-prop-value-size: var(--sp-prop-size, 14px);
   --sp-prop-key-size: var(--sp-prop-value-size);
   --sp-prop-row: calc(var(--sp-prop-value-size) * 1.364);
@@ -2400,7 +2371,7 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container {
   border-bottom: 1px solid var(--background-modifier-border);
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading {
   position: absolute;
   top: var(--sp-prop-pad);
   left: 0;
@@ -2420,17 +2391,17 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   opacity: 0.7;
   cursor: pointer;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading:hover {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading:hover {
   opacity: 1;
   color: var(--text-normal);
   border-color: var(--background-modifier-border-hover);
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-title,
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading .collapse-indicator {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-title,
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading .collapse-indicator {
   display: none;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties-heading::before {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties-heading::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -2441,26 +2412,26 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   border-top: 1.25px solid currentColor;
   transform: translate(-50%, -25%) rotate(45deg);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container.is-collapsed {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container.is-collapsed {
   min-height: calc(var(--sp-prop-row) + 2 * var(--sp-prop-pad) + 2px);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container.is-collapsed .metadata-properties-heading::before {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container.is-collapsed .metadata-properties-heading::before {
   transform: translate(-50%, -75%) rotate(225deg);
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-content,
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-content,
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties {
   padding: 0;
   gap: 0;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties {
   gap: var(--sp-prop-gap, 6px);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-properties {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-properties {
   padding-left: calc(var(--sp-prop-button) + 8px);
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property {
   padding: 0;
   min-height: var(--sp-prop-row);
   border: none;
@@ -2468,12 +2439,12 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   background: transparent;
   align-items: flex-start;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property:hover .metadata-property-key-input,
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property:focus-within .metadata-property-key-input {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property:hover .metadata-property-key-input,
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property:focus-within .metadata-property-key-input {
   color: var(--text-normal);
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-key {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-key {
   flex: none;
   width: auto;
   min-width: 0;
@@ -2483,10 +2454,10 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   justify-content: flex-start;
   margin-right: 12px;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-key {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-key {
   gap: 0;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-icon {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-icon {
   flex: none;
   display: flex;
   align-items: center;
@@ -2497,11 +2468,11 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   padding: 0;
   --icon-size: calc(var(--sp-prop-key-size) * 1.05);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-icon:hover {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-icon:hover {
   color: var(--pill-color-remove);
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-key-input {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-key-input {
   font-size: var(--sp-prop-key-size);
   line-height: var(--sp-prop-row);
   color: var(--text-muted);
@@ -2516,14 +2487,14 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   text-overflow: ellipsis;
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value {
   min-height: var(--sp-prop-row);
   padding: 0;
   border: none;
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value :is(input:not([type="checkbox"]), .metadata-input-longtext, .metadata-input-number, .multi-select-input) {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value :is(input:not([type="checkbox"]), .metadata-input-longtext, .metadata-input-number, .multi-select-input) {
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
   min-height: var(--sp-prop-row);
@@ -2532,18 +2503,18 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   border: none;
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value .metadata-input-longtext {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value .metadata-input-longtext {
   padding: 0;
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-container {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-container {
   padding: 0;
   gap: 0 var(--sp-pill-gap, 8px);
   min-height: var(--sp-prop-row);
   border: none;
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill {
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
   height: auto;
@@ -2557,31 +2528,31 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-sele
   background: transparent;
   box-shadow: none;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-content {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-content {
   padding: 0;
   line-height: var(--sp-prop-row);
   height: auto;
   min-width: 0;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-container {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-container {
   --sp-pill-gap: 8px;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value .multi-select-pill ~ .multi-select-input {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value .multi-select-pill ~ .multi-select-input {
   flex: 1 1 0;
   min-width: 0;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property {
   overflow: visible;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value {
   margin: -4px 0 -4px -5px;
   padding: 4px 0 4px 5px;
   border-radius: 5px;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill ~ .multi-select-input:focus {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill ~ .multi-select-input:focus {
   min-width: 6ch;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-remove-button {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-remove-button {
   display: flex;
   align-items: center;
   height: var(--sp-prop-row);
@@ -2593,38 +2564,38 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-sele
   --icon-stroke: 2px;
   color: var(--pill-color-remove);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-remove-button:hover {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-remove-button:hover {
   color: var(--pill-color-remove-hover);
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container [placeholder]:empty::before,
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container input::placeholder {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container [placeholder]:empty::before,
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container input::placeholder {
   color: var(--text-muted);
   opacity: 0.45;
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value > :first-child,
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link,
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link-inner {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value > :first-child,
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link,
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link-inner {
   margin: 0;
   padding: 0;
   min-height: var(--sp-prop-row);
   line-height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link-inner {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link-inner {
   font-size: var(--sp-prop-value-size);
   line-height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container input[type="date"].metadata-input-text.mod-date {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container input[type="date"].metadata-input-text.mod-date {
   height: var(--sp-prop-row);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value input:is([type="date"], [type="datetime-local"]).metadata-input-text {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value input:is([type="date"], [type="datetime-local"]).metadata-input-text {
   padding-inline-start: calc(var(--icon-size) + 6px);
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .multi-select-pill-content {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .multi-select-pill-content {
   margin: 0;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value input[type="checkbox"] {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value input[type="checkbox"] {
   --checkbox-size: calc(var(--sp-prop-row) * 0.72);
   width: var(--checkbox-size);
   height: var(--checkbox-size);
@@ -2634,8 +2605,8 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-p
   margin: calc(var(--sp-prop-row) * 0.14) 0 0;
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-link-flair,
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value .clickable-icon {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-link-flair,
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value .clickable-icon {
   height: var(--sp-prop-row);
   padding: 0 2px;
   margin: 0 0 0 4px;
@@ -2665,11 +2636,11 @@ body .metadata-container .metadata-property-value:is([data-property-type="date"]
   color: var(--icon-color-hover);
   opacity: 1;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-property-value {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-property-value {
   --icon-size: calc(var(--sp-prop-value-size) * 1.1);
 }
 
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button {
   position: absolute;
   left: 0;
   bottom: var(--sp-prop-pad);
@@ -2689,116 +2660,116 @@ body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-a
   --icon-size: calc(var(--sp-prop-button) * 0.67);
   --icon-stroke: 1.75px;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container[data-property-count="1"]:not(.is-collapsed) {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container[data-property-count="1"]:not(.is-collapsed) {
   padding-bottom: calc(var(--sp-prop-row) + 2px + var(--sp-prop-pad));
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button:hover {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button:hover {
   opacity: 1;
   color: var(--text-normal);
   border-color: var(--background-modifier-border-hover);
   background: transparent;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button .text-button-label {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button .text-button-label {
   display: none;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button .text-button-icon {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button .text-button-icon {
   display: flex;
   margin: 0;
   padding: 0;
 }
-body:is(.sp-compact-properties, .sp-compact-all) .metadata-container .metadata-add-button .text-button-icon svg {
+body:is(.sp-compact-properties, .sp-density-dense) .metadata-container .metadata-add-button .text-button-icon svg {
   color: currentColor;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) {
+body:is(.sp-density-compact, .sp-density-dense) {
   --line-height-normal: 1.25;
   --p-spacing: 0.15em;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .cm-content {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .cm-content {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .cm-line {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .cm-line {
   line-height: 1.25;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .HyperMD-list-line {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .HyperMD-list-line {
   line-height: 1.25;
   min-height: unset;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view {
   line-height: 1.25;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view p {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view p {
   margin-block-start: 0.15em;
   margin-block-end: 0.15em;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view ul,
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view ol {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view ul,
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view ol {
   margin-block-start: 0.1em;
   margin-block-end: 0.1em;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view li {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view li {
   line-height: 1.25;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view blockquote {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view blockquote {
   margin-block-start: 0.2em;
   margin-block-end: 0.2em;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view hr {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view hr {
   margin-top: 0.3em;
   margin-bottom: 0.3em;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-preview-view :is(h1,h2,h3,h4,h5,h6) {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-preview-view :is(h1,h2,h3,h4,h5,h6) {
   margin-top: 0.8em;
   margin-bottom: 0.3em;
 }
 
-body:is(.sp-compact-body, .sp-compact-all) .markdown-source-view .HyperMD-header {
+body:is(.sp-density-compact, .sp-density-dense) .markdown-source-view .HyperMD-header {
   margin-top: 0.8em;
   margin-bottom: 0.3em;
 }
 
-body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .vertical-tab-nav-item {
+body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .vertical-tab-nav-item {
   padding-top: 2px;
   padding-bottom: 2px;
   min-height: 20px;
   line-height: 1.3;
 }
 
-body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .vertical-tab-header-group-title {
+body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .vertical-tab-header-group-title {
   padding-top: 4px;
   padding-bottom: 2px;
 }
 
-body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .vertical-tab-nav-item-chevron {
+body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .vertical-tab-nav-item-chevron {
   padding: 0;
 }
 
-body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item {
+body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item {
   padding-top: 6px;
   padding-bottom: 6px;
   min-height: unset;
 }
 
-body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item-info {
+body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item-info {
   padding-right: 8px;
 }
 
-body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item-name {
+body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item-name {
   line-height: 1.3;
 }
 
-body:is(.sp-compact-settings, .sp-compact-all) .modal.mod-settings .setting-item-description {
+body:is(.sp-density-compact, .sp-density-dense) .modal.mod-settings .setting-item-description {
   line-height: 1.3;
   margin-top: 1px;
 }
@@ -3220,13 +3191,13 @@ body.theme-dark.sp-dark-catppuccin-frappe {
   --h3-color: #81c8be;
   --h4-color: #a6d189;
   --h5-color: #babbf1;
-  --h6-color: #9298b4;
+  --h6-color: #999fbc;
   --sp-h1-color: #e78284;
   --sp-h2-color: #ef9f76;
   --sp-h3-color: #81c8be;
   --sp-h4-color: #a6d189;
   --sp-h5-color: #babbf1;
-  --sp-h6-color: #9298b4;
+  --sp-h6-color: #999fbc;
   --code-comment: rgb(148,155,183);
   --code-function: rgb(140,170,238);
   --code-keyword: rgb(186,187,241);
@@ -3336,17 +3307,17 @@ body.theme-dark.sp-dark-rose-pine {
   --sp-rf-blue: 156,207,216;
   --sp-rf-lavender: 196,167,231;
   --sp-rf-mauve: 186,177,227;
-  --sp-folder-c2: 231,150,171;
-  --sp-folder-c3: 230,167,176;
-  --sp-folder-c4: 241,181,145;
-  --sp-folder-c5: 240,220,177;
-  --sp-folder-c6: 172,221,168;
-  --sp-folder-c7: 156,221,210;
-  --sp-folder-c8: 147,216,228;
-  --sp-folder-c9: 130,197,228;
-  --sp-folder-c10: 144,178,238;
-  --sp-folder-c11: 180,189,243;
-  --sp-folder-c1: 201,171,238;
+  --sp-folder-c2: 231,116,148;
+  --sp-folder-c3: 233,129,162;
+  --sp-folder-c4: 240,148,134;
+  --sp-folder-c5: 245,192,118;
+  --sp-folder-c6: 103,169,197;
+  --sp-folder-c7: 235,188,186;
+  --sp-folder-c8: 210,194,196;
+  --sp-folder-c9: 196,167,231;
+  --sp-folder-c10: 156,207,216;
+  --sp-folder-c11: 196,167,231;
+  --sp-folder-c1: 186,177,227;
 }
 body.theme-dark.sp-dark-everforest-dark {
   --ctp-rosewater: 231,198,155;
@@ -3398,13 +3369,13 @@ body.theme-dark.sp-dark-everforest-dark {
   --h3-color: #6fa583;
   --h4-color: #91a14c;
   --h5-color: #b490ca;
-  --h6-color: #9b9585;
+  --h6-color: #aaa493;
   --sp-h1-color: #d88278;
   --sp-h2-color: #d78652;
   --sp-h3-color: #6fa583;
   --sp-h4-color: #91a14c;
   --sp-h5-color: #b490ca;
-  --sp-h6-color: #9b9585;
+  --sp-h6-color: #aaa493;
   --code-comment: rgb(142,152,141);
   --code-function: rgb(90,147,162);
   --code-keyword: rgb(180,144,202);
@@ -3425,17 +3396,17 @@ body.theme-dark.sp-dark-everforest-dark {
   --sp-rf-blue: 90,147,162;
   --sp-rf-lavender: 180,144,202;
   --sp-rf-mauve: 184,123,157;
-  --sp-folder-c2: 243,145,173;
-  --sp-folder-c3: 240,161,174;
-  --sp-folder-c4: 250,177,132;
-  --sp-folder-c5: 244,219,165;
-  --sp-folder-c6: 163,225,158;
-  --sp-folder-c7: 141,224,210;
-  --sp-folder-c8: 130,219,234;
-  --sp-folder-c9: 112,199,238;
-  --sp-folder-c10: 135,177,252;
-  --sp-folder-c11: 177,187,255;
-  --sp-folder-c1: 204,166,249;
+  --sp-folder-c2: 237,149,147;
+  --sp-folder-c3: 249,144,125;
+  --sp-folder-c4: 242,152,97;
+  --sp-folder-c5: 195,171,119;
+  --sp-folder-c6: 162,182,90;
+  --sp-folder-c7: 137,183,158;
+  --sp-folder-c8: 115,187,173;
+  --sp-folder-c9: 134,182,175;
+  --sp-folder-c10: 127,185,200;
+  --sp-folder-c11: 189,167,203;
+  --sp-folder-c1: 206,162,185;
 }
 body.theme-dark.sp-dark-notion-dark {
   --ctp-rosewater: 246,174,138;
@@ -3487,13 +3458,13 @@ body.theme-dark.sp-dark-notion-dark {
   --h3-color: #68b6b1;
   --h4-color: #6bb7aa;
   --h5-color: #b4a1d2;
-  --h6-color: #a9adb0;
+  --h6-color: #b1b5b8;
   --sp-h1-color: #fa8981;
   --sp-h2-color: #ffa344;
   --sp-h3-color: #68b6b1;
   --sp-h4-color: #6bb7aa;
   --sp-h5-color: #b4a1d2;
-  --sp-h6-color: #a9adb0;
+  --sp-h6-color: #b1b5b8;
   --code-comment: rgb(178,185,189);
   --code-function: rgb(83,157,202);
   --code-keyword: rgb(164,137,202);
@@ -3514,17 +3485,17 @@ body.theme-dark.sp-dark-notion-dark {
   --sp-rf-blue: 82,156,202;
   --sp-rf-lavender: 156,125,198;
   --sp-rf-mauve: 154,109,215;
-  --sp-folder-c2: 243,170,190;
-  --sp-folder-c3: 239,173,184;
-  --sp-folder-c4: 248,178,135;
-  --sp-folder-c5: 243,220,168;
-  --sp-folder-c6: 165,224,160;
-  --sp-folder-c7: 145,223,210;
-  --sp-folder-c8: 135,218,233;
-  --sp-folder-c9: 121,201,236;
-  --sp-folder-c10: 158,191,249;
-  --sp-folder-c11: 178,188,252;
-  --sp-folder-c1: 208,177,247;
+  --sp-folder-c2: 255,167,157;
+  --sp-folder-c3: 255,170,158;
+  --sp-folder-c4: 255,173,94;
+  --sp-folder-c5: 232,201,75;
+  --sp-folder-c6: 114,206,188;
+  --sp-folder-c7: 113,205,199;
+  --sp-folder-c8: 119,207,212;
+  --sp-folder-c9: 123,203,223;
+  --sp-folder-c10: 125,199,247;
+  --sp-folder-c11: 210,179,255;
+  --sp-folder-c1: 209,180,255;
 }
 
 body.theme-light.sp-light-catppuccin-latte {
@@ -3580,13 +3551,13 @@ body.theme-light.sp-light-catppuccin-latte {
   --h3-color: #147f85;
   --h4-color: #348323;
   --h5-color: #a85592;
-  --h6-color: #727584;
+  --h6-color: #676978;
   --sp-h1-color: #d20f39;
   --sp-h2-color: #cb4429;
   --sp-h3-color: #147f85;
   --sp-h4-color: #348323;
   --sp-h5-color: #a85592;
-  --sp-h6-color: #727584;
+  --sp-h6-color: #676978;
   --code-comment: rgb(104,107,129);
   --code-function: rgb(28,96,230);
   --code-keyword: rgb(154,78,134);
@@ -3607,17 +3578,17 @@ body.theme-light.sp-light-catppuccin-latte {
   --sp-rf-blue: 30,102,245;
   --sp-rf-lavender: 234,118,203;
   --sp-rf-mauve: 183,114,214;
-  --sp-folder-c2: 140,53,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 145,78,32;
-  --sp-folder-c5: 116,92,28;
-  --sp-folder-c6: 51,106,48;
-  --sp-folder-c7: 0,108,97;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,150;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 145,52,58;
+  --sp-folder-c3: 145,52,59;
+  --sp-folder-c4: 145,55,38;
+  --sp-folder-c5: 124,75,0;
+  --sp-folder-c6: 42,104,29;
+  --sp-folder-c7: 0,101,106;
+  --sp-folder-c8: 0,95,135;
+  --sp-folder-c9: 47,85,157;
+  --sp-folder-c10: 47,85,157;
+  --sp-folder-c11: 130,57,111;
+  --sp-folder-c1: 113,63,135;
 }
 body.theme-light.sp-light-rose-pine-dawn {
   --ctp-rosewater: 214,129,125;
@@ -3672,13 +3643,13 @@ body.theme-light.sp-light-rose-pine-dawn {
   --h3-color: #43737c;
   --h4-color: #43737c;
   --h5-color: #78658c;
-  --h6-color: #716d7e;
+  --h6-color: #666272;
   --sp-h1-color: #9e576b;
   --sp-h2-color: #985c59;
   --sp-h3-color: #43737c;
   --sp-h4-color: #43737c;
   --sp-h5-color: #78658c;
-  --sp-h6-color: #716d7e;
+  --sp-h6-color: #666272;
   --code-comment: rgb(103,98,133);
   --code-function: rgb(39,102,127);
   --code-keyword: rgb(104,88,122);
@@ -3699,17 +3670,17 @@ body.theme-light.sp-light-rose-pine-dawn {
   --sp-rf-blue: 40,105,131;
   --sp-rf-lavender: 144,122,169;
   --sp-rf-mauve: 144,122,169;
-  --sp-folder-c2: 128,65,83;
-  --sp-folder-c3: 127,75,84;
-  --sp-folder-c4: 124,79,50;
-  --sp-folder-c5: 104,87,48;
-  --sp-folder-c6: 62,98,59;
-  --sp-folder-c7: 39,100,91;
-  --sp-folder-c8: 32,99,110;
-  --sp-folder-c9: 31,96,122;
-  --sp-folder-c10: 57,85,134;
-  --sp-folder-c11: 80,87,133;
-  --sp-folder-c1: 99,75,127;
+  --sp-folder-c2: 129,64,83;
+  --sp-folder-c3: 135,59,83;
+  --sp-folder-c4: 137,60,59;
+  --sp-folder-c5: 122,77,4;
+  --sp-folder-c6: 33,98,108;
+  --sp-folder-c7: 50,96,104;
+  --sp-folder-c8: 29,96,122;
+  --sp-folder-c9: 34,96,120;
+  --sp-folder-c10: 29,96,122;
+  --sp-folder-c11: 96,79,115;
+  --sp-folder-c1: 96,79,115;
 }
 body.theme-light.sp-light-solarized-light {
   --ctp-rosewater: 195,59,58;
@@ -3764,13 +3735,13 @@ body.theme-light.sp-light-solarized-light {
   --h3-color: #22827b;
   --h4-color: #6d7d00;
   --h5-color: #d33682;
-  --h6-color: #717a79;
+  --h6-color: #687170;
   --sp-h1-color: #dc322f;
   --sp-h2-color: #c25519;
   --sp-h3-color: #22827b;
   --sp-h4-color: #6d7d00;
   --sp-h5-color: #d33682;
-  --sp-h6-color: #717a79;
+  --sp-h6-color: #687170;
   --code-comment: rgb(97,115,120);
   --code-function: rgb(32,115,174);
   --code-keyword: rgb(196,50,121);
@@ -3791,17 +3762,17 @@ body.theme-light.sp-light-solarized-light {
   --sp-rf-blue: 38,139,210;
   --sp-rf-lavender: 211,54,130;
   --sp-rf-mauve: 168,75,150;
-  --sp-folder-c2: 140,53,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 146,79,32;
-  --sp-folder-c5: 120,95,29;
-  --sp-folder-c6: 53,110,50;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,150;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 145,54,48;
+  --sp-folder-c3: 145,54,47;
+  --sp-folder-c4: 142,59,12;
+  --sp-folder-c5: 111,84,0;
+  --sp-folder-c6: 82,96,0;
+  --sp-folder-c7: 3,102,95;
+  --sp-folder-c8: 0,100,112;
+  --sp-folder-c9: 0,92,147;
+  --sp-folder-c10: 0,92,147;
+  --sp-folder-c11: 139,52,90;
+  --sp-folder-c1: 129,56,114;
 }
 body.theme-light.sp-light-everforest-light {
   --ctp-rosewater: 222,177,145;
@@ -3856,13 +3827,13 @@ body.theme-light.sp-light-everforest-light {
   --h3-color: #478163;
   --h4-color: #6c7b33;
   --h5-color: #8d6d7f;
-  --h6-color: #757a7a;
+  --h6-color: #696e6e;
   --sp-h1-color: #ce4744;
   --sp-h2-color: #b55c1c;
   --sp-h3-color: #478163;
   --sp-h4-color: #6c7b33;
   --sp-h5-color: #8d6d7f;
-  --sp-h6-color: #757a7a;
+  --sp-h6-color: #696e6e;
   --code-comment: rgb(101,114,119);
   --code-function: rgb(72,118,130);
   --code-keyword: rgb(133,103,120);
@@ -3883,17 +3854,17 @@ body.theme-light.sp-light-everforest-light {
   --sp-rf-blue: 90,147,162;
   --sp-rf-lavender: 208,161,187;
   --sp-rf-mauve: 184,122,156;
-  --sp-folder-c2: 140,54,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 146,79,33;
-  --sp-folder-c5: 119,94,29;
-  --sp-folder-c6: 54,110,50;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,149;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 145,53,51;
+  --sp-folder-c3: 145,55,41;
+  --sp-folder-c4: 139,63,0;
+  --sp-folder-c5: 109,84,21;
+  --sp-folder-c6: 81,96,0;
+  --sp-folder-c7: 49,100,75;
+  --sp-folder-c8: 25,102,86;
+  --sp-folder-c9: 45,99,86;
+  --sp-folder-c10: 39,97,111;
+  --sp-folder-c11: 106,79,93;
+  --sp-folder-c1: 116,72,97;
 }
 body.theme-light.sp-light-luminescence {
   --ctp-rosewater: 227,130,130;
@@ -3948,13 +3919,13 @@ body.theme-light.sp-light-luminescence {
   --h3-color: #4c7a6f;
   --h4-color: #5f794b;
   --h5-color: #6d6d98;
-  --h6-color: #81716a;
+  --h6-color: #75665f;
   --sp-h1-color: #976362;
   --sp-h2-color: #8c695e;
   --sp-h3-color: #4c7a6f;
   --sp-h4-color: #5f794b;
   --sp-h5-color: #6d6d98;
-  --sp-h6-color: #81716a;
+  --sp-h6-color: #75665f;
   --code-comment: rgb(128,101,93);
   --code-function: rgb(95,107,147);
   --code-keyword: rgb(104,104,146);
@@ -3975,17 +3946,17 @@ body.theme-light.sp-light-luminescence {
   --sp-rf-blue: 130,146,201;
   --sp-rf-lavender: 151,151,211;
   --sp-rf-mauve: 212,165,198;
-  --sp-folder-c2: 130,63,83;
-  --sp-folder-c3: 130,75,85;
-  --sp-folder-c4: 132,82,50;
-  --sp-folder-c5: 109,91,47;
-  --sp-folder-c6: 62,102,59;
-  --sp-folder-c7: 36,104,95;
-  --sp-folder-c8: 27,102,113;
-  --sp-folder-c9: 26,96,123;
-  --sp-folder-c10: 56,84,136;
-  --sp-folder-c11: 80,86,134;
-  --sp-folder-c1: 100,74,129;
+  --sp-folder-c2: 119,74,73;
+  --sp-folder-c3: 124,71,71;
+  --sp-folder-c4: 123,73,58;
+  --sp-folder-c5: 104,85,55;
+  --sp-folder-c6: 64,100,29;
+  --sp-folder-c7: 57,97,87;
+  --sp-folder-c8: 39,99,99;
+  --sp-folder-c9: 62,81,100;
+  --sp-folder-c10: 71,85,135;
+  --sp-folder-c11: 84,83,121;
+  --sp-folder-c1: 105,79,97;
 }
 body.theme-light.sp-light-sandy-beaches {
   --ctp-rosewater: 228,212,196;
@@ -4040,13 +4011,13 @@ body.theme-light.sp-light-sandy-beaches {
   --h3-color: #6b706e;
   --h4-color: #706f63;
   --h5-color: #716c77;
-  --h6-color: #7a6f69;
+  --h6-color: #716660;
   --sp-h1-color: #80695f;
   --sp-h2-color: #836a59;
   --sp-h3-color: #6b706e;
   --sp-h4-color: #706f63;
   --sp-h5-color: #716c77;
-  --sp-h6-color: #7a6f69;
+  --sp-h6-color: #716660;
   --code-comment: rgb(117,102,94);
   --code-function: rgb(101,103,114);
   --code-keyword: rgb(108,102,114);
@@ -4067,17 +4038,17 @@ body.theme-light.sp-light-sandy-beaches {
   --sp-rf-blue: 109,111,123;
   --sp-rf-lavender: 135,128,142;
   --sp-rf-mauve: 149,136,138;
-  --sp-folder-c2: 128,65,83;
-  --sp-folder-c3: 128,76,85;
-  --sp-folder-c4: 126,80,50;
-  --sp-folder-c5: 106,89,49;
-  --sp-folder-c6: 63,100,60;
-  --sp-folder-c7: 40,101,92;
-  --sp-folder-c8: 33,100,111;
-  --sp-folder-c9: 31,96,122;
-  --sp-folder-c10: 57,85,134;
-  --sp-folder-c11: 80,87,133;
-  --sp-folder-c1: 99,75,127;
+  --sp-folder-c2: 103,83,73;
+  --sp-folder-c3: 116,78,59;
+  --sp-folder-c4: 113,80,56;
+  --sp-folder-c5: 98,86,72;
+  --sp-folder-c6: 91,89,74;
+  --sp-folder-c7: 84,89,87;
+  --sp-folder-c8: 75,91,98;
+  --sp-folder-c9: 82,89,96;
+  --sp-folder-c10: 85,87,99;
+  --sp-folder-c11: 90,86,96;
+  --sp-folder-c1: 95,85,87;
 }
 body.theme-light.sp-light-buttercream-diner {
   --ctp-rosewater: 178,66,48;
@@ -4132,13 +4103,13 @@ body.theme-light.sp-light-buttercream-diner {
   --h3-color: #368075;
   --h4-color: #557f37;
   --h5-color: #a2538c;
-  --h6-color: #827667;
+  --h6-color: #766a5c;
   --sp-h1-color: #c8432f;
   --sp-h2-color: #b55a22;
   --sp-h3-color: #368075;
   --sp-h4-color: #557f37;
   --sp-h5-color: #a2538c;
-  --sp-h6-color: #827667;
+  --sp-h6-color: #766a5c;
   --code-comment: rgb(121,108,94);
   --code-function: rgb(60,110,160);
   --code-keyword: rgb(156,80,134);
@@ -4159,17 +4130,17 @@ body.theme-light.sp-light-buttercream-diner {
   --sp-rf-blue: 63,116,168;
   --sp-rf-lavender: 162,83,140;
   --sp-rf-mauve: 137,91,147;
-  --sp-folder-c2: 140,53,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 146,79,32;
-  --sp-folder-c5: 118,93,29;
-  --sp-folder-c6: 52,108,49;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,150;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 145,55,40;
+  --sp-folder-c3: 145,55,40;
+  --sp-folder-c4: 141,61,0;
+  --sp-folder-c5: 115,81,0;
+  --sp-folder-c6: 58,102,20;
+  --sp-folder-c7: 33,100,92;
+  --sp-folder-c8: 23,99,108;
+  --sp-folder-c9: 145,55,41;
+  --sp-folder-c10: 37,91,141;
+  --sp-folder-c11: 129,57,111;
+  --sp-folder-c1: 112,68,121;
 }
 body.theme-light.sp-light-coastal-linen {
   --ctp-rosewater: 170,82,73;
@@ -4224,13 +4195,13 @@ body.theme-light.sp-light-coastal-linen {
   --h3-color: #2a7f94;
   --h4-color: #4e8245;
   --h5-color: #91589a;
-  --h6-color: #75797e;
+  --h6-color: #696d72;
   --sp-h1-color: #c05446;
   --sp-h2-color: #ad6335;
   --sp-h3-color: #2a7f94;
   --sp-h4-color: #4e8245;
   --sp-h5-color: #91589a;
-  --sp-h6-color: #75797e;
+  --sp-h6-color: #696d72;
   --code-comment: rgb(106,112,119);
   --code-function: rgb(56,111,166);
   --code-keyword: rgb(144,87,152);
@@ -4251,17 +4222,17 @@ body.theme-light.sp-light-coastal-linen {
   --sp-rf-blue: 58,116,173;
   --sp-rf-lavender: 145,88,154;
   --sp-rf-mauve: 123,95,159;
-  --sp-folder-c2: 140,54,82;
-  --sp-folder-c3: 138,69,82;
-  --sp-folder-c4: 145,80,33;
-  --sp-folder-c5: 120,95,30;
-  --sp-folder-c6: 54,110,51;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 47,83,149;
-  --sp-folder-c11: 78,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 145,54,43;
+  --sp-folder-c3: 145,54,45;
+  --sp-folder-c4: 138,64,2;
+  --sp-folder-c5: 114,82,1;
+  --sp-folder-c6: 47,103,37;
+  --sp-folder-c7: 16,98,116;
+  --sp-folder-c8: 0,97,128;
+  --sp-folder-c9: 36,91,142;
+  --sp-folder-c10: 31,91,146;
+  --sp-folder-c11: 117,63,126;
+  --sp-folder-c1: 100,73,133;
 }
 body.theme-light.sp-light-glacier-mint {
   --ctp-rosewater: 166,78,68;
@@ -4316,13 +4287,13 @@ body.theme-light.sp-light-glacier-mint {
   --h3-color: #21827d;
   --h4-color: #388458;
   --h5-color: #8858ab;
-  --h6-color: #6c7d78;
+  --h6-color: #61716c;
   --sp-h1-color: #c05045;
   --sp-h2-color: #ae6334;
   --sp-h3-color: #21827d;
   --sp-h4-color: #388458;
   --sp-h5-color: #8858ab;
-  --sp-h6-color: #6c7d78;
+  --sp-h6-color: #61716c;
   --code-comment: rgb(97,116,111);
   --code-function: rgb(57,111,167);
   --code-keyword: rgb(136,88,171);
@@ -4343,17 +4314,17 @@ body.theme-light.sp-light-glacier-mint {
   --sp-rf-blue: 63,122,184;
   --sp-rf-lavender: 136,88,171;
   --sp-rf-mauve: 118,96,174;
-  --sp-folder-c2: 139,55,82;
-  --sp-folder-c3: 138,69,83;
-  --sp-folder-c4: 145,80,35;
-  --sp-folder-c5: 120,95,32;
-  --sp-folder-c6: 55,110,52;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 47,83,148;
-  --sp-folder-c11: 78,84,145;
-  --sp-folder-c1: 103,69,139;
+  --sp-folder-c2: 145,54,46;
+  --sp-folder-c3: 145,54,46;
+  --sp-folder-c4: 137,64,6;
+  --sp-folder-c5: 110,84,2;
+  --sp-folder-c6: 8,105,60;
+  --sp-folder-c7: 5,102,98;
+  --sp-folder-c8: 0,100,113;
+  --sp-folder-c9: 1,102,97;
+  --sp-folder-c10: 29,90,149;
+  --sp-folder-c11: 109,65,139;
+  --sp-folder-c1: 94,72,144;
 }
 body.theme-light.sp-light-lavender-postcard {
   --ctp-rosewater: 169,74,85;
@@ -4408,13 +4379,13 @@ body.theme-light.sp-light-lavender-postcard {
   --h3-color: #3b7d8e;
   --h4-color: #43824e;
   --h5-color: #8557b8;
-  --h6-color: #7c7587;
+  --h6-color: #70697b;
   --sp-h1-color: #c04e56;
   --sp-h2-color: #ad603e;
   --sp-h3-color: #3b7d8e;
   --sp-h4-color: #43824e;
   --sp-h5-color: #8557b8;
-  --sp-h6-color: #7c7587;
+  --sp-h6-color: #70697b;
   --code-comment: rgb(115,108,126);
   --code-function: rgb(70,105,182);
   --code-keyword: rgb(130,85,180);
@@ -4435,17 +4406,17 @@ body.theme-light.sp-light-lavender-postcard {
   --sp-rf-blue: 74,111,192;
   --sp-rf-lavender: 133,87,184;
   --sp-rf-mauve: 118,93,186;
-  --sp-folder-c2: 140,53,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 146,79,32;
-  --sp-folder-c5: 119,94,29;
-  --sp-folder-c6: 53,110,50;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,150;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 145,52,60;
+  --sp-folder-c3: 145,52,59;
+  --sp-folder-c4: 139,63,26;
+  --sp-folder-c5: 113,82,7;
+  --sp-folder-c6: 33,104,50;
+  --sp-folder-c7: 37,97,113;
+  --sp-folder-c8: 33,94,130;
+  --sp-folder-c9: 103,67,144;
+  --sp-folder-c10: 51,84,157;
+  --sp-folder-c11: 103,67,144;
+  --sp-folder-c1: 93,71,150;
 }
 body.theme-light.sp-light-orchard-breeze {
   --ctp-rosewater: 173,79,64;
@@ -4500,13 +4471,13 @@ body.theme-light.sp-light-orchard-breeze {
   --h3-color: #348274;
   --h4-color: #468439;
   --h5-color: #90569c;
-  --h6-color: #717c6d;
+  --h6-color: #667062;
   --sp-h1-color: #c65043;
   --sp-h2-color: #af6230;
   --sp-h3-color: #348274;
   --sp-h4-color: #468439;
   --sp-h5-color: #90569c;
-  --sp-h6-color: #717c6d;
+  --sp-h6-color: #667062;
   --code-comment: rgb(103,116,98);
   --code-function: rgb(63,112,164);
   --code-keyword: rgb(144,86,156);
@@ -4527,17 +4498,17 @@ body.theme-light.sp-light-orchard-breeze {
   --sp-rf-blue: 68,120,176;
   --sp-rf-lavender: 144,86,156;
   --sp-rf-mauve: 125,94,161;
-  --sp-folder-c2: 140,53,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 146,79,32;
-  --sp-folder-c5: 120,95,29;
-  --sp-folder-c6: 53,111,50;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,150;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 145,54,45;
+  --sp-folder-c3: 145,54,44;
+  --sp-folder-c4: 138,64,0;
+  --sp-folder-c5: 110,84,0;
+  --sp-folder-c6: 43,104,29;
+  --sp-folder-c7: 30,101,89;
+  --sp-folder-c8: 19,100,107;
+  --sp-folder-c9: 48,103,36;
+  --sp-folder-c10: 38,90,144;
+  --sp-folder-c11: 117,63,128;
+  --sp-folder-c1: 101,71,135;
 }
 body.theme-light.sp-light-peach-veranda {
   --ctp-rosewater: 175,75,53;
@@ -4592,13 +4563,13 @@ body.theme-light.sp-light-peach-veranda {
   --h3-color: #378172;
   --h4-color: #50813d;
   --h5-color: #9c5589;
-  --h6-color: #84756e;
+  --h6-color: #786963;
   --sp-h1-color: #c44f36;
   --sp-h2-color: #b25f28;
   --sp-h3-color: #378172;
   --sp-h4-color: #50813d;
   --sp-h5-color: #9c5589;
-  --sp-h6-color: #84756e;
+  --sp-h6-color: #786963;
   --code-comment: rgb(124,107,100);
   --code-function: rgb(65,109,165);
   --code-keyword: rgb(153,83,134);
@@ -4619,17 +4590,17 @@ body.theme-light.sp-light-peach-veranda {
   --sp-rf-blue: 68,114,172;
   --sp-rf-lavender: 156,85,137;
   --sp-rf-mauve: 134,92,146;
-  --sp-folder-c2: 140,53,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 146,79,32;
-  --sp-folder-c5: 119,94,29;
-  --sp-folder-c6: 53,110,50;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,150;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 144,55,36;
+  --sp-folder-c3: 144,55,37;
+  --sp-folder-c4: 139,63,0;
+  --sp-folder-c5: 115,81,0;
+  --sp-folder-c6: 51,103,28;
+  --sp-folder-c7: 34,101,88;
+  --sp-folder-c8: 26,99,107;
+  --sp-folder-c9: 144,55,37;
+  --sp-folder-c10: 44,89,145;
+  --sp-folder-c11: 126,61,109;
+  --sp-folder-c1: 110,70,121;
 }
 body.theme-light.sp-light-sunlit-parchment {
   --ctp-rosewater: 164,67,47;
@@ -4684,13 +4655,13 @@ body.theme-light.sp-light-sunlit-parchment {
   --h3-color: #337a70;
   --h4-color: #577e34;
   --h5-color: #96568e;
-  --h6-color: #7f7666;
+  --h6-color: #736a5b;
   --sp-h1-color: #b8442f;
   --sp-h2-color: #aa5a21;
   --sp-h3-color: #337a70;
   --sp-h4-color: #577e34;
   --sp-h5-color: #96568e;
-  --sp-h6-color: #7f7666;
+  --sp-h6-color: #736a5b;
   --code-comment: rgb(118,108,92);
   --code-function: rgb(57,109,163);
   --code-keyword: rgb(147,84,139);
@@ -4711,17 +4682,17 @@ body.theme-light.sp-light-sunlit-parchment {
   --sp-rf-blue: 58,110,165;
   --sp-rf-lavender: 150,86,142;
   --sp-rf-mauve: 127,92,148;
-  --sp-folder-c2: 138,55,82;
-  --sp-folder-c3: 137,69,83;
-  --sp-folder-c4: 144,80,36;
-  --sp-folder-c5: 117,93,33;
-  --sp-folder-c6: 55,107,51;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 48,83,147;
-  --sp-folder-c11: 78,84,144;
-  --sp-folder-c1: 103,69,138;
+  --sp-folder-c2: 145,55,39;
+  --sp-folder-c3: 145,55,39;
+  --sp-folder-c4: 138,64,0;
+  --sp-folder-c5: 112,83,0;
+  --sp-folder-c6: 63,100,24;
+  --sp-folder-c7: 33,100,92;
+  --sp-folder-c8: 30,98,109;
+  --sp-folder-c9: 145,55,39;
+  --sp-folder-c10: 38,90,144;
+  --sp-folder-c11: 121,63,115;
+  --sp-folder-c1: 105,72,125;
 }
 body.theme-light.sp-light-terracotta-noon {
   --ctp-rosewater: 168,71,45;
@@ -4776,13 +4747,13 @@ body.theme-light.sp-light-terracotta-noon {
   --h3-color: #3b7e6a;
   --h4-color: #567c34;
   --h5-color: #9d5680;
-  --h6-color: #827369;
+  --h6-color: #76675e;
   --sp-h1-color: #bd4a2d;
   --sp-h2-color: #ad5c22;
   --sp-h3-color: #3b7e6a;
   --sp-h4-color: #567c34;
   --sp-h5-color: #9d5680;
-  --sp-h6-color: #827369;
+  --sp-h6-color: #76675e;
   --code-comment: rgb(120,105,94);
   --code-function: rgb(67,106,151);
   --code-keyword: rgb(149,82,122);
@@ -4803,17 +4774,17 @@ body.theme-light.sp-light-terracotta-noon {
   --sp-rf-blue: 71,112,159;
   --sp-rf-lavender: 157,86,128;
   --sp-rf-mauve: 136,92,136;
-  --sp-folder-c2: 140,53,82;
-  --sp-folder-c3: 139,68,82;
-  --sp-folder-c4: 145,78,32;
-  --sp-folder-c5: 116,92,28;
-  --sp-folder-c6: 51,106,48;
-  --sp-folder-c7: 0,109,98;
-  --sp-folder-c8: 0,103,116;
-  --sp-folder-c9: 0,97,128;
-  --sp-folder-c10: 46,83,150;
-  --sp-folder-c11: 77,84,146;
-  --sp-folder-c1: 103,68,140;
+  --sp-folder-c2: 144,56,34;
+  --sp-folder-c3: 144,56,34;
+  --sp-folder-c4: 137,65,0;
+  --sp-folder-c5: 116,81,0;
+  --sp-folder-c6: 60,101,16;
+  --sp-folder-c7: 39,101,83;
+  --sp-folder-c8: 36,99,100;
+  --sp-folder-c9: 144,56,34;
+  --sp-folder-c10: 50,90,135;
+  --sp-folder-c11: 127,62,102;
+  --sp-folder-c1: 112,71,113;
 }
 
 body.theme-dark[class*="sp-dark-"]:not(.sp-rex-calm-sidebar),
@@ -5115,155 +5086,154 @@ body.theme-light[class*="sp-light-"].sp-rex-calm-sidebar .workspace-sidedock-vau
   --icon-color: rgb(var(--ctp-text));
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 2),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 2) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 2),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 2),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 2) {
   --rainbow-folder-color: var(--sp-folder-c2);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 3),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 3) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 3),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 3),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 3) {
   --rainbow-folder-color: var(--sp-folder-c3);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 4),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 4) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 4),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 4),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 4) {
   --rainbow-folder-color: var(--sp-folder-c4);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 5),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 5) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 5),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 5),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 5) {
   --rainbow-folder-color: var(--sp-folder-c5);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 6),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 6) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 6),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 6),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 6) {
   --rainbow-folder-color: var(--sp-folder-c6);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 7),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 7) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 7),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 7),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 7) {
   --rainbow-folder-color: var(--sp-folder-c7);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 8),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 8) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 8),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 8),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 8) {
   --rainbow-folder-color: var(--sp-folder-c8);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 9),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 9) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 9),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 9),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 9) {
   --rainbow-folder-color: var(--sp-folder-c9);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 10),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 10) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 10),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 10),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 10) {
   --rainbow-folder-color: var(--sp-folder-c10);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 11),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 11) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 11),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 11),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 11) {
   --rainbow-folder-color: var(--sp-folder-c11);
 }
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-folder-children > .nav-folder:nth-child(11n + 1),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:nth-child(11n + 1) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 1),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-folder-children > .nav-folder:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder:nth-child(11n + 1),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:nth-child(11n + 1) {
   --rainbow-folder-color: var(--sp-folder-c1);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item),
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item:not(.tree-item .tree-item) {
   --anp-rainbow-folder-bg-opacity: 0.9;
   background-color: oklch(from rgba(var(--rainbow-folder-color), var(--anp-rainbow-folder-bg-opacity)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h / alpha);
   border-radius: 5px;
   margin-bottom: 2px;
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder > .nav-folder-children {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder > .nav-folder-children,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder > .nav-folder-children {
   padding: 0 5px 0 5px;
   border-color: rgba(var(--ctp-crust), 0.4);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container .nav-folder.nav-folder .nav-folder,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item .tree-item {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder.nav-folder .nav-folder,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item .tree-item,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container .nav-folder.nav-folder .nav-folder,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item .tree-item {
   --rainbow-folder-color: inherit;
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-folder-title-content,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .nav-file-title,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) [data-type="bookmarks"] .tree-item-self .tree-item-inner {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-file-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self .tree-item-inner,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-folder-title-content,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .nav-file-title,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder-children > .nav-file .nav-file-title,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-folder .collapse-icon svg.svg-icon,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) [data-type="bookmarks"] .tree-item-self .tree-item-inner {
   color: var(--sp-sb-folder-ink);
   --icon-color: var(--sp-sb-folder-ink);
   --nav-collapse-icon-color: var(--sp-sb-folder-ink);
   --nav-collapse-icon-color-collapsed: var(--sp-sb-folder-ink);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-folder-title:hover,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file .nav-file-title:hover {
   background-color: rgba(var(--ctp-base), 0.1);
   color: var(--sp-sb-folder-ink);
-  filter: none;
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active,
-body.theme-light[class*="sp-light-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active,
+body.theme-light[class*="sp-light-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none):not(.is-grabbing) .nav-files-container > div > .nav-folder .nav-file-title.is-active {
   border-color: rgba(var(--ctp-base), 0.2);
   background-color: rgba(var(--ctp-base), 0.2);
   color: var(--sp-sb-folder-ink);
 }
 
-body.theme-dark[class*="sp-dark-"]:not(.sp-rainbow-folders):not(.sp-no-folder-colors) .nav-files-container > div > .nav-file.has-focus > .nav-file-title {
+body.theme-dark[class*="sp-dark-"]:not(.sp-folder-colors-soft):not(.sp-folder-colors-none) .nav-files-container > div > .nav-file.has-focus > .nav-file-title {
   background-color: rgba(var(--ctp-text), 0.9);
   color: rgb(var(--ctp-base));
   --icon-color: rgb(var(--ctp-base));
@@ -5352,7 +5322,7 @@ body.theme-dark:not(.sp-status-bar-blue) .status-bar {
   color: var(--text-normal);
 }
 
-body.theme-dark .nav-files-container > div > .nav-file > .nav-file-title {
+body.theme-dark:not(.sp-folder-colors-none) .nav-files-container > div > .nav-file > .nav-file-title {
   background-color: oklch(from rgb(var(--ctp-surface2)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   color: oklch(from rgb(var(--ctp-text)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
@@ -5439,7 +5409,7 @@ body.theme-light:not(.sp-status-bar-blue) .status-bar {
   color: var(--text-normal);
 }
 
-body.theme-light .nav-files-container > div > .nav-file > .nav-file-title {
+body.theme-light:not(.sp-folder-colors-none) .nav-files-container > div > .nav-file > .nav-file-title {
   background-color: oklch(from var(--sp-root-file-bg-light) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
   color: oklch(from rgb(var(--ctp-text)) clamp(0,0.5 + (l - 0.5) * var(--sp-sc-slope), 1) calc(c * var(--sp-sb-sat-mult)) h);
 }
@@ -5484,4 +5454,171 @@ body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .
 
 body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-content {
   transition: transform var(--sp-vh-duration) var(--sp-vh-delay);
+}
+
+.prompt {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--anp-card-radius, 12px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.prompt-input-container {
+  border-bottom: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+}
+
+.prompt input.prompt-input {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.prompt .suggestion-item {
+  border-radius: 7px;
+  margin: 1px 6px;
+}
+
+.prompt .suggestion-item.is-selected {
+  background-color: rgba(var(--ctp-accent), 0.16);
+  color: var(--text-normal);
+}
+
+.hover-popover {
+  border-radius: var(--anp-card-radius, 12px);
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+}
+
+.pdf-toolbar {
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.pdf-viewer-container {
+  background-color: var(--background-secondary);
+}
+
+.pdf-sidebar-container {
+  background-color: var(--background-secondary);
+  border-right: 1px solid var(--background-modifier-border);
+}
+
+.pdf-toolbar-button.is-active,
+.pdf-toolbar-button:hover {
+  background-color: rgba(var(--ctp-accent), 0.15);
+  color: var(--text-normal);
+}
+
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.markdown-rendered thead th {
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered tbody tr:nth-child(even) td {
+  background-color: rgba(var(--ctp-surface0), 0.35);
+}
+
+.markdown-rendered .footnotes {
+  margin-top: 2em;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+.markdown-rendered .footnote-ref a,
+.markdown-rendered .footnote-backref {
+  color: var(--text-accent);
+  text-decoration: none;
+}
+
+.canvas-wrapper {
+  background-color: var(--background-secondary);
+}
+
+.canvas-controls {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+}
+
+.graph-view.color-fill-highlight { color: var(--text-accent); }
+.graph-view.color-fill-tag { color: rgb(var(--ctp-green)); }
+.graph-view.color-fill-attachment { color: rgb(var(--ctp-peach)); }
+.graph-view.color-fill-unresolved { color: rgb(var(--ctp-overlay2)); }
+.graph-view.color-line { color: var(--background-modifier-border); }
+
+.bases-view .bases-table-header-row {
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.bases-view .bases-table-row:hover {
+  background-color: rgba(var(--ctp-accent), 0.08);
+}
+
+.workspace-leaf-content[data-type="backlink"] .backlink-pane .search-result-file-title,
+.workspace-leaf-content[data-type="outgoing-link"] .outgoing-link-pane .search-result-file-title {
+  color: var(--text-normal);
+}
+
+:is(button, a, input, select, textarea, .clickable-icon, .tree-item-self, .workspace-tab-header):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-files-container > div > .nav-folder,
+  body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header,
+  body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-header::before,
+  body.sp-view-header-autohide:not(.is-mobile) .mod-root .workspace-leaf-content .view-content {
+    transition: none;
+  }
+}
+
+@media print {
+  body,
+  .workspace,
+  .workspace-split,
+  .workspace-leaf,
+  .view-content,
+  .markdown-preview-view,
+  .markdown-rendered {
+    background: #ffffff;
+    color: #1f1f1f;
+    --background-primary: #ffffff;
+    --background-secondary: #f5f5f5;
+    --text-normal: #1f1f1f;
+    --text-muted: #525252;
+    --background-modifier-border: #d4d4d4;
+  }
+
+  .titlebar,
+  .workspace-ribbon,
+  .workspace-split.mod-left-split,
+  .workspace-split.mod-right-split,
+  .workspace-tab-header-container,
+  .status-bar,
+  .view-header {
+    display: none;
+  }
+
+  .markdown-rendered blockquote {
+    background: transparent;
+    border-left-color: #737373;
+  }
+
+  .markdown-rendered table {
+    border-color: #a3a3a3;
+  }
 }
