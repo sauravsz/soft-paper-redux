@@ -26,7 +26,9 @@ A calm, colorful theme for Obsidian with 7 dark and 15 light color styles, easy 
 
 ## What Redux adds
 
-Soft Paper Redux builds on Nick Milo's original Soft Paper theme and keeps all of its familiar **The "See More" Settings** and **Special Tweaks** right where you expect them. Everything added in Redux lives in one **Redux** section at the top of Style Settings (requires the **Style Settings** plugin):
+Soft Paper Redux builds on Nick Milo's original Soft Paper theme and keeps all of its familiar **The "See More" Settings** and **Special Tweaks** right where you expect them. 
+
+Everything added in Redux lives in one **Redux** section at the top of Style Settings (requires the **Style Settings** plugin):
 
 - **More color themes:** Choose from 7 dark and 15 light palettes in two simple dropdown menus, each with matching folder colors so every theme feels complete from the sidebar to the note.
 - **Brightness and color sliders:** Open **Tone & Color** to gently adjust brightness, contrast, highlights, shadows, and saturation for your notes and your sidebar separately.
