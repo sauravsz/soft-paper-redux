@@ -32,6 +32,17 @@ Soft Paper Redux keeps the original Soft Paper sections and toggles intact, with
 - **The "See More" Settings**: Original Soft Paper condensing toggles (`Condense everything`, bases, file explorer, sidebar panes, body text, Settings popup) plus minimal in-note properties and text size/spacing sliders.
 - **Special Tweaks**: Original Soft Paper toggles (`Hide "Add property" button`, `Hide scrollbars`, `Make status bar blue`, `Make settings more see-through`, `Heading font`, `Turn off folder colors`, and `Rainbow-Colored Folders`).
 
+## Changelog
+
+### 2.0.1 (2026-12-30)
+
+- The Style Settings menu now matches the original Soft Paper sections and names, so anyone switching over will feel right at home.
+- All extra options, including the dark and light theme pickers, color sliders, calm sidebar toggle, and note title bar setting, now live together in a top section called **Redux**.
+- Turning off folder colors now always overrides the rainbow folder toggle, even if you leave both switched on by mistake.
+- All screenshots in the README were updated to match the latest look, and a new preview shows the Quick Switcher, tables, quotes, footnotes, and folder styles.
+
+See [CHANGELOG.md](CHANGELOG.md) for older releases.
+
 ## Credits
 
 Licensed under [GPL-3.0](LICENSE). Forked from [Soft Paper](https://github.com/nickmilo/soft-paper) by Nick Milo (based on [AnuPpuccin](https://github.com/AnubisNekhet/AnuPpuccin)). Extra color palettes come from [AnuPpuccin](https://github.com/AnuPpuccin/AnuPpuccin) (GPL-3.0), [rexbones.nvim](https://github.com/zchrysaylor/rexbones.nvim) (MIT), [rex-themes](https://github.com/AlbertoBarrago/rex-themes) (MIT), and [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes) (MIT), found via [awesome-rex](https://github.com/beejmaxx/awesome-rex) (CC0-1.0).
